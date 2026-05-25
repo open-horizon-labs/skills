@@ -19,6 +19,8 @@ Explore candidate solutions before committing. The trap is defending the first w
 
 Sits between Problem Statement and Implementation. You have the problem framed; now map approaches before picking one.
 
+Solution space is plausibility-driven: create a coherent enough story to choose the next action, not a perfect map of every possible option. Detail earns its place only when it changes the recommendation.
+
 ## When to Use
 
 - **Problem is understood** — you have a clear problem statement
@@ -67,9 +69,9 @@ Change the system so the problem doesn't exist. Problems dissolve rather than ge
 
 ### Step 1: State the Problem (Confirm)
 
-> "The problem we're solving is: [statement]. The key constraint is: [constraint]. The critical assumption is: [assumption]. Success looks like: [outcome or signal]."
+> "The problem we're solving is: [statement]. The binding constraint is: [constraint]. The working story is: [plausible frame]. Success would look like: [signal]."
 
-If you can't state this clearly, go back to `/problem-statement`. Start from explicit constraints and assumptions, not fuzzy recollection.
+If you can't state this clearly, go back to `/problem-statement`. Do not add detail to compensate for an unclear frame.
 
 ### Step 2: Generate Candidates (Breadth)
 
@@ -98,32 +100,21 @@ List at least 3-4 candidates before evaluating any:
 
 ### Step 3: Evaluate Trade-offs (Depth)
 
-Before scoring, define the scoring function: what matters most, which constraints eliminate early, how user value is recognized. Then prune aggressively.
+Before scoring, name what matters most and which constraints eliminate options early. Then prune aggressively.
 
 **With RNA MCP:** If `oh_search_context` is available, call it with the active outcome to surface applicable guardrails. These are constraints that rule options out before evaluation, not trade-offs — fold confirmed guardrails as hard constraints. Do not auto-apply metis as constraints; surface it and let the human decide weight.
 
-For each candidate:
-1. **Does it solve the stated problem?** (Not a related problem)
-2. **Does it increase user value or produce more output?**
-3. **How does it score against key constraints and success signal?**
-4. **Implementation cost?** (Time, complexity, risk)
-5. **Maintenance cost?** (Ongoing burden)
-6. **Second-order effects?** (New problems created)
-7. **Future optionality?** (Options enabled or closed)
+For each candidate, answer only what changes the decision:
+1. **Does it solve the stated problem?**
+2. **What does it assume about the frame?**
+3. **What is the main implementation/maintenance cost?**
+4. **What second-order problem or future option does it create?**
 
 ### Step 4: Interpretive Variety Check
 
-Before recommending, test whether the option set is real variety or one frame in costumes:
+Before recommending, confirm the option set is real variety, not one frame in costumes. Name which option assumes the current frame, which option tests it, and what failure would teach you.
 
-```markdown
-## Interpretive Variety Check
-- Different frames: [which options change the frame, not just mechanism]
-- Current-frame test: [which option most directly assumes/tests today's frame]
-- Sensemaking capacity preserved: [which option keeps future evidence visible and reversible]
-- If selected option fails outside this model: [what we would learn, where to route it]
-```
-
-If every candidate depends on the same hidden frame, generate another candidate or return to `/problem-statement`. Optionality means preserving the ability to notice that the map is wrong, not only picking the cheapest route through it.
+If every candidate depends on the same hidden frame, generate one different-frame candidate or return to `/problem-statement`.
 
 ### Step 5: Recommend with Reasoning
 
@@ -161,11 +152,8 @@ Landing on the first idea after exploration is fine. The danger is never looking
 
 **Problem:** [One sentence]
 **Key Constraint:** [The binding constraint]
-**Critical Assumption:** [The assumption that most threatens this recommendation if false]
+**Working Story:** [The plausible frame that makes this recommendation sensible]
 **Success Signal:** [What later phases should verify]
-**Scoring Function:** [How options are compared/pruned, including user-value criteria]
-
-If Critical Assumption is blank, the recommendation is untested. Every non-trivial recommendation depends on something that could be wrong. Name it.
 
 ### Candidates Considered
 
@@ -186,47 +174,26 @@ If Critical Assumption is blank, the recommendation is untested. Every non-trivi
 [Repeat for each option]
 
 ### Interpretive Variety Check
-
-- Different frames: [which candidates are genuinely different frames]
-- Current-frame test: [which candidate most assumes/tests the current frame]
-- Sensemaking capacity preserved: [how the recommendation keeps future evidence visible]
-- Failure outside this model: [what failure would mean and where learning routes]
+- Same frame or different frames? [brief answer]
+- Current-frame test: [which option most assumes/tests the current frame]
+- Failure would teach: [what failure would mean and where learning routes]
 
 ### Recommendation
 
 **Selected:** Option [X] - [Name]
 **Level:** [Band-Aid / Local Optimum / Reframe / Redesign]
 
-**Ladders back to:** [the higher-level objective or outcome this recommendation serves]
-**Tactic justification:** [why this is a good tactic for that objective under current constraints]
-
-**Rationale:** [Why this approach fits the constraints]
+**Rationale:** [Why this approach is plausible enough under current constraints]
 
 **Accepted trade-offs:**
 - [Trade-off 1]
 - [Trade-off 2]
 
-### Execution Contract
-
-**Preserve:**
-- [criterion or behavior later phases must preserve]
-- [criterion or behavior later phases must preserve]
-
-**Verify later via:**
-- [signal `/execute` and `/ship` should be able to check]
-
-### Readiness Gate
-
-**Ready to deepen because:** [why this is ready to move from exploration into execution]
-**Invalidated if:** [what evidence or discovery would make this direction wrong]
-**Stop/Pivot if:** [what signal should cause us to halt or return to solution-space]
-
-### Needs Human Verification
-Claims or decisions in this recommendation that the model cannot self-check:
-- [assumption that needs independent confirmation before commitment]
-- [one-way decision that should not proceed on model confidence alone]
-
-This section routes questions to the real human checkpoint (PR review, stakeholder approval, manual verification) rather than pretending an inline model field can substitute for independent judgment.
+### Execution Handoff
+- Preserve: [criterion or behavior later phases must preserve]
+- Verify via: [signal `/execute` and `/ship` should be able to check]
+- Invalidated if: [what evidence would make this direction wrong]
+- Needs human verification: [claim or decision the model cannot self-check, or "none"]
 
 ### Implementation Notes
 
@@ -243,7 +210,7 @@ If this recommendation involves a one-way or hard-to-reverse decision (architect
 **If no session name provided** (`/solution-space`): offer to save with suggested name from git branch or problem being solved.
 
 **Reads:** existing session file; prior outputs — **Aim**, **Problem Statement**, **Problem Space** — to understand constraints.
-**Writes:** solution space analysis so `/execute` can reuse selected approach, critical assumption, success signal, scoring function, interpretive variety check, execution contract, and readiness gate:
+**Writes:** solution space analysis so `/execute` can reuse selected approach, working story, success signal, interpretive variety check, and execution handoff:
 
 ```markdown
 ## Solution Space

@@ -15,7 +15,7 @@ Clarify the outcome you want. An aim is a change in user behavior, not a feature
 - **Scope feels fuzzy** — you can describe what but not why
 - **Multiple solutions seem valid** — aim reveals which moves the needle
 - **Work has drifted** — check alignment
-- **Team is misaligned** — surfaces hidden assumptions
+- **Stakeholders are misaligned** — surfaces hidden assumptions
 
 **Skip when:** You already have a crisp aim. Move to `/problem-statement` or `/problem-space`.
 

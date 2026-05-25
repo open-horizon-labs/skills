@@ -9,6 +9,8 @@ Define the framing. **Change the statement, change the solution space.**
 
 A problem statement is not the problem — it's the lens. Different framings open different solution spaces. The right framing makes good solutions obvious; the wrong framing makes them invisible.
 
+The goal is not perfect accuracy. A useful frame is a plausible, coherent story that enables action and names what would make it wrong. Avoid turning framing into an exhaustive model of reality.
+
 ## When to Use
 
 - **Starting new work** — before solutions, articulate what you're solving
@@ -26,9 +28,9 @@ A problem statement is not the problem — it's the lens. Different framings ope
 
 > "The problem is currently framed as: [how it's being described]"
 
-Capture: the stated problem, embedded assumptions, what's treated as fixed vs. changeable.
+Capture: the stated problem, embedded assumptions, what's treated as fixed vs. changeable, and the simplest story that would make action sensible.
 
-Frame ownership means naming what this lens reveals, what it hides, and whose experience it privileges. If nobody plausible would disagree, the frame may be too generic to guide decisions.
+Frame ownership means knowing what this lens makes easier to see and what it may hide. If no plausible alternate story exists, the frame may be too generic to guide decisions.
 
 ### Step 2: Detect X-Y Problems
 
@@ -57,7 +59,7 @@ A good problem statement articulates WHAT needs to change, not HOW.
 ### Step 4: Identify Constraints and Flexibility
 
 **Hard** — regulatory, physics, existing user commitments.
-**Soft** — "we've always done it this way," technical debt, team preferences.
+**Soft** — "we've always done it this way," technical debt, maintainer preferences.
 
 Questions to surface flexibility:
 - What would we do if [constraint] didn't exist?
@@ -68,24 +70,22 @@ Questions to surface flexibility:
 
 **[Who] needs [what outcome] because [why it matters], but currently [what's blocking].**
 
-Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**, and **solution-agnostic**.
+Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**, **solution-agnostic**, and plausible enough to guide the next move.
 
 | Bad | Good |
 |-----|------|
 | "The API is slow" | "API responses take 800ms; our SLA requires 200ms" |
-| "We need microservices" | "Deploying a fix requires coordinating 4 teams and takes 2 weeks" |
+| "We need microservices" | "Deploying a fix requires coordinating 4 owners and takes 2 weeks" |
 | "Users don't understand the UI" | "40% of support tickets are 'how do I X' where X is a core feature" |
 | "We need better tests" | "Last 3 production incidents were caught by users, not tests" |
 
 ### Step 6: Validate the Framing
 
-1. **State it to someone else** — if they immediately suggest a solution, framing is too narrow
+1. **Does it enable action?** — the frame does not need to be complete; it needs to make the next move coherent
 2. **Invert it** — what would the world look like if this problem didn't exist?
 3. **Zoom out** — is this a symptom of a larger problem?
 4. **Zoom in** — is this multiple problems masquerading as one?
-
-5. **Invite disagreement** — who would reject this framing, and what would they point to?
-6. **Generate alternate frames** — what else could be true if this lens is wrong?
+5. **Stress it lightly** — what plausible alternate story would change the solution space?
 
 ## Output Format
 
@@ -97,7 +97,9 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 **Reframed as:** [Your crisp problem statement]
 
 **The shift:** [What changed in how we see it]
-**Frame owner:** [Who is accountable for this lens and who may disagree]
+
+### Working Story
+[The plausible story that makes this problem worth acting on now — concise, not exhaustive]
 
 ### Constraints
 - **Hard:** [Actually immovable constraints]
@@ -106,22 +108,13 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 ### Assumptions Being Tested
 - [assumption embedded in this framing]
 
-Every framing rests on assumptions. If you listed zero, either the framing is trivial or you haven't surfaced what it depends on. Name at least one.
-
-### What this framing enables
-[What solution approaches become visible with this framing]
-
-### What this framing excludes
-[What approaches are off the table—and whether that's intentional]
-
-### Plausible alternate frames
-- [alternate framing and what it would reveal/hide]
-
-### Who would disagree
-- [stakeholder or role] — [why]
+### Frame Pressure Test
+- Reveals/enables: [what this framing makes visible or easier]
+- Hides/risks: [what this framing may obscure]
+- Plausible alternate: [one alternate story that would change the solution space]
 
 ### Signal This Framing Is Wrong
-[What evidence would falsify this frame or show it is a symptom, not the problem]
+[What evidence would show this frame is misleading or only a symptom]
 ```
 
 

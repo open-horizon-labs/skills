@@ -68,13 +68,13 @@ Trigger: [when to revisit this constraint]
 
 > "If I had known about [X], I would have [Y] instead."
 
-#### 5. Coordination / Role Breakdown (Where did responsibility or handoff fail?)
+#### 5. Ownership / Coordination Breakdown (Where did authority, ownership, or handoff fail?)
 
-- Which role boundary blurred under pressure?
-- What decision, handoff, or verification owner was missing?
+- Which implementation, review, dissent, decision, or verification boundary blurred under pressure?
+- What owner or handoff was assumed but not named?
 - What coordination rule would have prevented the thrash?
 
-> "This failed partly because [role/owner] was assumed, not named."
+> "This failed partly because [owner/authority] was assumed, not named."
 
 #### 6. Local Practices (Hard-won lessons worth encoding)
 
@@ -113,8 +113,8 @@ Synthesize the extraction into a restart kit:
 - [Guardrail 1]
 - [Guardrail 2]
 
-### Coordination / Role Breakdown
-[Role boundary, missing owner, or handoff rule to carry forward]
+### Ownership / Coordination Breakdown
+[Authority boundary, missing owner, or handoff rule to carry forward]
 
 ### Context for Restart
 [What the next attempt should know before starting]
@@ -162,8 +162,8 @@ Always produce a salvage summary in this structure:
 ### Local Practices
 [Hard-won wisdom to encode]
 
-### Coordination / Role Breakdowns
-[Role boundary, missing owner, or handoff rule]
+### Ownership / Coordination Breakdowns
+[Authority boundary, missing owner, or handoff rule]
 
 ### Reusable Fragments
 [Code or patterns worth keeping]
@@ -183,7 +183,7 @@ Always produce a salvage summary in this structure:
 **Updated:** <timestamp>
 **Outcome:** [extracted learnings, ready for restart]
 
-[salvage report: learnings, frame shifts, guardrails, role/coordination breakdowns, context for fresh start]
+[salvage report: learnings, frame shifts, guardrails, ownership/coordination breakdowns, context for fresh start]
 ```
 
 ## Position in Framework

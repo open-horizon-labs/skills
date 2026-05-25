@@ -72,11 +72,11 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
 - `/problem-statement` preserves the frame: what it reveals, what it hides, who may disagree, alternate frames, and invalidation signal
 - `/solution-space` preserves optionality: scoring function, interpretive variety, accepted trade-offs, and execution contract
-- `/execute` preserves role discipline under pressure: success criteria, constraints, drift handling, and delivered characteristics
+- `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, and decisions that need review, dissent, or human judgment
 - `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
 - `/review` preserves independent judgment: result vs. aim, contract drift, and frame collapse routed separately from ordinary implementation drift
 - `/dissent` preserves contested meaning: contrary evidence, stress-tested story, and a shared decision point
-- `/salvage` preserves learning from failure: frame shifts, role/coordination breakdowns, and durable metis
+- `/salvage` preserves learning from failure: frame shifts, ownership/coordination breakdowns, and durable metis
 - `/distill` preserves metis quality: patterns promoted by evidence, mythology compacted or discarded
 Across the tree, each artifact should satisfy necessity, viability, sufficiency, and connectedness: why this exists, why this path can work, why it is enough for now, and how it connects to the level above and below.
 

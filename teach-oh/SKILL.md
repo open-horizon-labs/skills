@@ -103,18 +103,18 @@ After exploration, ask targeted questions about what couldn't be inferred:
 
 #### Strategic Constraints
 - What constraints never bend? (Compliance, performance SLAs, etc.)
-- What trade-offs has the team made intentionally?
+- What trade-offs have maintainers made intentionally?
 - What's explicitly out of scope?
 
-#### Team & Decision-Making
-- How does the team make decisions?
+#### Decision-Making
+- How are decisions made here?
 - What does "done" mean here?
 - Any patterns or practices that are sacred?
 
 #### Sensemaking & Reorientation
-- When evidence breaks the current plan, how does the team reframe?
+- When evidence breaks the current plan, how should the workflow reframe?
 - What signals mean "pause and revisit the aim/problem-space" here?
-- Who can call drift, dissent, or salvage?
+- Who or what can call drift, dissent, or salvage?
 - What local metis or guardrails should carry across sessions?
 
 #### What to Avoid
@@ -181,10 +181,10 @@ Otherwise use the **skills variant**.
 - [Anti-pattern]: [Why it's problematic here]
 
 ## Decision Context
-[How the team makes decisions, what "done" means]
+[How decisions are made here, what "done" means]
 
 ## Sensemaking Norms
-[How the team detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
+[How this project detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
 ```
 
 **Agents variant** (phase agents installed):
@@ -237,10 +237,10 @@ between phases.
 - [Anti-pattern]: [Why it's problematic here]
 
 ## Decision Context
-[How the team makes decisions, what "done" means]
+[How decisions are made here, what "done" means]
 
 ## Sensemaking Norms
-[How the team detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
+[How this project detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
 ```
 
 ## Output Format
@@ -258,7 +258,7 @@ Present findings for user approval before writing:
 ### Questions I Have
 1. [Question about aims/strategy]
 2. [Question about constraints]
-3. [Question about team practices]
+3. [Question about decision practices]
 
 ---
 
@@ -389,7 +389,7 @@ If the user is running OMP (oh-my-pi), offer to install the phase-aware skills h
 ```
 
 **Customization guidance:**
-- `projectSkills`: Include only the skills relevant to this project's workflow. A solo dev doing rapid iteration might skip `problem-space`. A team with compliance requirements might always want `dissent` before `execute`. **Note:** `phaseOverrides` targets must be included in `projectSkills` — override skills are filtered by the same allow list. Reflection skills (`review`, `dissent`, `salvage`, `distill`) are always-available and don't need to appear in `projectSkills` — they're invoked on demand, not phase-triggered.
+- `projectSkills`: Include only the skills relevant to this project's workflow. A solo dev doing rapid iteration might skip `problem-space`. A compliance-heavy project might always want `dissent` before `execute`. **Note:** `phaseOverrides` targets must be included in `projectSkills` — override skills are filtered by the same allow list. Reflection skills (`review`, `dissent`, `salvage`, `distill`) are always-available and don't need to appear in `projectSkills` — they're invoked on demand, not phase-triggered.
 - `disabledSkills`: Skills that don't fit this project (e.g., `ship` for a library that publishes via CI).
 - `phaseOverrides`: Extra skills to suggest during specific phases. Common: adding `dissent` during `execute` for security-sensitive projects.
 

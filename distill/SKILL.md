@@ -53,7 +53,7 @@ Before proposing promotion or compaction, test whether the pattern is durable le
 
 - **Reality contact:** Did this recur across observations, or is it one vivid incident?
 - **Tied conditions:** When does it apply, and when would it mislead?
-- **Staleness:** Is the system, team, or constraint still the same?
+- **Staleness:** Is the system, context, or constraint still the same?
 - **Judgment vs. old fear:** Does it improve current decisions, or preserve anxiety from an old failure?
 - **Scope:** Is it local, temporary, or general? Label it honestly.
 

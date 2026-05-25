@@ -51,21 +51,11 @@ Shipping isn't done until you verify:
 - **Is it working?** — intended behavior is present
 - **Is it reachable?** — users can access/use it
 - **Were the promised characteristics delivered?** — shipped result matches the declared success criteria from `/execute`
+- **Did reality match the frame?** — users/operators encountered the problem we thought we solved; hidden constraints or ownership failures are routed to the right learning artifact
 
 Create ad-hoc verification tests if needed — the point is confidence, not permanent infrastructure. Verification ties back to what the work claimed it would deliver, not only whether deployment completed.
 
-Run a reality contact check without turning ship into a learning phase:
-
-```markdown
-## Reality Contact Check
-- Frame match: [did reality behave like the aim/problem/solution frame predicted?]
-- Different problem encountered: [did users/operators hit a different problem than the one shipped for?]
-- Hidden constraints: [new technical, organizational, approval, or operational constraints discovered]
-- Coordination failures: [handoff, ownership, timing, or role-boundary breakdowns]
-- Learning routes: [update `/aim`, `/problem-space`, guardrails, or metis?]
-```
-
-Ship remains delivery-focused: route learning to the right place, do not reopen the shipped work unless verification fails.
+Ship remains delivery-focused: route reality-contact learning to `/aim`, `/problem-space`, guardrails, or metis; do not reopen shipped work unless verification fails.
 
 ## Output Format
 
@@ -96,7 +86,7 @@ Ship remains delivery-focused: route learning to the right place, do not reopen 
 ### Reality Contact Check
 - Frame match: [matched | partially matched | missed]
 - Different problem encountered: [none | describe]
-- Hidden constraints / coordination failures: [none | describe]
+- Hidden constraints / ownership failures: [none | describe]
 - Learning routed to: [`/aim` | `/problem-space` | guardrail | metis | none]
 
 ### Recommendations
