@@ -23,9 +23,9 @@ Invoke `/salvage` when:
 
 > "This session/approach is being salvaged because [reason]. The original aim was [aim]. What happened was [reality]."
 
-### Step 2: Extract Five Things
+### Step 2: Extract Seven Things
 
-Work through these categories. Extract what's present.
+Work through these categories. Extract what's present; do not pad empty categories.
 
 **If RNA MCP is available:** Before extracting, call `oh_search_context` with the failure domain and active phase. Was this failure predictable from the corpus? Three outcomes change what gets written:
 
@@ -40,7 +40,15 @@ Work through these categories. Extract what's present.
 
 > "I thought X, but Y."
 
-#### 2. Guardrails (Constraints discovered the hard way)
+#### 2. Frame Shifts (What story stopped explaining reality?)
+
+- What frame made the work seem sensible at the start?
+- What evidence forced a different interpretation?
+- What would the next session call the situation instead?
+
+> "We framed this as X; the evidence says it is really Y."
+
+#### 3. Guardrails (Constraints discovered the hard way)
 
 - What boundaries should have been explicit from the start?
 - What "don't do this" rules emerged?
@@ -53,21 +61,29 @@ Reason: [why this matters]
 Trigger: [when to revisit this constraint]
 ```
 
-#### 3. Missing Context (What would have helped upfront?)
+#### 4. Missing Context (What would have helped upfront?)
 
 - What questions should have been asked at the start?
 - What existing code/patterns should have been found first?
 
 > "If I had known about [X], I would have [Y] instead."
 
-#### 4. Local Practices (Hard-won lessons worth encoding)
+#### 5. Coordination / Role Breakdown (Where did responsibility or handoff fail?)
+
+- Which role boundary blurred under pressure?
+- What decision, handoff, or verification owner was missing?
+- What coordination rule would have prevented the thrash?
+
+> "This failed partly because [role/owner] was assumed, not named."
+
+#### 6. Local Practices (Hard-won lessons worth encoding)
 
 Good local practices are:
 - Specific enough to be actionable, general enough to apply beyond this case
 - Non-obvious (not "write tests" but "this API silently returns 200 on auth failure")
 - Situated and decision-changing, not generic advice a foundation model already knows
 
-#### 5. What Worked (Don't lose the wins)
+#### 7. What Worked (Don't lose the wins)
 
 - What approaches or code fragments are worth keeping?
 - What partial solutions could seed the restart?
@@ -90,9 +106,15 @@ Synthesize the extraction into a restart kit:
 2. [Learning 2]
 3. [Learning 3]
 
+### Frame Shift
+[Old frame → new frame, with evidence]
+
 ### New Guardrails
 - [Guardrail 1]
 - [Guardrail 2]
+
+### Coordination / Role Breakdown
+[Role boundary, missing owner, or handoff rule to carry forward]
 
 ### Context for Restart
 [What the next attempt should know before starting]
@@ -128,6 +150,9 @@ Always produce a salvage summary in this structure:
 ### Learnings
 [Numbered list of key insights]
 
+### Frame Shifts
+[Old frame → new frame, with evidence]
+
 ### New Guardrails
 [Explicit constraints with reason and trigger]
 
@@ -136,6 +161,9 @@ Always produce a salvage summary in this structure:
 
 ### Local Practices
 [Hard-won wisdom to encode]
+
+### Coordination / Role Breakdowns
+[Role boundary, missing owner, or handoff rule]
 
 ### Reusable Fragments
 [Code or patterns worth keeping]
@@ -155,10 +183,10 @@ Always produce a salvage summary in this structure:
 **Updated:** <timestamp>
 **Outcome:** [extracted learnings, ready for restart]
 
-[salvage report: learnings, guardrails, context for fresh start]
+[salvage report: learnings, frame shifts, guardrails, role/coordination breakdowns, context for fresh start]
 ```
 
 ## Position in Framework
 
 **Comes after:** `/review` (drift detected) or `/execute` (thrashing recognized).
-**Leads to:** `/aim` or `/problem-space` with fresh understanding.
+**Leads to:** `/aim` or `/problem-space` with fresh understanding, and to `/distill` when repeated frame shifts or coordination breakdowns need corpus-level curation.

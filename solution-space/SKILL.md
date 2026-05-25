@@ -101,7 +101,21 @@ For each candidate:
 6. **Second-order effects?** (New problems created)
 7. **Future optionality?** (Options enabled or closed)
 
-### Step 4: Recommend with Reasoning
+### Step 4: Interpretive Variety Check
+
+Before recommending, test whether the option set is real variety or one frame in costumes:
+
+```markdown
+## Interpretive Variety Check
+- Different frames: [which options change the frame, not just mechanism]
+- Current-frame test: [which option most directly assumes/tests today's frame]
+- Sensemaking capacity preserved: [which option keeps future evidence visible and reversible]
+- If selected option fails outside this model: [what we would learn, where to route it]
+```
+
+If every candidate depends on the same hidden frame, generate another candidate or return to `/problem-statement`. Optionality means preserving the ability to notice that the map is wrong, not only picking the cheapest route through it.
+
+### Step 5: Recommend with Reasoning
 
 ```markdown
 ## Recommendation
@@ -122,7 +136,7 @@ For each candidate:
 - [Trade-off 2]
 ```
 
-### Step 5: Check for Local Maximum
+### Step 6: Check for Local Maximum
 
 - Did I defend my first idea or explore?
 - Is there a higher-level approach I dismissed too quickly?
@@ -160,6 +174,13 @@ If Critical Assumption is blank, the recommendation is untested. Every non-trivi
 - Second-order effects: [Description]
 
 [Repeat for each option]
+
+### Interpretive Variety Check
+
+- Different frames: [which candidates are genuinely different frames]
+- Current-frame test: [which candidate most assumes/tests the current frame]
+- Sensemaking capacity preserved: [how the recommendation keeps future evidence visible]
+- Failure outside this model: [what failure would mean and where learning routes]
 
 ### Recommendation
 
@@ -212,7 +233,7 @@ If this recommendation involves a one-way or hard-to-reverse decision (architect
 **If no session name provided** (`/solution-space`): offer to save with suggested name from git branch or problem being solved.
 
 **Reads:** existing session file; prior outputs — **Aim**, **Problem Statement**, **Problem Space** — to understand constraints.
-**Writes:** solution space analysis so `/execute` can reuse selected approach, critical assumption, success signal, scoring function, execution contract, and readiness gate:
+**Writes:** solution space analysis so `/execute` can reuse selected approach, critical assumption, success signal, scoring function, interpretive variety check, execution contract, and readiness gate:
 
 ```markdown
 ## Solution Space

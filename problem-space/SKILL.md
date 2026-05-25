@@ -61,7 +61,11 @@ The trap: agents talk themselves out of constraints. "For this prototype we don'
 
 **With RNA MCP:** If `oh_search_context` is available, call it with the problem domain and `phase: "problem-space"`. Surface relevant metis entries as candidate precedents with provenance — human selects what to carry. Dismissed items are excluded from the final map.
 
-### Step 4: Surface Hidden Assumptions
+### Step 4: Build the Situation Model
+
+Keep the terrain connected enough for the next phase to reuse: objective, systems, stakeholders, constraints, assumptions, evidence, and open questions. Name what each element changes about the map; facts with no decision impact are noise.
+
+### Step 5: Surface Hidden Assumptions
 
 Every problem space has embedded assumptions. Make them visible:
 
@@ -69,7 +73,7 @@ Every problem space has embedded assumptions. Make them visible:
 
 Zero assumptions listed is not "clean" — it means you haven't looked. Name at least one or explain why the problem space has no hidden premises.
 
-### Step 5: Check for X-Y Problems
+### Step 6: Check for X-Y Problems
 
 Are we solving the real problem (X) or the user's attempted solution (Y)?
 
@@ -82,6 +86,10 @@ If potential X-Y problem detected:
 > "The user asked for [Y], but the underlying need might be [X]."
 
 If constraints, assumptions, or open questions still feel implicit after this step, you're not ready for `/solution-space`. Force the unknowns into the artifact.
+
+### Step 7: Name Frame-Stress Signals
+
+Before moving on, state what would prove the map is wrong: a constraint turns out soft, a stakeholder behaves differently, a precedent fails to transfer, or repeated blockers point to a hidden variable.
 
 ## Output Format
 
@@ -106,6 +114,11 @@ If constraints, assumptions, or open questions still feel implicit after this st
 - **Blast radius:** [what breaks if wrong]
 - **Precedents:** [existing solutions to examine]
 
+### Situation Model
+- **What this map explains:** [why these terrain elements matter]
+- **What it may be hiding:** [blind spots or missing voices]
+- **Evidence quality:** [observed / inferred / assumed]
+
 ### Assumptions Made Explicit
 1. [assumption] - if false: [consequence]
 2. [assumption] - if false: [consequence]
@@ -115,6 +128,10 @@ If constraints, assumptions, or open questions still feel implicit after this st
 - [unknown that can be carried with explicit risk]
 
 Zero open questions is suspicious. If you have none, say why — a problem space with no unknowns has either been deeply investigated or insufficiently examined.
+
+### Frame-Stress Signals
+- [evidence that constraints, terrain, or assumptions were wrong]
+- [repeated blocker that should trigger problem-space revision]
 
 ### X-Y Check
 - **Stated need (Y):** [what was asked for]
@@ -132,7 +149,7 @@ Zero open questions is suspicious. If you have none, say why — a problem space
 **If no session name provided** (`/problem-space`): offer to save with suggested name from git branch or exploration topic.
 
 **Reads:** existing session file; prior outputs — especially **Aim** and **Problem Statement** — to ground exploration.
-**Writes:** problem space map so later phases reuse explicit constraints, assumptions, and open questions:
+**Writes:** problem space map so later phases reuse explicit constraints, assumptions, evidence quality, frame-stress signals, and open questions:
 
 ```markdown
 ## Problem Space

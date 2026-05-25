@@ -66,14 +66,18 @@ DISTILL ──► curate accumulated metis, promote patterns to guardrails
 ```
 ### Workflow Contracts
 
-The workflow is strongest when each phase leaves behind explicit fields the next phase can reuse rather than re-inferring them from prose. In practice, the core carry-forward contract is:
-- `/aim` defines the user-value outcome, mechanism, assumptions, feedback signal, and guardrails
-- `/problem-space` makes constraints, hidden assumptions, and open questions explicit
-- `/problem-statement` sharpens the framing and names what would invalidate it
-- `/solution-space` selects an approach, defines the scoring function, accepted trade-offs, and the execution contract
-- `/execute` preserves declared success criteria and delivered characteristics
-- `/ship` verifies those characteristics in the target environment
-- `/review` judges the result against the original aim, user outcome, and declared contract
+The workflow is strongest when each phase preserves one kind of shared meaning and leaves explicit fields the next phase can reuse rather than re-inferring them from prose. In practice, the carry-forward contract is:
+- `/teach-oh` preserves project-specific reorientation norms across sessions
+- `/aim` preserves intent: behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding evidence
+- `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
+- `/problem-statement` preserves the frame: what it reveals, what it hides, who may disagree, alternate frames, and invalidation signal
+- `/solution-space` preserves optionality: scoring function, interpretive variety, accepted trade-offs, and execution contract
+- `/execute` preserves role discipline under pressure: success criteria, constraints, drift handling, and delivered characteristics
+- `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
+- `/review` preserves independent judgment: result vs. aim, contract drift, and frame collapse routed separately from ordinary implementation drift
+- `/dissent` preserves contested meaning: contrary evidence, stress-tested story, and a shared decision point
+- `/salvage` preserves learning from failure: frame shifts, role/coordination breakdowns, and durable metis
+- `/distill` preserves metis quality: patterns promoted by evidence, mythology compacted or discarded
 Across the tree, each artifact should satisfy necessity, viability, sufficiency, and connectedness: why this exists, why this path can work, why it is enough for now, and how it connects to the level above and below.
 
 Every step should pair a strategy (`what` and `why`) with a tactic (`how`). Tactics that do not ladder back to a parent objective are busy work; objectives without tactics are wishful thinking.

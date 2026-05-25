@@ -54,6 +54,19 @@ Shipping isn't done until you verify:
 
 Create ad-hoc verification tests if needed — the point is confidence, not permanent infrastructure. Verification ties back to what the work claimed it would deliver, not only whether deployment completed.
 
+Run a reality contact check without turning ship into a learning phase:
+
+```markdown
+## Reality Contact Check
+- Frame match: [did reality behave like the aim/problem/solution frame predicted?]
+- Different problem encountered: [did users/operators hit a different problem than the one shipped for?]
+- Hidden constraints: [new technical, organizational, approval, or operational constraints discovered]
+- Coordination failures: [handoff, ownership, timing, or role-boundary breakdowns]
+- Learning routes: [update `/aim`, `/problem-space`, guardrails, or metis?]
+```
+
+Ship remains delivery-focused: route learning to the right place, do not reopen the shipped work unless verification fails.
+
 ## Output Format
 
 ```
@@ -80,6 +93,12 @@ Create ad-hoc verification tests if needed — the point is confidence, not perm
 - [x] [Declared criterion/characteristic 1]
 - [ ] [Declared criterion/characteristic 2, if not yet verified]
 
+### Reality Contact Check
+- Frame match: [matched | partially matched | missed]
+- Different problem encountered: [none | describe]
+- Hidden constraints / coordination failures: [none | describe]
+- Learning routed to: [`/aim` | `/problem-space` | guardrail | metis | none]
+
 ### Recommendations
 [Any suggestions for reducing delivery-path tax in future]
 ```
@@ -88,14 +107,14 @@ Create ad-hoc verification tests if needed — the point is confidence, not perm
 
 **Reads:** Aim, Solution Space, Execute status — including declared success criteria and deliverable characteristics.
 
-**Writes:** Deployment status and delivered-characteristics validation:
+**Writes:** Deployment status, delivered-characteristics validation, and reality-contact routing:
 
 ```markdown
 ## Ship
 **Updated:** <timestamp>
 **Status:** [staged | deployed | verified | rolled-back]
 
-[shipping notes, verification results, delivered-characteristics validation]
+[shipping notes, verification results, delivered-characteristics validation, reality-contact check, learning routes]
 ```
 
 ## Position in Framework

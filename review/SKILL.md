@@ -45,30 +45,44 @@ Ask five questions. Keep them artifact-neutral; load a review lens only when the
 
 If RNA MCP is available, check work against guardrails (`oh_search_context` with `artifact_types: ["guardrail"]`) and declared outcomes (`outcome_progress`).
 
-### Step 3: Detect Drift
+### Step 3: Check the Frame
+
+Before naming ordinary drift, ask whether the interpretation itself collapsed:
+
+- What situation did we think we were in?
+- What evidence no longer fits that story?
+- Did the aim, mechanism, or constraints change meaning rather than just change scope?
+- Would continuing require pretending the old frame still explains the work?
+
+**Frame Collapse** — the working interpretation no longer explains the evidence, constraints, or aim. Treat this separately from drift. Route it by where the break lives: back to `/problem-statement` for a bad frame, `/problem-space` for a bad situation map, `/aim` for changed intent, or `/salvage` when the session needs learning extraction before restart.
+
+### Step 4: Detect Drift
 
 Drift is the gap between where you started and where you are. Explicitly name any drift found:
 
 **Scope Drift** — task grew beyond original boundaries
 **Solution Drift** — approach changed from plan
 **Goal Drift** — aim itself shifted without explicit decision
+**Frame Collapse** — evidence invalidated the story that made the work make sense
 
-For each drift:
+For each drift or frame collapse:
 ```
 Drift: [type]
-Started as: [original]
-Became: [current]
+Started as: [original frame/plan]
+Became: [current evidence/model]
 Impact: [what this means]
+Route: [continue | adjust | /problem-statement | /problem-space | /aim | /salvage]
 ```
 
-### Step 4: Decide Next Action
+### Step 5: Decide Next Action
 
 | Decision | When | Action |
 |----------|------|--------|
 | **Continue** | Aligned, on track | Proceed with confidence |
 | **Adjust** | Minor drift, recoverable | Correct course and continue |
+| **Reframe** | Frame collapse but learning is clear | Return to `/problem-statement`, `/problem-space`, or `/aim` |
 | **Pause** | Unclear aim or major questions | Stop, clarify, then resume |
-| **Salvage** | Significant drift, restart needed | Extract learning with `/salvage` |
+| **Salvage** | Significant drift or failed frame needs extraction | Extract learning with `/salvage` |
 
 If the review surfaces new hard constraints, record them (`oh_record_guardrail_candidate`).
 
@@ -78,7 +92,7 @@ If the review surfaces new hard constraints, record them (`oh_record_guardrail_c
 ## Review Summary
 
 **Aim:** [original intent]
-**Status:** [Continue / Adjust / Pause / Salvage]
+**Status:** [Continue / Adjust / Reframe / Pause / Salvage]
 
 ### Alignment Check
 - Necessary: [Yes/No - brief note]
@@ -86,6 +100,9 @@ If the review surfaces new hard constraints, record them (`oh_record_guardrail_c
 - Sufficient: [Yes/No - brief note]
 - Mechanism clear: [Yes/No - brief note]
 - Changes complete: [Yes/No - brief note]
+
+### Frame Check
+[State whether the current frame still explains the evidence. If collapsed, name the new frame or route to reframe/salvage.]
 
 ### Drift Detected
 [List any drift found, or "None detected"]
@@ -128,12 +145,12 @@ If incomplete:
 ```markdown
 ## Review
 **Updated:** <timestamp>
-**Verdict:** [ALIGNED | DRIFTED | BLOCKED]
+**Verdict:** [ALIGNED | DRIFTED | REFRAME_NEEDED | BLOCKED]
 
-[review findings, drift analysis, contract verification, recommendations]
+[review findings, frame check, drift analysis, contract verification, recommendations]
 ```
 
 ## Position in Framework
 **Comes after:** `/execute` (natural checkpoint after building).
-**Leads to:** `/ship` if aligned, `/salvage` if drifted, back to `/aim` if fundamentals are unclear.
+**Leads to:** `/ship` if aligned, `/salvage` if drifted beyond repair, `/problem-statement` or `/problem-space` if the frame collapsed, back to `/aim` if intent changed or fundamentals are unclear.
 **This is the gate:** Review decides whether to continue, adjust, or restart.

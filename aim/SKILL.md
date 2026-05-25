@@ -56,7 +56,14 @@ How will you know if the aim is achieved?
 
 Signals must be **observable**, **timely**, and **attributable** to your mechanism.
 
-### Step 4: Set Guardrails
+### Step 4: Check Shared Intent
+
+Before guardrails, protect the aim from premature mechanism:
+- Can each stakeholder restate the same behavior change and why it matters?
+- Is the mechanism still a hypothesis, not the aim itself?
+- What evidence would show the aim was misunderstood?
+
+### Step 5: Set Guardrails
 
 What constraints bound this work? What would cause you to stop?
 
@@ -72,6 +79,7 @@ Trigger: [when to revisit]
 ## Aim Statement
 
 **Aim:** [One sentence: the behavior change you want]
+**Why it matters:** [User or business consequence if this behavior does not change]
 
 **Current State:** [What users do now]
 **Desired State:** [What users will do after]
@@ -80,6 +88,7 @@ Trigger: [when to revisit]
 **Change:** [What you're building/changing]
 **Hypothesis:** [Why you believe this produces the outcome]
 **Assumptions:** [What must be true]
+**Misunderstanding Signal:** [What you'd see if people understood the feature but missed the aim]
 
 ### Feedback
 **Signal:** [How you'll know it's working]
@@ -90,7 +99,7 @@ Trigger: [when to revisit]
 - [Guardrail 2]
 ```
 
-Later phases carry forward the aim's explicit fields — outcome, mechanism, assumptions, feedback signal, guardrails — as the contract the rest of the workflow preserves.
+Later phases carry forward the aim's explicit fields — outcome, why it matters, mechanism as hypothesis, assumptions, feedback signal, guardrails, and misunderstanding signal — as the contract the rest of the workflow preserves.
 
 
 ## Session Persistence
@@ -99,7 +108,7 @@ Later phases carry forward the aim's explicit fields — outcome, mechanism, ass
 **If no session name provided** (`/aim`): offer to save with suggested name from git branch or aim content.
 
 **Reads:** existing session file; prior skill outputs for context.
-**Writes:** aim statement (outcome, mechanism, assumptions, feedback signal, guardrails) as the contract later phases reuse:
+**Writes:** aim statement (outcome, why it matters, mechanism as hypothesis, assumptions, feedback signal, guardrails, misunderstanding signal) as the contract later phases reuse:
 
 ```markdown
 ## Aim

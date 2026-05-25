@@ -28,6 +28,8 @@ A problem statement is not the problem — it's the lens. Different framings ope
 
 Capture: the stated problem, embedded assumptions, what's treated as fixed vs. changeable.
 
+Frame ownership means naming what this lens reveals, what it hides, and whose experience it privileges. If nobody plausible would disagree, the frame may be too generic to guide decisions.
+
 ### Step 2: Detect X-Y Problems
 
 Watch for X-Y pattern: someone asks for Y (attempted solution) when they need X (real problem).
@@ -82,6 +84,9 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 3. **Zoom out** — is this a symptom of a larger problem?
 4. **Zoom in** — is this multiple problems masquerading as one?
 
+5. **Invite disagreement** — who would reject this framing, and what would they point to?
+6. **Generate alternate frames** — what else could be true if this lens is wrong?
+
 ## Output Format
 
 ```
@@ -92,6 +97,7 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 **Reframed as:** [Your crisp problem statement]
 
 **The shift:** [What changed in how we see it]
+**Frame owner:** [Who is accountable for this lens and who may disagree]
 
 ### Constraints
 - **Hard:** [Actually immovable constraints]
@@ -108,8 +114,14 @@ Every framing rests on assumptions. If you listed zero, either the framing is tr
 ### What this framing excludes
 [What approaches are off the table—and whether that's intentional]
 
+### Plausible alternate frames
+- [alternate framing and what it would reveal/hide]
+
+### Who would disagree
+- [stakeholder or role] — [why]
+
 ### Signal This Framing Is Wrong
-[What we would see if this framing is a symptom, not the problem]
+[What evidence would falsify this frame or show it is a symptom, not the problem]
 ```
 
 
@@ -119,7 +131,7 @@ Every framing rests on assumptions. If you listed zero, either the framing is tr
 **If no session name provided** (`/problem-statement`): offer to save with suggested name from git branch or problem topic.
 
 **Reads:** existing session file; prior outputs — especially **Aim** — to ground the framing.
-**Writes:** problem statement so solution-space can reuse framing, assumptions, and invalidation signal:
+**Writes:** problem statement so solution-space can reuse framing, frame owner, assumptions, alternate frames, and invalidation signal:
 
 ```markdown
 ## Problem Statement

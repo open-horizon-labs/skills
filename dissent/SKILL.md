@@ -74,7 +74,19 @@ Risk if wrong: [what happens]
 Test: [how to validate before committing]
 ```
 
-### Step 5: Decide
+### Step 5: Reconstruct the Story
+
+Dissent must leave enough shared meaning to decide. After objections and assumptions, restate the situation model:
+
+- **Still true:** what survived the challenge
+- **Weakest assumption:** the one most likely to break the decision
+- **Changed situation model:** what the contrary evidence changed
+- **Changed beliefs:** what confidence moved up or down
+- **Next action:** the smallest action that fits the updated story
+
+This is not `/salvage`: reconstruct only enough to proceed, adjust, or reconsider.
+
+### Step 6: Decide
 
 - **PROCEED** — no critical flaws found; decision strengthened
 - **ADJUST** — issues surfaced that can be addressed; modify the approach
@@ -109,6 +121,13 @@ Test: [how to validate before committing]
 |------------|----------|---------------|------|
 | [Assumption 1] | [Evidence] | [Risk] | [Test] |
 
+### Reconstructed Story
+- Still true: [what survived dissent]
+- Weakest assumption: [assumption most likely to break]
+- Changed situation model: [what changed]
+- Changed beliefs: [confidence updates]
+- Next action: [smallest fitting action]
+
 ### Decision
 
 **Recommendation:** [PROCEED / ADJUST / RECONSIDER]
@@ -129,11 +148,11 @@ Test: [how to validate before committing]
 **Updated:** <timestamp>
 **Decision:** [PROCEED | ADJUST | RECONSIDER]
 
-[dissent report content]
+[dissent report content, including reconstructed story]
 ```
 
 ## Position in Framework
 
 **Combines with:** `/solution-space` (challenge the recommendation), `/problem-statement` (challenge the framing), `/execute` (before one-way doors).
-**Leads to:** PROCEED (continue with confidence), ADJUST (modify approach), or RECONSIDER (back to solution-space).
+**Leads to:** PROCEED (continue with confidence), ADJUST (modify approach), or RECONSIDER (back to solution-space or problem-statement if the frame changed).
 **This is not a phase:** Dissent is an overlay you invoke when stakes are high.

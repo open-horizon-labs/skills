@@ -111,6 +111,12 @@ After exploration, ask targeted questions about what couldn't be inferred:
 - What does "done" mean here?
 - Any patterns or practices that are sacred?
 
+#### Sensemaking & Reorientation
+- When evidence breaks the current plan, how does the team reframe?
+- What signals mean "pause and revisit the aim/problem-space" here?
+- Who can call drift, dissent, or salvage?
+- What local metis or guardrails should carry across sessions?
+
 #### What to Avoid
 - Past mistakes that shouldn't be repeated
 - Patterns that look tempting but don't fit
@@ -176,6 +182,9 @@ Otherwise use the **skills variant**.
 
 ## Decision Context
 [How the team makes decisions, what "done" means]
+
+## Sensemaking Norms
+[How the team detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
 ```
 
 **Agents variant** (phase agents installed):
@@ -229,6 +238,9 @@ between phases.
 
 ## Decision Context
 [How the team makes decisions, what "done" means]
+
+## Sensemaking Norms
+[How the team detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
 ```
 
 ## Output Format
@@ -338,6 +350,9 @@ Customer portal for B2B SaaS. Users are account admins managing their organizati
 
 ## Decision Context
 Tech lead approves architecture changes. PRs need one review. "Done" = deployed to staging with passing E2E tests.
+
+## Sensemaking Norms
+Security lead can pause auth work for threat-model drift. Revisit problem-space when compliance constraints change. Capture provider-specific surprises as metis before adding another abstraction.
 
 ---
 

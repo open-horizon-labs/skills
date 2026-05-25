@@ -35,6 +35,18 @@ If any box can't be checked, stop and address it first.
 
 If the work involves a one-way or hard-to-reverse decision and `/dissent` has not been run, flag it now. Cheap exploration before commitment is the point of the workflow; skipping challenge before a one-way door is the most expensive version of saving time.
 
+Run a role discipline check before deepening:
+
+```
+Role Discipline Check:
+[ ] Implementer boundary - am I executing the selected approach, not quietly redefining aim or frame?
+[ ] Reviewer boundary - are quality findings routed to review instead of negotiated away during build?
+[ ] Dissenter boundary - are fundamental objections routed to `/dissent`, not hidden as implementation preferences?
+[ ] Human/domain-owner boundary - are domain judgments and one-way calls left for the right owner?
+```
+
+Pause only when execution starts changing aim/frame, role ownership is ambiguous, or confidence falls while artifacts are still being produced. Ordinary continuation does not need permission.
+
 Make the phase shift explicit:
 
  > "The task is [task]. The aim is [aim]. This ladders back to [selected approach or parent objective]. I'm specifically doing [scope]. I will NOT be touching [out of scope]. Success looks like [criteria]. I'm ready to deepen because [reason]. This direction is invalidated if [condition]. I will stop or pivot if [trigger]."
@@ -60,7 +72,7 @@ Do the work. Keep it focused.
 
 Periodically check alignment:
 
-**Drift signals:** scope expanding, touching unplanned files, "while I'm here" thoughts, approach reversing direction, protecting sunk-cost code.
+**Drift signals:** scope expanding, touching unplanned files, "while I'm here" thoughts, approach reversing direction, protecting sunk-cost code, redefining aim/frame during execution, confidence falling while artifacts keep accumulating.
 
 **When you notice drift:**
 
@@ -70,6 +82,7 @@ Drift Check:
 - What I'm doing now: [current work]
 - Gap: [describe the divergence]
 - Verdict: [aligned | minor drift | significant drift | lost]
+- Role boundary: [clear | ambiguous | crossed]
 ```
 
 **Aligned:** Continue. **Minor drift:** Note it, refocus if needed. **Significant drift:** Pause — refocus, get confirmation, or salvage. **Lost:** Invoke `/salvage` immediately.
@@ -135,14 +148,14 @@ Recommendation: [your assessment]
 
 **Reads:** Aim, Problem Statement, Solution Space — essential for drift detection.
 
-**Writes:** Execute status with declared success criteria and delivered characteristics:
+**Writes:** Execute status with declared success criteria, delivered characteristics, and any role/frame drift:
 
 ```markdown
 ## Execute
 **Updated:** <timestamp>
 **Status:** [pre-flight | in-progress | drift-detected | complete]
 
-[execution notes, declared criteria, delivered characteristics, drift observations]
+[execution notes, declared criteria, delivered characteristics, drift observations, role discipline notes]
 ```
 
 ## Position in Framework
