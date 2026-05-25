@@ -63,7 +63,7 @@ If the answer is weak, suggest Keep or Dismiss rather than Promote. Distill surf
 
 Present each candidate group with four possible actions:
 
-```
+```markdown
 **Theme: [theme name]**
 Entries: [list with source IDs and one-line summaries]
 Suggested action: [Keep / Promote / Compact / Dismiss]

@@ -94,6 +94,7 @@ Select the approach that is plausible enough under current constraints. If the r
 - Critical assumptions: [premises to monitor during execution]
 - Accepted trade-offs: [costs consciously accepted]
 - Invalidated if: [what evidence would make this direction wrong]
+- Stop/pivot triggers: [conditions that require pause, escalation, or strategy change]
 - Needs human verification: [claim or decision the model cannot self-check, or "none"]
 ```
 

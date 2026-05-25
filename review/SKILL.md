@@ -66,7 +66,7 @@ Drift is the gap between where you started and where you are. Explicitly name an
 **Frame Collapse** — evidence invalidated the story that made the work make sense
 
 For each drift or frame collapse:
-```
+```text
 Drift: [type]
 Started as: [original frame/plan]
 Became: [current evidence/model]
@@ -88,7 +88,7 @@ If the review surfaces new hard constraints, record them (`oh_record_guardrail_c
 
 ## Output Format
 
-```
+```markdown
 ## Review
 
 **Aim:** [original intent]
