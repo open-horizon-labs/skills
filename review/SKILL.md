@@ -136,21 +136,6 @@ When the user or agent claims work is complete, verify:
 If incomplete:
  > "Completion gate: [missing step]. Run the check before marking complete."
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Problem Statement, Solution Space, Execute status, Ship status — essential for detecting drift and judging whether declared criteria were delivered.
-
-**Writes:** Review assessment including contract verification:
-
-```markdown
-## Review
-**Updated:** <timestamp>
-**Verdict:** [ALIGNED | DRIFTED | REFRAME_NEEDED | BLOCKED]
-
-[review findings, frame check, drift analysis, contract verification, recommendations]
-```
-
-## Position in Framework
-**Comes after:** `/execute` (natural checkpoint after building).
-**Leads to:** `/ship` if aligned, `/salvage` if drifted beyond repair, `/problem-statement` or `/problem-space` if the frame collapsed, back to `/aim` if intent changed or fundamentals are unclear.
-**This is the gate:** Review decides whether to continue, adjust, or restart.
+If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.

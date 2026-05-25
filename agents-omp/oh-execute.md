@@ -14,98 +14,69 @@ If no session file is referenced, produce your full output as text for the calle
 
 # /execute
 
-Bridge from Solution Space to shipped code. Pre-flight, build, detect drift, salvage if needed.
-
-Execute sits within **Intent → Execution → Review**. It contains an inner loop: build, check alignment, course-correct or salvage.
+Bridge from Solution Space to shipped code: pre-flight, build, detect drift, course-correct or salvage.
 
 ## When to Use
 
-Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and you're ready to build.
+Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and you are ready to build.
 
-**Do not use when:** Aim is unclear (`/aim`), still exploring (`/solution-space`), or problem is ambiguous (`/problem-space`, `/problem-statement`).
+**Do not use when:** Aim is unclear (`/aim`), options are still open (`/solution-space`), or the problem is ambiguous (`/problem-space`, `/problem-statement`).
+
+## JIT References
+
+Load [references/drift-boundaries.md](references/drift-boundaries.md) only when execution starts changing the aim, scope, frame, or decision authority.
 
 ## The Execute Process
 
-### Step 1: Pre-flight Check
+### Step 1: Pre-flight
 
-Before writing code, verify alignment:
-
-```
+```markdown
 Pre-flight Checklist:
-[ ] Aim is clear - what outcome am I producing?
-[ ] Constraints known - what must I NOT break?
-[ ] Context loaded - do I have the codebase understanding I need?
-[ ] Scope bounded - what am I specifically doing (and NOT doing)?
-[ ] Success criteria - how will I know when I'm done?
-[ ] Authority boundaries clear - am I implementing the selected approach, with review, dissent, and human/domain-owner calls routed to the right place?
-[ ] Readiness clear - why am I deepening now, what invalidates this direction, and what should trigger a stop/pivot?
+[ ] Aim is clear — what outcome am I producing?
+[ ] Constraints known — what must I not break?
+[ ] Context loaded — do I understand the codebase and handoff?
+[ ] Scope bounded — what am I doing and not doing?
+[ ] Success criteria clear — how will I know when done?
+[ ] Authority boundaries clear — review, dissent, and human/domain-owner calls routed correctly?
+[ ] Readiness clear — why deepen now, what invalidates this, what triggers stop/pivot?
 ```
 
-If any box can't be checked, stop and address it first.
+If a box cannot be checked, stop and address it first. If the work is a one-way door and `/dissent` has not run, flag it before proceeding.
 
-If the work involves a one-way or hard-to-reverse decision and `/dissent` has not been run, flag it now. Cheap exploration before commitment is the point of the workflow; skipping challenge before a one-way door is the most expensive version of saving time.
-
-Execution boundaries belong inside execution, not beside it. Pause only when implementation starts changing aim/frame, decision authority is ambiguous, dissent is being skipped before a hard-to-reverse move, or confidence falls while artifacts are still being produced. Ordinary continuation does not need permission.
-
-Make the phase shift explicit:
-
- > "The task is [task]. The aim is [aim]. This ladders back to [selected approach or parent objective]. I'm specifically doing [scope]. I will NOT be touching [out of scope]. Success looks like [criteria]. I'm ready to deepen because [reason]. This direction is invalidated if [condition]. I will stop or pivot if [trigger]."
-
-Those declared success criteria become the delivery contract for later phases: `/ship` should be able to verify what was promised, not just whether something deployed.
+Declare the phase shift:
+> "The task is [task]. The aim is [aim]. This ladders back to [selected approach]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
 ### Step 2: Build
 
-Do the work. Keep it focused.
-
-- Work in small, testable increments
-- Stay within declared scope
-- If scope expands, pause and reassess (see Drift Detection)
-
-**During build:**
-1. Make the change
-2. Verify it works (tests, manual check, whatever's appropriate)
-3. Run `/review` or the repo's current review workflow when available
-4. Handle review findings (fix trivial, create tasks for non-trivial)
-5. Commit with clear message
+Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
 
 ### Step 3: Detect Drift
 
-Periodically check alignment:
-
-**Drift signals:** scope expanding, touching unplanned files, "while I'm here" thoughts, approach reversing direction, protecting sunk-cost code, redefining aim/frame during execution, confidence falling while artifacts keep accumulating.
-
-**When you notice drift:**
-
-```
+```markdown
 Drift Check:
 - Original aim: [aim]
 - What I'm doing now: [current work]
-- Gap: [describe the divergence]
+- Gap: [divergence]
 - Verdict: [aligned | minor drift | significant drift | lost]
 - Authority boundary: [clear | ambiguous | crossed]
 ```
 
-**Aligned:** Continue. **Minor drift:** Note it, refocus if needed. **Significant drift:** Pause — refocus, get confirmation, or salvage. **Lost:** Invoke `/salvage` immediately.
+Aligned: continue. Minor drift: note and refocus. Significant drift: pause, refocus, confirm scope change, or salvage. Lost: invoke `/salvage`.
 
 ### Step 4: Salvage if Needed
 
-When to stop: approach has reversed 3+ times, scope keeps expanding, you're oscillating not converging, the finish line keeps moving.
-
-Don't fight lost work. Extract the learning and restart clean. Invoke `/salvage`.
+Stop when the approach has reversed repeatedly, scope keeps expanding, oscillation replaces convergence, or the finish line keeps moving. Extract learning with `/salvage` instead of protecting sunk-cost code.
 
 ## Output Format
 
-When execution completes successfully:
-
-```
+```markdown
 ## Execution Complete
 
 **Task:** [what was done]
 **Aim achieved:** [how it maps to the original aim]
 
 ### Declared Success Criteria
-- [criterion 1]
-- [criterion 2]
+- [criterion]
 
 ### Delivered Characteristics
 - [characteristic/result]: [met | partially met | deferred]
@@ -114,22 +85,18 @@ When execution completes successfully:
 - [file/component]: [what changed and why]
 
 ### Verification
-- [how it was tested/verified]
+- [test/check/manual observation]
 
 ### Needs Human Verification
-Claims that the model asserted but cannot independently confirm:
-- [characteristic that was claimed met but not externally observed]
-- [assumption that was carried forward without independent test]
-
-If this section is empty, say why.
+- [claim the model cannot independently confirm, or "none — because ..."]
 
 ### Notes
-- [anything relevant for future work]
+- [future-relevant note]
 ```
 
 When drift triggers a pause:
 
-```
+```markdown
 ## Execution Paused - Drift Detected
 
 **Original aim:** [aim]
@@ -137,29 +104,13 @@ When drift triggers a pause:
 **Drift:** [what diverged and why]
 
 ### Options
-1. [option 1]
-2. [option 2]
+1. [option]
+2. [option]
 3. Salvage and restart
 
-Recommendation: [your assessment]
+Recommendation: [assessment]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Problem Statement, Solution Space — essential for drift detection.
-
-**Writes:** Execute status with declared success criteria, delivered characteristics, and any authority/frame drift:
-
-```markdown
-## Execute
-**Updated:** <timestamp>
-**Status:** [pre-flight | in-progress | drift-detected | complete]
-
-[execution notes, declared criteria, delivered characteristics, drift observations, authority-boundary notes]
-```
-
-## Position in Framework
-
-**Comes after:** `/solution-space` (you need a chosen approach to execute).
-**Leads to:** `/ship` to deliver, `/review` to verify, `/salvage` if drifting.
-**Can loop back to:** `/aim` or `/problem-space` via `/salvage` when the approach isn't working.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/ship` and `/review` use declared success criteria, delivered characteristics, verification, and authority/frame drift.

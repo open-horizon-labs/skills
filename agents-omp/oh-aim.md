@@ -109,26 +109,6 @@ Trigger: [when to revisit]
 
 Later phases carry forward the aim's explicit fields — outcome, why it matters, mechanism as hypothesis, assumptions, feedback signal, guardrails, and misunderstanding signal — as the contract the rest of the workflow preserves.
 
+## Session Handoff
 
-## Session Persistence
-
-**If session name provided** (`/aim auth-refactor`): reads/writes `.oh/auth-refactor.md` directly.
-**If no session name provided** (`/aim`): offer to save with suggested name from git branch or aim content.
-
-**Reads:** existing session file; prior skill outputs for context.
-**Writes:** aim statement (outcome, why it matters, mechanism as hypothesis, assumptions, feedback signal, guardrails, misunderstanding signal) as the contract later phases reuse:
-
-```markdown
-## Aim
-**Updated:** <timestamp>
-
-[aim statement content]
-```
-
-If the section exists, replace it.
-
-## Position in Framework
-
-**Comes after:** Nothing — aim is the entry point.
-**Leads to:** `/problem-space` to map the terrain, or `/solution-space` if the problem is already clear.
-**Can loop back from:** `/salvage` (restart with learning), `/review` (if aim has drifted).
+If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.

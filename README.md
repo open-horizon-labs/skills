@@ -70,8 +70,8 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/teach-oh` preserves project-specific reorientation norms across sessions
 - `/aim` preserves intent: behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding evidence
 - `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
-- `/problem-statement` preserves the frame: what it reveals, what it hides, who may disagree, alternate frames, and invalidation signal
-- `/solution-space` preserves optionality: scoring function, interpretive variety, accepted trade-offs, and execution contract
+- `/problem-statement` preserves the frame: plausible working story, constraints, assumptions, pressure test, and invalidation signal
+- `/solution-space` preserves optionality: materially different candidates, interpretive variety, accepted trade-offs, and execution handoff
 - `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, and decisions that need review, dissent, or human judgment
 - `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
 - `/review` preserves independent judgment: result vs. aim, contract drift, and frame collapse routed separately from ordinary implementation drift
@@ -85,6 +85,8 @@ Every step should pair a strategy (`what` and `why`) with a tactic (`how`). Tact
 Phase shifts should be treated as commitment decisions, not momentum. Moving from exploration to execution means stating why you're ready to deepen, what would invalidate the current direction, and what should trigger a stop or pivot.
 
 Context should privilege situated metis over generic advice. Persist the non-obvious lessons, constraints, and local patterns your experience adds; foundational-model knowledge that adds no local leverage is noise and pollutes the context space.
+
+Skill prompts should stay hot-path sized. Move conditional detail into JIT references and load it only when it changes the decision or output quality. More context is not automatically more clarity.
 
 ### What This Workflow Cannot Do
 

@@ -128,8 +128,6 @@ Only write what the human approved. No auto-promotion, no auto-deletion.
 - **Graceful with sparse corpus.** With fewer than 5 entries, surface what exists without manufacturing false patterns. Don't cluster noise.
 - **Metis is contextual, not universal.** What worked in one context doesn't carry everywhere. The human selects what applies; distill surfaces candidates.
 
-## Position in Framework
+## Session Handoff
 
-**Comes after:** Multiple sessions of `/salvage` or `/execute` that accumulated metis, or end of any session with learnings worth capturing.
-**Leads to:** Cleaner search results. Guardrail candidates for human authoring. A compacted session file for the next session.
-**Relationship to `/salvage`:** Salvage is per-session extraction (especially from failure). Distill is corpus-level curation. They're complementary.
+Distill is corpus/session curation, not execution. Use after multiple salvages or after a session that produced reusable local learning. Human approval is required before promoting, compacting, or deleting anything.

@@ -137,22 +137,6 @@ This is not `/salvage`: reconstruct only enough to proceed, adjust, or reconside
 **Follow-up artifact?** [ADR / decision note / none — include path if needed]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Problem Statement, Solution Space — context for the decision being challenged.
-
-**Writes:** Dissent report:
-
-```markdown
-## Dissent
-**Updated:** <timestamp>
-**Decision:** [PROCEED | ADJUST | RECONSIDER]
-
-[dissent report content, including reconstructed story]
-```
-
-## Position in Framework
-
-**Combines with:** `/solution-space` (challenge the recommendation), `/problem-statement` (challenge the framing), `/execute` (before one-way doors).
-**Leads to:** PROCEED (continue with confidence), ADJUST (modify approach), or RECONSIDER (back to solution-space or problem-statement if the frame changed).
-**This is not a phase:** Dissent is an overlay you invoke when stakes are high.
+If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.

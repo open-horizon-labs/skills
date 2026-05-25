@@ -24,6 +24,10 @@ Invoke `/ship` when execution is complete, tests pass, review is done, and you n
 
 **Do not use when:** You're still building. Ship is for completed work.
 
+## JIT References
+
+Load [references/reality-contact.md](references/reality-contact.md) only when shipping reveals a different target environment, user behavior, ownership failure, or delivery-path tax than expected.
+
 ## The Ship Process
 
 ### Step 1: Identify the Delivery Path
@@ -102,28 +106,6 @@ Ship remains delivery-focused: route reality-contact learning to `/aim`, `/probl
 [Any suggestions for reducing delivery-path tax in future]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Solution Space, Execute status — including declared success criteria and deliverable characteristics.
-
-**Writes:** Deployment status, delivered-characteristics validation, and reality-contact routing:
-
-```markdown
-## Ship
-**Updated:** <timestamp>
-**Status:** [staged | deployed | verified | rolled-back]
-
-[shipping notes, verification results, delivered-characteristics validation, reality-contact check, learning routes]
-```
-
-## Position in Framework
-
-**Comes after:** `/execute` (the work is done, now deliver it).
-**Leads to:** `/review` (did the shipped change achieve the aim?), then back to `/aim`.
-**This is the end of the line:** Ship is where code becomes value.
-
-## Key Vocabulary
-
-- **Delivery Path:** The journey from merged code to working install
-- **Delivery-Path Tax:** Friction that slows delivery (review time, merge time, gate time, approval time)
-- **Working Install:** The code is running and users can interact with it
+If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.

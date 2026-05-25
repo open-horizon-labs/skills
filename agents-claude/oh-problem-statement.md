@@ -15,95 +15,66 @@ If no session file is referenced, produce your full output as text for the calle
 
 Define the framing. **Change the statement, change the solution space.**
 
-A problem statement is not the problem — it's the lens. Different framings open different solution spaces. The right framing makes good solutions obvious; the wrong framing makes them invisible.
-
-The goal is not perfect accuracy. A useful frame is a plausible, coherent story that enables action and names what would make it wrong. Avoid turning framing into an exhaustive model of reality.
+A problem statement is a lens, not reality. The goal is a plausible, coherent story that enables action and names what would make it wrong — not an exhaustive account.
 
 ## When to Use
 
-- **Starting new work** — before solutions, articulate what you're solving
-- **Solutions feel off** — proposed solutions seem convoluted or like workarounds
-- **Oscillating on approach** — direction keeps changing; framing might be wrong
-- **Suspected X-Y problem** — someone asks for a specific solution but underlying need is unclear
-- **Requirements expanding** — scope creep signals framing mismatch
-- **After `/aim` but before `/solution-space`** — aim defines outcome, problem statement frames challenge
+- Starting new work before choosing solutions
+- Solutions feel forced or workaround-shaped
+- Approach keeps oscillating
+- Requirements keep expanding
+- You suspect an X-Y problem
 
-**Skip when:** You have a crisp problem statement. Move to `/solution-space`.
+**Skip when:** You already have a crisp problem statement. Move to `/solution-space`.
+
+## JIT References
+
+Load [references/framing.md](references/framing.md) only when the request may be X-Y shaped, examples would help, or the frame is becoming too detailed.
 
 ## The Framing Process
 
-### Step 1: Surface the Current Framing
+### Step 1: Name the Current Frame
 
-> "The problem is currently framed as: [how it's being described]"
+> "The problem is currently framed as: [how it's being described]."
 
-Capture: the stated problem, embedded assumptions, what's treated as fixed vs. changeable, and the simplest story that would make action sensible.
+Capture only what changes the next move: stated problem, embedded assumptions, fixed vs. flexible constraints, and the simplest story that would make action sensible.
 
-Frame ownership means knowing what this lens makes easier to see and what it may hide. If no plausible alternate story exists, the frame may be too generic to guide decisions.
+### Step 2: Separate WHAT from HOW
 
-### Step 2: Detect X-Y Problems
+A good problem statement says what must change, not how to change it.
 
-Watch for X-Y pattern: someone asks for Y (attempted solution) when they need X (real problem).
+Test:
+- Does it describe a symptom/outcome rather than a proposed solution?
+- Could someone unfamiliar with the codebase understand what is wrong?
+- Does it leave room for multiple approaches?
 
-**Signs of X-Y mismatch:**
-- Request oddly specific for a simple goal
-- Solution feels like a workaround
-- "How do I do [technique]?" without explaining why
-- Convoluted multi-step approach to something simple
+### Step 3: Identify Constraints
 
-**If detected:**
-> "You're asking for [Y], but the underlying need seems to be [X]. Is that right?"
+Name hard constraints, soft constraints, and assumptions. Question soft/assumed constraints; do not negotiate hard ones away.
 
-### Step 3: Separate WHAT from HOW
+### Step 4: Craft the Reframe
 
-A good problem statement articulates WHAT needs to change, not HOW.
+Use this shape:
 
-| Wrong (solution) | Right (problem) |
-|---|---|
-| "Add a caching layer to reduce latency" | "Page loads take 3+ seconds; users abandon before content appears" |
-| "Refactor the auth module" | "Adding a new auth provider takes 2 weeks and touches 6 files" |
+> **[Who] needs [what outcome] because [why it matters], but currently [what's blocking].**
 
-**Test:** Does it describe a symptom or a solution? Could someone unfamiliar with the codebase understand what's wrong? Does it leave room for multiple approaches?
+Good statements are crisp, outcome-focused, testable, solution-agnostic, and plausible enough to guide the next move.
 
-### Step 4: Identify Constraints and Flexibility
+### Step 5: Pressure-Test Lightly
 
-**Hard** — regulatory, physics, existing user commitments.
-**Soft** — "we've always done it this way," technical debt, maintainer preferences.
-
-Questions to surface flexibility:
-- What would we do if [constraint] didn't exist?
-- Who decided [constraint] was fixed? Can we revisit?
-- Cost of violating vs. cost of keeping?
-
-### Step 5: Craft the Problem Statement
-
-**[Who] needs [what outcome] because [why it matters], but currently [what's blocking].**
-
-Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**, **solution-agnostic**, and plausible enough to guide the next move.
-
-| Bad | Good |
-|-----|------|
-| "The API is slow" | "API responses take 800ms; our SLA requires 200ms" |
-| "We need microservices" | "Deploying a fix requires coordinating 4 owners and takes 2 weeks" |
-| "Users don't understand the UI" | "40% of support tickets are 'how do I X' where X is a core feature" |
-| "We need better tests" | "Last 3 production incidents were caught by users, not tests" |
-
-### Step 6: Validate the Framing
-
-1. **Does it enable action?** — the frame does not need to be complete; it needs to make the next move coherent
-2. **Invert it** — what would the world look like if this problem didn't exist?
-3. **Zoom out** — is this a symptom of a larger problem?
-4. **Zoom in** — is this multiple problems masquerading as one?
-5. **Stress it lightly** — what plausible alternate story would change the solution space?
+Ask:
+1. Does this frame enable action?
+2. What does it reveal or hide?
+3. What plausible alternate story would change the solution space?
+4. What evidence would show this is only a symptom?
 
 ## Output Format
 
-```
+```markdown
 ## Problem Statement
 
 **Current framing:** [How the problem is currently being described]
-
 **Reframed as:** [Your crisp problem statement]
-
 **The shift:** [What changed in how we see it]
 
 ### Working Story
@@ -111,7 +82,7 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 
 ### Constraints
 - **Hard:** [Actually immovable constraints]
-- **Soft:** [Constraints that feel fixed but might be flexible]
+- **Soft/assumed:** [Constraints that may be flexible]
 
 ### Assumptions Being Tested
 - [assumption embedded in this framing]
@@ -125,26 +96,6 @@ Good statements are **crisp** (1-2 sentences), **outcome-focused**, **testable**
 [What evidence would show this frame is misleading or only a symptom]
 ```
 
+## Session Handoff
 
-## Session Persistence
-
-**If session name provided** (`/problem-statement auth-refactor`): reads/writes `.oh/auth-refactor.md` directly.
-**If no session name provided** (`/problem-statement`): offer to save with suggested name from git branch or problem topic.
-
-**Reads:** existing session file; prior outputs — especially **Aim** — to ground the framing.
-**Writes:** problem statement so solution-space can reuse framing, frame owner, assumptions, alternate frames, and invalidation signal:
-
-```markdown
-## Problem Statement
-**Updated:** <timestamp>
-
-[problem statement content]
-```
-
-If the section exists, replace it. If not, append after Aim section.
-
-## Position in Framework
-
-**Comes after:** `/aim` and `/problem-space` (know where you're going and what terrain you're in).
-**Leads to:** `/solution-space` to explore approaches, or `/dissent` if the framing feels too easy.
-**Can loop back from:** `/solution-space` (if exploration reveals the problem is mis-framed).
+If a session file is in use, read prior `Aim` / `Problem Space`, then replace or append `## Problem Statement`. Later phases carry forward the working story, constraints, assumptions, and invalidation signal.
