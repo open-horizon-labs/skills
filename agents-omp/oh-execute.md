@@ -71,7 +71,9 @@ Stop when the approach has reversed repeatedly, scope keeps expanding, oscillati
 ## Output Format
 
 ```markdown
-## Execution Complete
+## Execute
+
+### Execution Complete
 
 **Task:** [what was done]
 **Aim achieved:** [how it maps to the original aim]
@@ -98,7 +100,9 @@ Stop when the approach has reversed repeatedly, scope keeps expanding, oscillati
 When drift triggers a pause:
 
 ```markdown
-## Execution Paused - Drift Detected
+## Execute
+
+### Execution Paused - Drift Detected
 
 **Original aim:** [aim]
 **Current state:** [where things stand]
