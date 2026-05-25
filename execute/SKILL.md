@@ -15,7 +15,7 @@ Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and 
 
 ## JIT References
 
-Load [references/drift-boundaries.md](references/drift-boundaries.md) only when execution starts changing the aim, scope, frame, or decision authority.
+Load [references/drift-boundaries.md](references/drift-boundaries.md) when execution starts changing the aim, scope, frame, or decision authority, or when the work may be hard to reverse.
 
 ## The Execute Process
 

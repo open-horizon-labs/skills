@@ -12,6 +12,8 @@ Ask:
 If accepted, fetch the canonical hook from:
 `https://raw.githubusercontent.com/open-horizon-labs/skills/master/hooks-omp/oh-skills-phase.ts`
 
+Write it to `.omp/hooks/oh-skills-phase.ts`.
+
 Do not fabricate or rewrite the hook.
 
 ## OMP Phase Agents

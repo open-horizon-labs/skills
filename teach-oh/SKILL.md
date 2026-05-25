@@ -99,6 +99,8 @@ After user answers:
 ```markdown
 ## Proposed AGENTS.md Addition
 
+[Draft the requested Open Horizons Framework section, if applicable]
+
 [Draft the Project Context section]
 
 ---

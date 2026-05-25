@@ -59,7 +59,7 @@ Shipping isn't done until you verify:
 
 Create ad-hoc verification tests if needed — the point is confidence, not permanent infrastructure. Verification ties back to what the work claimed it would deliver, not only whether deployment completed.
 
-Ship remains delivery-focused: route reality-contact learning to `/aim`, `/problem-space`, guardrails, or metis; do not reopen shipped work unless verification fails.
+Ship remains delivery-focused: route failed verification or rollback learning to `/salvage`; route broader reality-contact learning to `/aim`, `/problem-space`, guardrails, or metis. Do not reopen shipped work unless verification fails.
 
 ## Output Format
 
@@ -91,7 +91,7 @@ Ship remains delivery-focused: route reality-contact learning to `/aim`, `/probl
 - Frame match: [matched | partially matched | missed]
 - Different problem encountered: [none | describe]
 - Hidden constraints / ownership failures: [none | describe]
-- Learning routed to: [`/aim` | `/problem-space` | guardrail | metis | none]
+- Learning routed to: [`/salvage` | `/aim` | `/problem-space` | guardrail | metis | none]
 
 ### Recommendations
 [Any suggestions for reducing delivery-path tax in future]
@@ -99,4 +99,4 @@ Ship remains delivery-focused: route reality-contact learning to `/aim`, `/probl
 
 ## Session Handoff
 
-If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.
+If a session file is in use, replace or append `## Ship`. Preserve delivery-path tax, verification status, delivered-characteristic validation, reality-contact result, and learning route.

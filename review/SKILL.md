@@ -138,4 +138,4 @@ If incomplete:
 
 ## Session Handoff
 
-If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.
+If a session file is in use, replace or append `## Review`. Preserve frame check, verification result, human-verification needs, and unresolved objections for later phases.

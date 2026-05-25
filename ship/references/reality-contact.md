@@ -21,6 +21,6 @@ Ask:
 - Did users/operators encounter the problem we thought we solved?
 - Did the promised characteristics from `/execute` hold?
 - Did hidden constraints or ownership failures appear?
-- Should learning route to `/aim`, `/problem-space`, guardrail, or metis?
+- Should failed verification or rollback learning route to `/salvage`? Should broader learning route to `/aim`, `/problem-space`, guardrail, or metis?
 
-Do not reopen shipped work unless verification fails; route learning to the next appropriate artifact.
+Do not reopen shipped work unless verification fails; route failed verification or rollback learning to `/salvage` when extraction is needed, and route other learning to the next appropriate artifact.

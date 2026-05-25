@@ -139,4 +139,4 @@ This is not `/salvage`: reconstruct only enough to proceed, adjust, or reconside
 
 ## Session Handoff
 
-If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.
+If a session file is in use, replace or append `## Dissent`. Preserve recommendation, reasoning, assumptions tested, and any follow-up artifact path.

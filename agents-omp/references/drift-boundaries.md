@@ -1,6 +1,6 @@
 # Drift and Boundary Reference
 
-Load only when execution starts changing the aim, scope, frame, or decision authority.
+Load when execution starts changing the aim, scope, frame, or decision authority, or when the work may be hard to reverse.
 
 ## One-Way Door Check
 

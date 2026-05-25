@@ -84,7 +84,7 @@ Trigger: [when to revisit]
 ## Output Format
 
 ```
-## Aim Statement
+## Aim
 
 **Aim:** [One sentence: the behavior change you want]
 **Why it matters:** [User or business consequence if this behavior does not change]
@@ -111,4 +111,4 @@ Later phases carry forward the aim's explicit fields — outcome, why it matters
 
 ## Session Handoff
 
-If a session file is in use, read relevant prior sections, then replace or append this skill's section. Use README Workflow Contracts only when phase order or carry-forward fields are unclear.
+If a session file is in use, replace or append `## Aim`. Later phases read this section as the canonical aim contract.
