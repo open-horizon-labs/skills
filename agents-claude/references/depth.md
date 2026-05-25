@@ -21,11 +21,17 @@ Generate before evaluating:
 
 ## Decision-Changing Evaluation
 
+Before scoring, name:
+- Decision criteria: what matters most and how options will be compared.
+- Critical assumptions: premises the recommendation depends on.
+- Early eliminators: constraints that make an option non-viable.
+
 For each candidate, answer only what changes the recommendation:
 - Does it solve the stated problem?
 - What frame does it assume?
 - What is the main implementation or maintenance cost?
 - What second-order problem or future option does it create?
+- Which critical assumption would invalidate it if false?
 
 ## Interpretive Variety
 

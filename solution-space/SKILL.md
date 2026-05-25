@@ -36,7 +36,7 @@ List 3-4 materially different candidates before evaluating. Include the obvious 
 
 ### Step 3: Evaluate Only Decision-Changing Differences
 
-Before scoring, name what matters most and which constraints eliminate options early. Then prune aggressively.
+Before scoring, name the decision criteria, critical assumptions, and constraints that eliminate options early. Then prune aggressively.
 
 For each candidate, answer:
 1. Does it solve the stated problem?
@@ -63,6 +63,8 @@ Select the approach that is plausible enough under current constraints. If the r
 **Key Constraint:** [The binding constraint]
 **Working Story:** [The plausible frame that makes this recommendation sensible]
 **Success Signal:** [What later phases should verify]
+**Decision Criteria:** [What matters most and how options were compared]
+**Critical Assumptions:** [Premises the selected approach depends on]
 
 ### Candidates Considered
 | Option | Level | Approach | Main Trade-off |
@@ -88,10 +90,13 @@ Select the approach that is plausible enough under current constraints. If the r
 ### Execution Handoff
 - Preserve: [criterion or behavior later phases must preserve]
 - Verify via: [signal `/execute` and `/ship` should be able to check]
+- Decision criteria: [comparison basis `/execute` should preserve]
+- Critical assumptions: [premises to monitor during execution]
+- Accepted trade-offs: [costs consciously accepted]
 - Invalidated if: [what evidence would make this direction wrong]
 - Needs human verification: [claim or decision the model cannot self-check, or "none"]
 ```
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, interpretive variety check, and handoff.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, and stop/pivot triggers.

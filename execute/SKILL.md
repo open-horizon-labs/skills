@@ -28,6 +28,7 @@ Pre-flight Checklist:
 [ ] Context loaded — do I understand the codebase and handoff?
 [ ] Scope bounded — what am I doing and not doing?
 [ ] Success criteria clear — how will I know when done?
+[ ] Decision basis clear — selected approach, criteria, assumptions, trade-offs, invalidation, and stop/pivot triggers carried forward?
 [ ] Authority boundaries clear — review, dissent, and human/domain-owner calls routed correctly?
 [ ] Readiness clear — why deepen now, what invalidates this, what triggers stop/pivot?
 ```
@@ -35,7 +36,7 @@ Pre-flight Checklist:
 If a box cannot be checked, stop and address it first. If the work is a one-way door and `/dissent` has not run, flag it before proceeding.
 
 Declare the phase shift:
-> "The task is [task]. The aim is [aim]. This ladders back to [selected approach]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Invalidated if [condition]. Stop/pivot if [trigger]."
+> "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
 ### Step 2: Build
 
@@ -104,4 +105,4 @@ Recommendation: [assessment]
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/ship` and `/review` use declared success criteria, delivered characteristics, verification, and authority/frame drift.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/execute` preserves the selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, and stop/pivot triggers; `/ship` and `/review` use declared success criteria, delivered characteristics, verification, and authority/frame drift.

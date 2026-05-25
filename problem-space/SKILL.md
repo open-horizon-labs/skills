@@ -62,7 +62,7 @@ If constraints, assumptions, or open questions remain implicit, you are not read
 ## Output Format
 
 ```markdown
-## Problem Space Map
+## Problem Space
 
 **Scope:** [what area this covers]
 

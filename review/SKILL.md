@@ -89,7 +89,7 @@ If the review surfaces new hard constraints, record them (`oh_record_guardrail_c
 ## Output Format
 
 ```
-## Review Summary
+## Review
 
 **Aim:** [original intent]
 **Status:** [Continue / Adjust / Reframe / Pause / Salvage]

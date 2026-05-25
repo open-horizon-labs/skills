@@ -42,4 +42,5 @@ Use this when the first frame feels too easy:
 - What does this frame reveal or make easier?
 - What does it hide or make harder?
 - What plausible alternate story would change the solution space?
+- Who would disagree, and what alternate story would they tell?
 - What evidence would show this is only a symptom?

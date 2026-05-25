@@ -54,8 +54,12 @@ Ask targeted questions about what could not be inferred:
 - What patterns or practices are sacred?
 
 #### Sensemaking & Reorientation
-- What signals mean pause and revisit the aim/problem-space?
-- Who or what can call drift, dissent, or salvage?
+- What signals mean the current story has stopped fitting reality and needs a pause/reframe?
+- Who or what can call drift, dissent, salvage, or a reframe?
+- What decisions require dissent before commitment?
+- What failures should trigger salvage rather than more execution?
+- What role boundaries should stay distinct (implementer, reviewer, dissenter, domain expert, final decision-maker)?
+- What evidence overrides the plan (tests, stakeholder feedback, operational signals, domain expertise)?
 - What local metis or guardrails should carry across sessions?
 
 #### What to Avoid

@@ -66,7 +66,8 @@ Ask:
 1. Does this frame enable action?
 2. What does it reveal or hide?
 3. What plausible alternate story would change the solution space?
-4. What evidence would show this is only a symptom?
+4. Who would disagree, and what alternate story would they tell?
+5. What evidence would show this is only a symptom?
 
 ## Output Format
 
@@ -91,6 +92,7 @@ Ask:
 - Reveals/enables: [what this framing makes visible or easier]
 - Hides/risks: [what this framing may obscure]
 - Plausible alternate: [one alternate story that would change the solution space]
+- Who disagrees: [stakeholder/role and the alternate story they would tell]
 
 ### Signal This Framing Is Wrong
 [What evidence would show this frame is misleading or only a symptom]

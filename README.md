@@ -78,6 +78,8 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/dissent` preserves contested meaning: contrary evidence, stress-tested story, and a shared decision point
 - `/salvage` preserves learning from failure: frame shifts, ownership/coordination breakdowns, and durable metis
 - `/distill` preserves metis quality: patterns promoted by evidence, mythology compacted or discarded
+
+Outcome alignment: strategic grounding and productive friction come from preserving intent, constraints, assumptions, optionality, and dissent before momentum hardens; redesign over recurring patches comes from frame-stress, frame-collapse, and salvage routes that expose broken interpretations instead of patching symptoms; persistent learning across sessions comes from teach-oh, salvage, and distill carrying situated metis, role boundaries, and guardrails forward.
 Across the tree, each artifact should satisfy necessity, viability, sufficiency, and connectedness: why this exists, why this path can work, why it is enough for now, and how it connects to the level above and below.
 
 Every step should pair a strategy (`what` and `why`) with a tactic (`how`). Tactics that do not ladder back to a parent objective are busy work; objectives without tactics are wishful thinking.
