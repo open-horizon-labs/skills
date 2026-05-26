@@ -40,7 +40,8 @@ Declare the phase shift:
 > "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
 
-Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, risk-retirement checks, invalidation checks, and stop/pivot triggers. If a named risk can be checked with a test or inspection, add that check before claiming completion.
+Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, risk-retirement checks, invalidation checks, and stop/pivot triggers. Every model-checkable named risk gets a check before completion; mark **Accepted with rationale** only when the risk is outside scope, not model-checkable in this environment, or requires human/domain judgment, and state why.
+
 ### Step 2: Build
 
 
@@ -67,10 +68,10 @@ Before declaring execution complete, review every risk, alternate frame, invalid
 For each one, record one of:
 
 - **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it.
-- **Accepted with rationale:** it remains possible but is explicitly outside scope or requires human/domain verification.
+- **Accepted with rationale:** it is outside scope, not model-checkable in this environment, or requires human/domain verification; the rationale names that boundary explicitly.
 - **Triggered:** evidence matched an invalidation or stop/pivot condition; pause and route to `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
 
-Do not mark execution complete with a model-checkable named risk left untested. Naming a risk and then shipping through it is drift.
+Do not mark execution complete with a model-checkable named risk left untested, and do not downgrade a handed-off check to "accepted" because it is inconvenient. Naming a risk and then shipping through it is drift.
 
 ### Step 4: Salvage if Needed
 
