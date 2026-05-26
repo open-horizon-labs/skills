@@ -104,7 +104,7 @@ We test this workflow against a companion sensemaking benchmark: small implement
 
 The companion bench is `open-horizon-labs/sensemaking-bench`; the calibrated comparison used `dashboard-cache-trap`, `notification-third-flag`, and `timeout-symptom-trap`.
 
-On the calibrated baseline-failure set, the answer was yes. In the same-runner/same-model comparison used for this PR, hidden pass rate moved from `1/9` without skills to `7/9` with the current adversarial risk-retirement flow.
+On the calibrated baseline-failure set, the answer was yes. In the initial same-runner/same-model comparison, hidden pass rate moved from `1/9` without skills to `7/9` with the current adversarial risk-retirement flow.
 
 | Condition | Hidden pass | What changed |
 |-----------|-------------|--------------|
@@ -116,7 +116,7 @@ Behaviorally, a skilled harness outperformed the unskilled one by changing the s
 
 The strongest gains came from tasks where the user request pointed at a symptom: duplicate notifications and timeout increases. The remaining weakness was narrower: dashboard payload-shape tasks still failed in some runs when agents removed obvious internal fields but did not derive the exact public field allowlist.
 
-Scope of the claim: the benchmark result is evidence for the current high-reasoning model/runner used in the trials. The result JSON did not record a public model label, so this README intentionally does not claim universal performance across every model or harness.
+Scope of the claim: the benchmark result is evidence for the high-reasoning model/runner used in the trials. The result JSON did not record a public model label, so this README intentionally does not claim universal performance across every model or harness.
 
 ### What This Workflow Cannot Do
 
