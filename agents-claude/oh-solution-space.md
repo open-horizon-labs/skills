@@ -53,7 +53,7 @@ For each candidate, answer:
 3. What is the main implementation or maintenance cost?
 4. What second-order problem or future option does it create?
 
-For any candidate that names a second-order problem, hidden assumption, or plausible alternate frame, decide its risk-retirement disposition using `/execute` vocabulary: **Retired by evidence**, **Accepted with rationale**, or **Triggered**. A named risk may not disappear in handoff.
+For any candidate that names a second-order problem, hidden assumption, or plausible alternate frame, decide its risk-retirement disposition using `/execute` vocabulary: **Retired by evidence**, **Accepted with rationale**, or **Triggered**. For every **Retired by evidence** item, name the tempting wrong patch or local maximum that the check must fail. A named risk may not disappear in handoff.
 
 ### Step 4: Check Interpretive Variety
 
@@ -63,9 +63,11 @@ If every candidate shares the same hidden frame, generate one different-frame ca
 
 ### Step 4.5: Build the Risk Retirement Plan
 
-Convert uncertainty into action before recommending. For each critical assumption, plausible alternate frame, and stop/pivot trigger, choose one planned disposition: **Retired by evidence** with a concrete check, **Accepted with rationale** because it is outside scope or requires human/domain judgment, or **Triggered** if evidence would invalidate the selected approach.
+Convert uncertainty into action before recommending. For each critical assumption, plausible alternate frame, and stop/pivot trigger, choose one planned disposition: **Retired by evidence** with an adversarial check, **Accepted with rationale** because it is outside scope or requires human/domain judgment, or **Triggered** if evidence would invalidate the selected approach.
 
-Do not defer the choice to `/execute`. If the selected option depends on ignoring a plausible alternate frame that is model-checkable now or cheaply during execution, add that check to the handoff. If no credible evidence path exists for a critical assumption, return to `/problem-statement` because the frame is not ready.
+An adversarial check must be able to fail the first workable idea, tempting band-aid, or local optimum that would leave the named risk alive. If the check would also pass the patch you are worried about, it is not a retirement check; strengthen it or route to `/problem-statement`.
+
+Do not defer the choice to `/execute`. If the selected option depends on ignoring a plausible alternate frame that is model-checkable now or cheaply during execution, add an adversarial check to the handoff. If no credible evidence path exists for a critical assumption, return to `/problem-statement` because the frame is not ready.
 
 ### Step 5: Recommend
 
@@ -98,9 +100,9 @@ Select the approach that is plausible enough under current constraints. If the r
 - Failure would teach: [what failure would mean and where learning routes]
 
 ### Risk Retirement Plan
-| Risk / Assumption / Alternate Frame | Planned Disposition | Required Evidence or Rationale | Stop/Pivot If |
-|-------------------------------------|---------------------|--------------------------------|---------------|
-| [Named uncertainty] | [Retired by evidence / Accepted with rationale / Triggered] | [test/check/rationale/human decision] | [trigger] |
+| Risk / Assumption / Alternate Frame | Planned Disposition | Tempting Patch This Must Fail | Required Evidence or Rationale | Stop/Pivot If |
+|-------------------------------------|---------------------|-------------------------------|--------------------------------|---------------|
+| [Named uncertainty] | [Retired by evidence / Accepted with rationale / Triggered] | [wrong-but-plausible local patch, or "N/A — accepted/triggered"] | [adversarial test/check/rationale/human decision] | [trigger] |
 
 ### Recommendation
 **Selected:** Option [X] - [Name]
@@ -117,7 +119,7 @@ Select the approach that is plausible enough under current constraints. If the r
 - Decision criteria: [comparison basis `/execute` should preserve]
 - Critical assumptions: [premises to monitor during execution]
 - Accepted trade-offs: [costs consciously accepted]
-- Risk retirement checks: [planned disposition plus tests/inspections/rationales required for every named risk or alternate frame]
+- Risk retirement checks: [planned disposition plus adversarial tests/inspections/rationales required for every named risk or alternate frame; each evidence check names the tempting patch it must fail]
 - Invalidated if: [what evidence would make this direction wrong]
 - Stop/pivot triggers: [conditions that require pause, escalation, or strategy change]
 - Needs human verification: [claim or decision the model cannot self-check, or "none"]

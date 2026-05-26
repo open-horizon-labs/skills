@@ -64,6 +64,8 @@ PHRASE_CONTRACTS = {
         "- Stop/pivot triggers:",
         "Planned Disposition",
         "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
     ),
     "agents-claude/oh-solution-space.md": (
         "### Risk Retirement Plan",
@@ -72,6 +74,8 @@ PHRASE_CONTRACTS = {
         "- Stop/pivot triggers:",
         "Planned Disposition",
         "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
     ),
     "agents-omp/oh-solution-space.md": (
         "### Risk Retirement Plan",
@@ -80,6 +84,8 @@ PHRASE_CONTRACTS = {
         "- Stop/pivot triggers:",
         "Planned Disposition",
         "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
     ),
     "execute/SKILL.md": (
         "### Risk Retirement",
@@ -87,6 +93,8 @@ PHRASE_CONTRACTS = {
         "risk-retirement results",
         "Every model-checkable named risk gets a check before completion",
         "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
     ),
     "agents-claude/oh-execute.md": (
         "### Risk Retirement",
@@ -94,6 +102,8 @@ PHRASE_CONTRACTS = {
         "risk-retirement results",
         "Every model-checkable named risk gets a check before completion",
         "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
     ),
     "agents-omp/oh-execute.md": (
         "### Risk Retirement",
@@ -101,6 +111,8 @@ PHRASE_CONTRACTS = {
         "risk-retirement results",
         "Every model-checkable named risk gets a check before completion",
         "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
     ),
     "review/SKILL.md": (
         "### Risk Retirement Review",
@@ -108,6 +120,8 @@ PHRASE_CONTRACTS = {
         "risk-retirement review",
         "incomplete execution",
         "better explains the problem",
+        "non-adversarial check",
+        "missing/adversarial check",
     ),
 }
 

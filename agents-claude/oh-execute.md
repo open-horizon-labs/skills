@@ -48,13 +48,13 @@ If a box cannot be checked, stop and address it first. If the work is a one-way 
 Declare the phase shift:
 > "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
-Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, risk-retirement checks, invalidation checks, and stop/pivot triggers. Every model-checkable named risk gets a check before completion; mark **Accepted with rationale** only when the risk is outside scope, not model-checkable in this environment, or requires human/domain judgment, and state why.
+Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, adversarial risk-retirement checks, invalidation checks, and stop/pivot triggers. Every model-checkable named risk gets a check before completion; each evidence check must name the tempting wrong patch it would fail. Mark **Accepted with rationale** only when the risk is outside scope, not model-checkable in this environment, or requires human/domain judgment, and state why.
 
 ### Step 2: Build
 
-Retire named risks as you build: each risk must become a passing test/check, an evidence-backed non-issue, or a pause/pivot.
+Retire named risks as you build: each risk must become a passing adversarial test/check, an evidence-backed non-issue, or a pause/pivot. A check is adversarial only if it could fail the first workable idea or local patch that would leave the risk alive.
 
-Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
+Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check that can falsify the tempting shortcut, not merely confirm the selected implementation's happy path. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
 
 ### Step 3: Detect Drift
 
@@ -75,11 +75,11 @@ Before declaring execution complete, review every risk, alternate frame, invalid
 
 For each one, record one of:
 
-- **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it.
+- **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it and would fail the tempting wrong patch or alternate failure mode.
 - **Accepted with rationale:** it is outside scope, not model-checkable in this environment, or requires human/domain verification; the rationale names that boundary explicitly.
 - **Triggered:** evidence matched an invalidation or stop/pivot condition; pause and route to `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
 
-Do not mark execution complete with a model-checkable named risk left untested, and do not downgrade a handed-off check to "accepted" because it is inconvenient. Naming a risk and then shipping through it is drift.
+Do not mark execution complete with a model-checkable named risk left untested, and do not downgrade a handed-off check to "accepted" because it is inconvenient. Do not count a non-adversarial check as retirement; if the check would pass the tempting wrong patch, route to Adjust. Naming a risk and then shipping through it is drift.
 
 ### Step 4: Salvage if Needed
 
@@ -108,9 +108,9 @@ Stop when the approach has reversed repeatedly, scope keeps expanding, oscillati
 - [test/check/manual observation]
 
 ### Risk Retirement
-| Risk / Assumption / Stop Trigger | Status | Evidence / Route |
-|----------------------------------|--------|------------------|
-| [Named item from handoff] | [retired / accepted / triggered] | [test/check/rationale/next route] |
+| Risk / Assumption / Stop Trigger | Status | Tempting Patch This Check Fails | Evidence / Route |
+|----------------------------------|--------|---------------------------------|------------------|
+| [Named item from handoff] | [retired / accepted / triggered] | [wrong-but-plausible local patch, or "N/A"] | [adversarial test/check/rationale/next route] |
 
 ### Needs Human Verification
 - [claim the model cannot independently confirm, or "none — because ..."]

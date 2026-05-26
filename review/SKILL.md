@@ -57,7 +57,7 @@ Before naming ordinary drift, ask whether the interpretation itself collapsed:
 
 **Frame Collapse** — the working interpretation no longer explains the evidence, constraints, or aim. Treat this separately from drift. Route it by where the break lives: back to `/problem-statement` for a bad frame, `/problem-space` for a bad situation map, `/aim` for changed intent, or `/salvage` when the session needs learning extraction before restart.
 
-A named alternate frame that remains model-checkable but untested is **incomplete execution**, not automatic frame collapse and not a note for later. Route to **Adjust** when the selected approach is still plausible and the missing check can be added. Route to **Reframe** only when evidence already invalidates the selected approach or the alternate frame better explains the problem than the current one.
+A named alternate frame that remains model-checkable but untested is **incomplete execution**, not automatic frame collapse and not a note for later. A named risk with a non-adversarial check is also incomplete: if the evidence would pass the tempting local patch, the risk was not retired. Route to **Adjust** when the selected approach is still plausible and the missing/adversarial check can be added. Route to **Reframe** only when evidence already invalidates the selected approach or the alternate frame better explains the problem than the current one.
 
 ### Step 4: Detect Drift
 
@@ -82,7 +82,7 @@ Route: [continue | adjust | /problem-statement | /problem-space | /aim | /salvag
 | Decision | When | Action |
 |----------|------|--------|
 | **Continue** | Aligned, on track, and named risks retired or explicitly accepted | Proceed with confidence |
-| **Adjust** | Minor drift, recoverable issue, or model-checkable named risk is still untested while the selected approach remains plausible | Add the missing check/correction and continue |
+| **Adjust** | Minor drift, recoverable issue, model-checkable named risk is still untested, or retirement evidence is non-adversarial while the selected approach remains plausible | Add the missing/adversarial check or correction and continue |
 | **Reframe** | Frame collapse, invalidation triggered, or evidence shows an alternate frame better explains the problem than the selected approach | Return to `/problem-statement`, `/problem-space`, or `/aim` |
 | **Pause** | Unclear aim, major questions, or required human/domain verification | Stop, clarify, then resume |
 | **Salvage** | Significant drift or failed frame needs extraction | Extract learning with `/salvage` |
@@ -112,7 +112,7 @@ If the review surfaces new hard constraints, record them (`oh_record_guardrail_c
 [List any drift found, or "None detected"]
 
 ### Risk Retirement Review
-[List each named risk / alternate frame / stop trigger from Solution Space and Execute with its evidence. Mark untested model-checkable items as Adjust unless observed evidence invalidates the selected approach; mark those as Reframe.]
+[List each named risk / alternate frame / stop trigger from Solution Space and Execute with its evidence. Mark untested model-checkable items or non-adversarial checks as Adjust unless observed evidence invalidates the selected approach; mark those as Reframe.]
 
 ### Needs Human Verification
 Claims that cannot be self-checked by the model and require independent human judgment:
