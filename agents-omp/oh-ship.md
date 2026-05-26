@@ -73,7 +73,9 @@ Ship remains delivery-focused: route failed verification or rollback learning to
 ## Output Format
 
 ```
-## Ship Report
+## Ship
+
+### Ship Report
 
 **Shipped:** [what was shipped]
 **Target:** [where it was shipped to]

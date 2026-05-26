@@ -96,8 +96,10 @@ This is not `/salvage`: reconstruct only enough to proceed, adjust, or reconside
 
 ## Output Format
 
-```
-## Dissent Report
+```markdown
+## Dissent
+
+### Dissent Report
 
 **Decision under review:** [what's being challenged]
 **Stakes:** [why this matters]

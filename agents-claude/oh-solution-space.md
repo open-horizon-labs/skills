@@ -74,7 +74,9 @@ Select the approach that is plausible enough under current constraints. If the r
 ## Output Format
 
 ```markdown
-## Solution Space Analysis
+## Solution Space
+
+### Solution Space Analysis
 
 **Problem:** [One sentence]
 **Key Constraint:** [The binding constraint]

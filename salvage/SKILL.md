@@ -50,7 +50,9 @@ If repeated salvages surface the same learning, run `/distill`; the corpus has k
 ## Output Format
 
 ```markdown
-## Salvage Report
+## Salvage
+
+### Salvage Report
 
 **Salvaged:** [date/session identifier]
 **Reason:** [why this work is being salvaged]

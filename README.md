@@ -90,6 +90,14 @@ Context should privilege situated metis over generic advice. Persist the non-obv
 
 Skill prompts should stay hot-path sized. Move conditional detail into JIT references and load it only when it changes the decision or output quality. More context is not automatically more clarity.
 
+Contract shape is executable. When changing skill output templates, session handoff text, or generated agent copies, run:
+
+```bash
+python3 scripts/validate_skill_contracts.py
+```
+
+The validator guards against the CodeRabbit class of failures: emitted section anchors drifting from persisted session anchors, named obligations disappearing between phases, and generated agent prompts losing the source skill contract.
+
 ### What This Workflow Cannot Do
 
 This workflow improves reasoning discipline: it makes aims explicit, surfaces assumptions, adds friction before commitment, and preserves context across phases. It does not make model reasoning inspectable, force logical soundness, or eliminate the gap between rhetorical and logical completeness. External verification, human judgment, and independent challenge remain necessary. The workflow makes those things easier to practice — it does not replace them.

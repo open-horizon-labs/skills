@@ -65,7 +65,9 @@ Select the approach that is plausible enough under current constraints. If the r
 ## Output Format
 
 ```markdown
-## Solution Space Analysis
+## Solution Space
+
+### Solution Space Analysis
 
 **Problem:** [One sentence]
 **Key Constraint:** [The binding constraint]
@@ -114,4 +116,4 @@ Select the approach that is plausible enough under current constraints. If the r
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, and stop/pivot triggers.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, risk-retirement checks, invalidation signal, and stop/pivot triggers.
