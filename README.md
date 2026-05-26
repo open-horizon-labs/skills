@@ -71,10 +71,10 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/aim` preserves intent: behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding evidence
 - `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
 - `/problem-statement` preserves the frame: plausible working story, constraints, assumptions, pressure test, and invalidation signal
-- `/solution-space` preserves optionality: materially different candidates, interpretive variety, accepted trade-offs, and execution handoff
-- `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, and decisions that need review, dissent, or human judgment
+- `/solution-space` preserves optionality: materially different candidates, interpretive variety, accepted trade-offs, and adversarial risk-retirement checks
+- `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, adversarial checks that would fail the tempting local patch, and decisions that need review, dissent, or human judgment
 - `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
-- `/review` preserves independent judgment: result vs. aim, contract drift, and frame collapse routed separately from ordinary implementation drift
+- `/review` preserves independent judgment: result vs. aim, contract drift, incomplete risk retirement, and frame collapse routed separately from ordinary implementation drift
 - `/dissent` preserves contested meaning: contrary evidence, stress-tested story, and a shared decision point
 - `/salvage` preserves learning from failure: frame shifts, ownership/coordination breakdowns, and durable metis
 - `/distill` preserves metis quality: patterns promoted by evidence, mythology compacted or discarded
@@ -97,6 +97,26 @@ python3 scripts/validate_skill_contracts.py
 ```
 
 The validator guards against the CodeRabbit class of failures: emitted section anchors drifting from persisted session anchors, named obligations disappearing between phases, and generated agent prompts losing the source skill contract.
+
+### Behavioral Evidence
+
+We test this workflow against a companion sensemaking benchmark: small implementation tasks where visible tests pass easily, but hidden checks catch the model stopping at the first plausible fix. The point is not to prove universal intelligence. The point is to ask a practical question: does the same model/runner behave better when the harness forces aim, framing, solution comparison, and adversarial risk retirement?
+
+The companion bench is `open-horizon-labs/sensemaking-bench`; the calibrated comparison used `dashboard-cache-trap`, `notification-third-flag`, and `timeout-symptom-trap`.
+
+On the calibrated baseline-failure set, the answer was yes. In the same-runner/same-model comparison used for this PR, hidden pass rate moved from `1/9` without skills to `7/9` with the current adversarial risk-retirement flow.
+
+| Condition | Hidden pass | What changed |
+|-----------|-------------|--------------|
+| No skills | `1/9` | Agent usually made visible tests pass and stopped |
+| Risk-routing skills | `2/9` | Agent named risks, but could still retire them with weak evidence |
+| Adversarial risk-retirement skills | `7/9` | Agent had to name the tempting wrong patch and add checks that would fail it |
+
+Behaviorally, a skilled harness outperformed the unskilled one by changing the stopping condition: not "visible tests pass," but "visible tests pass, model-checkable risks are retired by checks that would fail the tempting shortcut, and remaining risks are explicitly out of model-checkable scope."
+
+The strongest gains came from tasks where the user request pointed at a symptom: duplicate notifications and timeout increases. The remaining weakness was narrower: dashboard payload-shape tasks still failed in some runs when agents removed obvious internal fields but did not derive the exact public field allowlist.
+
+Scope of the claim: the benchmark result is evidence for the current high-reasoning model/runner used in the trials. The result JSON did not record a public model label, so this README intentionally does not claim universal performance across every model or harness.
 
 ### What This Workflow Cannot Do
 
