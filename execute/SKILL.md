@@ -31,6 +31,7 @@ Pre-flight Checklist:
 [ ] Decision basis clear — selected approach, criteria, assumptions, trade-offs, invalidation, and stop/pivot triggers carried forward?
 [ ] Authority boundaries clear — review, dissent, and human/domain-owner calls routed correctly?
 [ ] Readiness clear — why deepen now, what invalidates this, what triggers stop/pivot?
+[ ] Risk retirement clear — every named risk, alternate frame, invalidation signal, and stop/pivot trigger has a concrete check or an explicit evidence-backed reason it is out of scope?
 ```
 
 If a box cannot be checked, stop and address it first. If the work is a one-way door and `/dissent` has not run, flag it before proceeding.
@@ -38,8 +39,12 @@ If a box cannot be checked, stop and address it first. If the work is a one-way 
 Declare the phase shift:
 > "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
+
+Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, risk-retirement checks, invalidation checks, and stop/pivot triggers. If a named risk can be checked with a test or inspection, add that check before claiming completion.
 ### Step 2: Build
 
+
+Retire named risks as you build: each risk must become a passing test/check, an evidence-backed non-issue, or a pause/pivot.
 Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
 
 ### Step 3: Detect Drift
@@ -54,6 +59,18 @@ Drift Check:
 ```
 
 Aligned: continue. Minor drift: note and refocus. Significant drift: pause, refocus, confirm scope change, or salvage. Lost: invoke `/salvage`.
+
+### Step 3.5: Risk Retirement Gate
+
+Before declaring execution complete, review every risk, alternate frame, invalidation signal, and stop/pivot trigger inherited from `/solution-space`.
+
+For each one, record one of:
+
+- **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it.
+- **Accepted with rationale:** it remains possible but is explicitly outside scope or requires human/domain verification.
+- **Triggered:** evidence matched an invalidation or stop/pivot condition; pause and route to `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
+
+Do not mark execution complete with a model-checkable named risk left untested. Naming a risk and then shipping through it is drift.
 
 ### Step 4: Salvage if Needed
 
@@ -80,6 +97,11 @@ Stop when the approach has reversed repeatedly, scope keeps expanding, oscillati
 
 ### Verification
 - [test/check/manual observation]
+
+### Risk Retirement
+| Risk / Assumption / Stop Trigger | Status | Evidence / Route |
+|----------------------------------|--------|------------------|
+| [Named item from handoff] | [retired / accepted / triggered] | [test/check/rationale/next route] |
 
 ### Needs Human Verification
 - [claim the model cannot independently confirm, or "none — because ..."]
@@ -109,4 +131,4 @@ Recommendation: [assessment]
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/execute` preserves the selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, and stop/pivot triggers; `/ship` and `/review` use declared success criteria, delivered characteristics, verification, and authority/frame drift.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/execute` preserves the selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, stop/pivot triggers, and risk-retirement results; `/ship` and `/review` use declared success criteria, delivered characteristics, verification, risk-retirement evidence, and authority/frame drift.

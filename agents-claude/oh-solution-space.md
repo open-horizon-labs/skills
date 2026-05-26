@@ -53,11 +53,19 @@ For each candidate, answer:
 3. What is the main implementation or maintenance cost?
 4. What second-order problem or future option does it create?
 
+For any candidate that names a second-order problem, hidden assumption, or plausible alternate frame, decide how that risk will be retired. A named risk may not disappear in handoff; route it to a verification check, explicit rejection with evidence, or a stop/pivot trigger.
+
 ### Step 4: Check Interpretive Variety
 
 Make sure the option set is not one frame in costumes. Name which option assumes the current frame, which tests it, and what failure would teach.
 
 If every candidate shares the same hidden frame, generate one different-frame candidate or return to `/problem-statement`.
+
+### Step 4.5: Build the Risk Retirement Plan
+
+Convert uncertainty into action before recommending. For each critical assumption, plausible alternate frame, and stop/pivot trigger, specify the concrete check that will retire it during `/execute` or `/review`.
+
+If the selected option depends on ignoring a plausible alternate frame that can be checked cheaply, do not ignore it. Either add the check to the execution handoff or return to `/problem-statement` because the frame is not ready.
 
 ### Step 5: Recommend
 
@@ -87,6 +95,11 @@ Select the approach that is plausible enough under current constraints. If the r
 - Current-frame test: [which option most assumes/tests the current frame]
 - Failure would teach: [what failure would mean and where learning routes]
 
+### Risk Retirement Plan
+| Risk / Assumption / Alternate Frame | Retire By | Required Evidence | Stop/Pivot If |
+|-------------------------------------|-----------|-------------------|---------------|
+| [Named uncertainty] | [test / code inspection / manual check / human decision] | [observable result] | [trigger] |
+
 ### Recommendation
 **Selected:** Option [X] - [Name]
 **Level:** [Band-Aid / Local Optimum / Reframe / Redesign]
@@ -102,6 +115,7 @@ Select the approach that is plausible enough under current constraints. If the r
 - Decision criteria: [comparison basis `/execute` should preserve]
 - Critical assumptions: [premises to monitor during execution]
 - Accepted trade-offs: [costs consciously accepted]
+- Risk retirement checks: [tests/inspections required for every named risk or alternate frame]
 - Invalidated if: [what evidence would make this direction wrong]
 - Stop/pivot triggers: [conditions that require pause, escalation, or strategy change]
 - Needs human verification: [claim or decision the model cannot self-check, or "none"]
@@ -109,4 +123,4 @@ Select the approach that is plausible enough under current constraints. If the r
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, and stop/pivot triggers.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, risk-retirement checks, invalidation signal, and stop/pivot triggers.
