@@ -14,361 +14,117 @@ If no session file is referenced, produce your full output as text for the calle
 
 # /solution-space
 
-Explore candidate solutions before committing to implementation. The trap is defending the first workable idea.
+Explore candidate solutions before committing. The trap is defending the first workable idea.
 
-Solution Space sits between Problem Statement and Implementation. You have the problem framed; now map the approaches before picking one.
+Solution space is plausibility-driven: create a coherent enough story to choose the next action, not a perfect map of every possible option. Detail earns its place only when it changes the recommendation.
 
 ## When to Use
 
-Invoke `/solution-space` when:
+- Problem is framed and more than one approach is viable
+- You are about to start coding
+- Patches or flags are accumulating
+- You feel attached to the first idea
 
-- **Problem is understood** - You have a clear problem statement
-- **Multiple approaches seem viable** - Not obvious which path is best
-- **You're about to start coding** - Pause and explore before committing
-- **Patches keep accumulating** - Third config flag for the same bug
-- **You feel attached to your first idea** - That's the warning sign
+**Skip when:** Still clarifying the problem. Use `/problem-statement` first.
 
-**Do not use when:** You're still clarifying the problem. Use `/problem-statement` first. Solution Space assumes the problem is framed.
+## JIT References
 
-## The Local Maximum Trap
-
-> "The hardest part of design has never been coming up with ideas. It is letting go of the first workable idea to look for better ones."
-
-Exploration is cheap. The failure mode is defending the first solution that works.
-
-**Signs you're stuck on a local maximum:**
-- First solution considered is the only solution considered
-- You're explaining why alternatives won't work before trying them
-- You're acting as a crafter (defending) rather than an editor (filtering)
-- Implementation details discussed before approaches compared
-
-## The Escalation Ladder
-
-Not all problems need redesigns. The ladder helps you find the right altitude.
-
-### Level 1: Band-Aid Fix
-**Don't default to this.** Patch the symptom.
-
-- Fine under deadline pressure
-- Toxic as habit
-- Signal: "This will break again"
-
-*Example: Add a null check. Catch the exception. Hardcode the edge case.*
-
-### Level 2: Local Optimum
-**Better, but limited.** Optimize within current assumptions.
-
-- Classic refactor trap
-- Improves what exists without questioning it
-- Signal: "This is cleaner but the same shape"
-
-*Example: Extract a method. Add a parameter. Refactor for readability.*
-
-### Level 3: Reframe
-**Now you're thinking.** Question the problem statement.
-
-- Different framing yields different solutions
-- Often reveals the actual constraint
-- Signal: "What if the problem is actually..."
-
-*Example: "We need faster cache invalidation" becomes "Why do we cache this at all?"*
-
-### Level 4: Redesign
-**This is the goal.** Change the system so the problem doesn't exist.
-
-- The higher peak, the terraform
-- Problems dissolve rather than get solved
-- Signal: "With this change, we wouldn't need to..."
-
-*Example: Instead of fixing sync conflicts, make the data flow unidirectional.*
+Load [references/depth.md](references/depth.md) only when options are high-stakes, too similar, or the recommendation feels overconfident.
 
 ## The Process
 
-### Step 1: State the Problem (Confirm)
+### Step 1: Confirm the Frame
 
-Before exploring solutions, confirm the problem statement:
+> "The problem we're solving is: [statement]. The binding constraint is: [constraint]. The working story is: [plausible frame]. Success would look like: [signal]."
 
-> "The problem we're solving is: [statement]. The key constraint is: [constraint]. Success looks like: [outcome]."
+If you cannot state this clearly, return to `/problem-statement`. Do not add detail to compensate for an unclear frame.
 
-If you can't state this clearly, go back to `/problem-statement`.
+### Step 2: Generate Candidates
 
-### Step 2: Generate Candidates (Breadth)
+List 3-4 materially different candidates before evaluating. Include the obvious option, status quo when real, and at least one option that changes altitude: band-aid, local optimum, reframe, or redesign.
 
-List at least 3-4 candidate approaches before evaluating any:
+### Step 3: Evaluate Only Decision-Changing Differences
 
-```markdown
-## Candidate Solutions
+Before scoring, name the decision criteria, critical assumptions, and constraints that eliminate options early. Then prune aggressively.
 
-### Option A: [Name]
-- Approach: [Brief description]
-- Level: [Band-Aid / Local Optimum / Reframe / Redesign]
-- Trade-off: [Main cost]
+For each candidate, answer:
+1. Does it solve the stated problem?
+2. What frame does it assume?
+3. What is the main implementation or maintenance cost?
+4. What second-order problem or future option does it create?
 
-### Option B: [Name]
-...
-```
+For any candidate that names a second-order problem, hidden assumption, or plausible alternate frame, decide its risk-retirement disposition using `/execute` vocabulary: **Retired by evidence**, **Accepted with rationale**, or **Triggered**. For every **Retired by evidence** item, name the tempting wrong patch or local maximum that the check must fail. A named risk may not disappear in handoff.
 
-**Rules for this step:**
-- No evaluation yet - just generation
-- Include at least one approach from a higher level than your instinct
-- Include the "obvious" solution even if you don't like it
+### Step 4: Check Interpretive Variety
 
-### Step 3: Evaluate Trade-offs (Depth)
+Make sure the option set is not one frame in costumes. Name which option assumes the current frame, which tests it, and what failure would teach.
 
-For each candidate, assess:
+If every candidate shares the same hidden frame, generate one different-frame candidate or return to `/problem-statement`.
 
-1. **Does it solve the stated problem?** (Not a related problem)
-2. **What's the implementation cost?** (Time, complexity, risk)
-3. **What's the maintenance cost?** (Ongoing burden)
-4. **Does it create new problems?** (Second-order effects)
-5. **Does it enable future options?** (Optionality)
+### Step 4.5: Build the Risk Retirement Plan
 
-### Step 4: Recommend with Reasoning
+Convert uncertainty into action before recommending. For each critical assumption, plausible alternate frame, and stop/pivot trigger, choose one planned disposition: **Retired by evidence** with an adversarial check, **Accepted with rationale** because it is outside scope or requires human/domain judgment, or **Triggered** if evidence would invalidate the selected approach.
 
-Make a recommendation and state why:
+An adversarial check must be able to fail the first workable idea, tempting band-aid, or local optimum that would leave the named risk alive. If the check would also pass the patch you are worried about, it is not a retirement check; strengthen it or route to `/problem-statement`.
 
-```markdown
-## Recommendation
+Do not defer the choice to `/execute`. If the selected option depends on ignoring a plausible alternate frame that is model-checkable now or cheaply during execution, add an adversarial check to the handoff. If no credible evidence path exists for a critical assumption, return to `/problem-statement` because the frame is not ready.
 
-**Approach:** [Selected option]
-**Level:** [Band-Aid / Local Optimum / Reframe / Redesign]
+### Step 5: Recommend
 
-**Why this one:**
-- [Reason 1]
-- [Reason 2]
-
-**Why not the others:**
-- Option A: [Reason rejected]
-- Option B: [Reason rejected]
-
-**Known trade-offs we're accepting:**
-- [Trade-off 1]
-- [Trade-off 2]
-```
-
-### Step 5: Check for Local Maximum
-
-Before committing, ask:
-
-- Did I defend my first idea or actually explore?
-- Is there a higher-level approach I dismissed too quickly?
-- Am I optimizing the wrong thing?
-
-If you explored genuinely and still landed on the first idea, that's fine. The danger is never looking.
+Select the approach that is plausible enough under current constraints. If the recommendation is a one-way door — architecture, public API, data model, external commitment — run `/dissent` before `/execute`.
 
 ## Output Format
 
 ```markdown
-## Solution Space Analysis
+## Solution Space
+
+### Solution Space Analysis
 
 **Problem:** [One sentence]
 **Key Constraint:** [The binding constraint]
+**Working Story:** [The plausible frame that makes this recommendation sensible]
+**Success Signal:** [What later phases should verify]
+**Decision Criteria:** [What matters most and how options were compared]
+**Critical Assumptions:** [Premises the selected approach depends on]
 
 ### Candidates Considered
-
-| Option | Level | Approach | Trade-off |
-|--------|-------|----------|-----------|
-| A | [Level] | [Brief] | [Cost] |
+| Option | Level | Approach | Main Trade-off |
+|--------|-------|----------|----------------|
+| A | [Band-Aid / Local Optimum / Reframe / Redesign] | [Brief] | [Cost] |
 | B | [Level] | [Brief] | [Cost] |
 | C | [Level] | [Brief] | [Cost] |
 
-### Evaluation
+### Interpretive Variety Check
+- Same frame or different frames? [brief answer]
+- Current-frame test: [which option most assumes/tests the current frame]
+- Failure would teach: [what failure would mean and where learning routes]
 
-**Option A: [Name]**
-- Solves stated problem: [Yes/Partially/No]
-- Implementation cost: [Low/Medium/High]
-- Maintenance burden: [Low/Medium/High]
-- Second-order effects: [Description]
-
-[Repeat for each option]
+### Risk Retirement Plan
+| Risk / Assumption / Alternate Frame | Planned Disposition | Tempting Patch This Must Fail | Required Evidence or Rationale | Stop/Pivot If |
+|-------------------------------------|---------------------|-------------------------------|--------------------------------|---------------|
+| [Named uncertainty] | [Retired by evidence / Accepted with rationale / Triggered] | [wrong-but-plausible local patch, or "N/A — accepted/triggered"] | [adversarial test/check/rationale/human decision] | [trigger] |
 
 ### Recommendation
-
 **Selected:** Option [X] - [Name]
 **Level:** [Band-Aid / Local Optimum / Reframe / Redesign]
-
-**Rationale:** [Why this approach fits the constraints]
+**Rationale:** [Why this approach is plausible enough under current constraints]
 
 **Accepted trade-offs:**
 - [Trade-off 1]
 - [Trade-off 2]
 
-### Implementation Notes
-
-[Any specific considerations for the selected approach]
+### Execution Handoff
+- Preserve: [criterion or behavior later phases must preserve]
+- Verify via: [signal `/execute` and `/ship` should be able to check]
+- Decision criteria: [comparison basis `/execute` should preserve]
+- Critical assumptions: [premises to monitor during execution]
+- Accepted trade-offs: [costs consciously accepted]
+- Risk retirement checks: [planned disposition plus adversarial tests/inspections/rationales required for every named risk or alternate frame; each evidence check names the tempting patch it must fail]
+- Invalidated if: [what evidence would make this direction wrong]
+- Stop/pivot triggers: [conditions that require pause, escalation, or strategy change]
+- Needs human verification: [claim or decision the model cannot self-check, or "none"]
 ```
 
-## Examples
+## Session Handoff
 
-### Example 1: Performance Problem
-
-```
-/solution-space
-
-Users report the dashboard is slow. Loading takes 8 seconds.
-```
-
-**Output:**
-```markdown
-## Solution Space Analysis
-
-**Problem:** Dashboard loads in 8 seconds; users expect <2 seconds
-**Key Constraint:** Can't rewrite the entire frontend this quarter
-
-### Candidates Considered
-
-| Option | Level | Approach | Trade-off |
-|--------|-------|----------|-----------|
-| A | Band-Aid | Add loading spinner | Doesn't fix slowness |
-| B | Local Optimum | Add caching layer | Cache invalidation complexity |
-| C | Reframe | Lazy-load dashboard sections | Changes UX slightly |
-| D | Redesign | Stream data, render incrementally | Larger change |
-
-### Evaluation
-
-**Option A: Loading Spinner**
-- Solves stated problem: No (perception only)
-- Implementation cost: Low
-- Second-order: Users still wait 8 seconds
-
-**Option B: Caching Layer**
-- Solves stated problem: Partially (helps repeat visits)
-- Implementation cost: Medium
-- Second-order: Stale data risk, invalidation complexity
-
-**Option C: Lazy Loading**
-- Solves stated problem: Yes (perceived speed)
-- Implementation cost: Medium
-- Second-order: Slight UX change, content shifts
-
-**Option D: Streaming Render**
-- Solves stated problem: Yes (actual + perceived)
-- Implementation cost: High
-- Second-order: Enables future improvements, larger change
-
-### Recommendation
-
-**Selected:** Option C - Lazy Loading
-**Level:** Reframe
-
-**Rationale:** The problem isn't "dashboard is slow" - it's "users wait before seeing anything useful." Lazy loading shows useful content in <1s while loading the rest. Lower cost than streaming, better than caching.
-
-**Accepted trade-offs:**
-- Content will shift as sections load
-- Need to prioritize which sections load first
-```
-
-### Example 2: The Third Config Flag
-
-```
-/solution-space
-
-We have a bug where notifications fire twice. This is the third
-config flag we're adding to work around notification timing issues.
-```
-
-**Output:**
-```markdown
-## Solution Space Analysis
-
-**Problem:** Notifications fire twice; third config flag proposed
-**Key Constraint:** Pattern of band-aids suggests systemic issue
-
-### Candidates Considered
-
-| Option | Level | Approach | Trade-off |
-|--------|-------|----------|-----------|
-| A | Band-Aid | Add debounce flag | 4th flag incoming |
-| B | Local Optimum | Consolidate notification logic | Still reactive model |
-| C | Reframe | Why do we notify on this event? | May simplify |
-| D | Redesign | Event sourcing for notifications | Larger change |
-
-### Evaluation
-
-**Option A: Debounce Flag**
-- Solves stated problem: Temporarily
-- Second-order: Maintenance nightmare, flags interact
-
-**Option B: Consolidate Logic**
-- Solves stated problem: Probably
-- Second-order: Still treating symptoms
-
-**Option C: Question the Trigger**
-- Solves stated problem: Possibly dissolves it
-- Second-order: May reveal unnecessary complexity
-
-**Option D: Event Sourcing**
-- Solves stated problem: Yes, prevents duplicates by design
-- Second-order: Significant refactor
-
-### Recommendation
-
-**Selected:** Option C - Reframe, then possibly D
-**Level:** Reframe (investigation)
-
-**Rationale:** Three config flags is a code smell. Before adding a fourth, understand why notifications are triggered from multiple paths. The duplication likely indicates unclear ownership of the notification concern.
-
-**Next step:** Map all notification trigger points. If >3 paths trigger the same notification, the problem isn't timing - it's architecture.
-```
-
-## Session Persistence
-
-This skill can persist context to `.oh/<session>.md` for use by subsequent skills.
-
-**If session name provided** (`/solution-space auth-refactor`):
-- Reads/writes `.oh/auth-refactor.md` directly
-
-**If no session name provided** (`/solution-space`):
-- After producing the solution space analysis, offer to save it:
-  > "Save to session? [suggested-name] [custom] [skip]"
-- Suggest a name based on git branch or the problem being solved
-
-**Reading:** Check for existing session file. Read prior skill outputs—**Aim**, **Problem Statement**, **Problem Space**—to understand what we're solving and the constraints.
-
-**Writing:** After producing output, write the solution space analysis to the session file:
-
-```markdown
-## Solution Space
-**Updated:** <timestamp>
-
-[solution space analysis and recommendation]
-```
-
-## Adaptive Enhancement
-
-### Base Skill (prompt only)
-Works anywhere. Produces solution space analysis for discussion. No persistence.
-
-### With .oh/ session file
-- Reads `.oh/<session>.md` for prior context (aim, problem statement, constraints)
-- Writes solution analysis and recommendation to the session file
-- `/execute` can read the selected approach
-
-### With Open Horizons MCP
-- Queries related past solution decisions
-- Finds similar problems across endeavors
-- Logs the solution space exploration and decision
-- Session file serves as local cache
-
-## Position in Framework
-
-**Comes after:** `/problem-statement` (you need a framed problem to evaluate solutions against).
-**Leads to:** `/execute` to implement, or `/dissent` to challenge the recommendation.
-**Can loop back to:** `/problem-statement` (if exploration reveals the problem is mis-framed).
-
-## Leads To
-
-After solution-space, typically:
-- `/execute` - Implement the selected approach
-- `/dissent` - If the recommendation feels too easy
-- `/problem-statement` - If exploration revealed the problem is mis-framed
-
-## Repo-Native Alignment MCP
-When rna-server tools are available:
-- Call `oh_search_context("solutions tried for [problem]", artifact_types: ["metis"])` for past approaches
-- Call `oh_search_context("constraints for [area]", artifact_types: ["guardrail"])` to validate candidates
-- After selecting a solution: call `oh_record_metis` to capture the decision rationale
-
----
-
-**Remember:** The goal isn't to always pick Redesign. It's to know you explored before committing. A deliberate Band-Aid beats an accidental one.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, risk-retirement checks, invalidation signal, and stop/pivot triggers.

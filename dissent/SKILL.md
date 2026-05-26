@@ -1,6 +1,6 @@
 ---
 name: dissent
-description: Devil's advocate. Seek contrary evidence before locking in. Use when about to make a significant decision, when confidence is high but stakes are higher, or when the team is converging too quickly.
+description: Devil's advocate. Seek contrary evidence before locking in. Use when about to make a significant decision, when confidence is high but stakes are higher, or when people are converging too quickly.
 ---
 
 # /dissent
@@ -11,7 +11,7 @@ Dissent is not attack. It's actively seeking reasons you might be wrong.
 
 ## When to Use
 
-Invoke `/dissent` when: about to lock in a one-way door (architecture, public API, major hires), confidence is high but stakes are higher, team is converging too quickly, you're defending a position, or the path forward seems obvious.
+Invoke `/dissent` when: about to lock in a one-way door (architecture, public API, major hires), confidence is high but stakes are higher, people are converging too quickly, you're defending a position, or the path forward seems obvious.
 
 **Do not use when:** Gathering initial options or brainstorming. Dissent stress-tests decisions, not generates them.
 
@@ -74,7 +74,19 @@ Risk if wrong: [what happens]
 Test: [how to validate before committing]
 ```
 
-### Step 5: Decide
+### Step 5: Reconstruct the Story
+
+Dissent must leave enough shared meaning to decide. After objections and assumptions, restate the situation model:
+
+- **Still true:** what survived the challenge
+- **Weakest assumption:** the one most likely to break the decision
+- **Changed situation model:** what the contrary evidence changed
+- **Changed beliefs:** what confidence moved up or down
+- **Next action:** the smallest action that fits the updated story
+
+This is not `/salvage`: reconstruct only enough to proceed, adjust, or reconsider.
+
+### Step 6: Decide
 
 - **PROCEED** — no critical flaws found; decision strengthened
 - **ADJUST** — issues surfaced that can be addressed; modify the approach
@@ -84,8 +96,10 @@ Test: [how to validate before committing]
 
 ## Output Format
 
-```
-## Dissent Report
+```markdown
+## Dissent
+
+### Dissent Report
 
 **Decision under review:** [what's being challenged]
 **Stakes:** [why this matters]
@@ -109,6 +123,13 @@ Test: [how to validate before committing]
 |------------|----------|---------------|------|
 | [Assumption 1] | [Evidence] | [Risk] | [Test] |
 
+### Reconstructed Story
+- Still true: [what survived dissent]
+- Weakest assumption: [assumption most likely to break]
+- Changed situation model: [what changed]
+- Changed beliefs: [confidence updates]
+- Next action: [smallest fitting action]
+
 ### Decision
 
 **Recommendation:** [PROCEED / ADJUST / RECONSIDER]
@@ -118,22 +139,6 @@ Test: [how to validate before committing]
 **Follow-up artifact?** [ADR / decision note / none — include path if needed]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Problem Statement, Solution Space — context for the decision being challenged.
-
-**Writes:** Dissent report:
-
-```markdown
-## Dissent
-**Updated:** <timestamp>
-**Decision:** [PROCEED | ADJUST | RECONSIDER]
-
-[dissent report content]
-```
-
-## Position in Framework
-
-**Combines with:** `/solution-space` (challenge the recommendation), `/problem-statement` (challenge the framing), `/execute` (before one-way doors).
-**Leads to:** PROCEED (continue with confidence), ADJUST (modify approach), or RECONSIDER (back to solution-space).
-**This is not a phase:** Dissent is an overlay you invoke when stakes are high.
+If a session file is in use, replace or append `## Dissent`. Preserve recommendation, reasoning, assumptions tested, and any follow-up artifact path.

@@ -5,94 +5,89 @@ description: Do the work. Pre-flight, build, detect drift, salvage if needed. Us
 
 # /execute
 
-Bridge from Solution Space to shipped code. Pre-flight, build, detect drift, salvage if needed.
-
-Execute sits within **Intent → Execution → Review**. It contains an inner loop: build, check alignment, course-correct or salvage.
+Bridge from Solution Space to shipped code: pre-flight, build, detect drift, course-correct or salvage.
 
 ## When to Use
 
-Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and you're ready to build.
+Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and you are ready to build.
 
-**Do not use when:** Aim is unclear (`/aim`), still exploring (`/solution-space`), or problem is ambiguous (`/problem-space`, `/problem-statement`).
+**Do not use when:** Aim is unclear (`/aim`), options are still open (`/solution-space`), or the problem is ambiguous (`/problem-space`, `/problem-statement`).
+
+## JIT References
+
+Load [references/drift-boundaries.md](references/drift-boundaries.md) when execution starts changing the aim, scope, frame, or decision authority, or when the work may be hard to reverse.
 
 ## The Execute Process
 
-### Step 1: Pre-flight Check
+### Step 1: Pre-flight
 
-Before writing code, verify alignment:
-
-```
+```markdown
 Pre-flight Checklist:
-[ ] Aim is clear - what outcome am I producing?
-[ ] Constraints known - what must I NOT break?
-[ ] Context loaded - do I have the codebase understanding I need?
-[ ] Scope bounded - what am I specifically doing (and NOT doing)?
-[ ] Success criteria - how will I know when I'm done?
-[ ] Readiness clear - why am I deepening now, what invalidates this direction, and what should trigger a stop/pivot?
+[ ] Aim is clear — what outcome am I producing?
+[ ] Constraints known — what must I not break?
+[ ] Context loaded — do I understand the codebase and handoff?
+[ ] Scope bounded — what am I doing and not doing?
+[ ] Success criteria clear — how will I know when done?
+[ ] Decision basis clear — selected approach, criteria, assumptions, trade-offs, invalidation, and stop/pivot triggers carried forward?
+[ ] Authority boundaries clear — review, dissent, and human/domain-owner calls routed correctly?
+[ ] Readiness clear — why deepen now, what invalidates this, what triggers stop/pivot?
+[ ] Risk retirement clear — every named risk, alternate frame, invalidation signal, and stop/pivot trigger has a concrete check or an explicit evidence-backed reason it is out of scope?
 ```
 
-If any box can't be checked, stop and address it first.
+If a box cannot be checked, stop and address it first. If the work is a one-way door and `/dissent` has not run, flag it before proceeding.
 
-If the work involves a one-way or hard-to-reverse decision and `/dissent` has not been run, flag it now. Cheap exploration before commitment is the point of the workflow; skipping challenge before a one-way door is the most expensive version of saving time.
+Declare the phase shift:
+> "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
 
-Make the phase shift explicit:
-
- > "The task is [task]. The aim is [aim]. This ladders back to [selected approach or parent objective]. I'm specifically doing [scope]. I will NOT be touching [out of scope]. Success looks like [criteria]. I'm ready to deepen because [reason]. This direction is invalidated if [condition]. I will stop or pivot if [trigger]."
-
-Those declared success criteria become the delivery contract for later phases: `/ship` should be able to verify what was promised, not just whether something deployed.
+Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, adversarial risk-retirement checks, invalidation checks, and stop/pivot triggers. Every model-checkable named risk gets a check before completion; each evidence check must name the tempting wrong patch it would fail. Mark **Accepted with rationale** only when the risk is outside scope, not model-checkable in this environment, or requires human/domain judgment, and state why.
 
 ### Step 2: Build
 
-Do the work. Keep it focused.
+Retire named risks as you build: each risk must become a passing adversarial test/check, an evidence-backed non-issue, or a pause/pivot. A check is adversarial only if it could fail the first workable idea or local patch that would leave the risk alive.
 
-- Work in small, testable increments
-- Stay within declared scope
-- If scope expands, pause and reassess (see Drift Detection)
-
-**During build:**
-1. Make the change
-2. Verify it works (tests, manual check, whatever's appropriate)
-3. Run `/review` or the repo's current review workflow when available
-4. Handle review findings (fix trivial, create tasks for non-trivial)
-5. Commit with clear message
+Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check that can falsify the tempting shortcut, not merely confirm the selected implementation's happy path. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
 
 ### Step 3: Detect Drift
 
-Periodically check alignment:
-
-**Drift signals:** scope expanding, touching unplanned files, "while I'm here" thoughts, approach reversing direction, protecting sunk-cost code.
-
-**When you notice drift:**
-
-```
+```markdown
 Drift Check:
 - Original aim: [aim]
 - What I'm doing now: [current work]
-- Gap: [describe the divergence]
+- Gap: [divergence]
 - Verdict: [aligned | minor drift | significant drift | lost]
+- Authority boundary: [clear | ambiguous | crossed]
 ```
 
-**Aligned:** Continue. **Minor drift:** Note it, refocus if needed. **Significant drift:** Pause — refocus, get confirmation, or salvage. **Lost:** Invoke `/salvage` immediately.
+Aligned: continue. Minor drift: note and refocus. Significant drift: pause, refocus, confirm scope change, or salvage. Lost: invoke `/salvage`.
+
+### Step 3.5: Risk Retirement Gate
+
+Before declaring execution complete, review every risk, alternate frame, invalidation signal, and stop/pivot trigger inherited from `/solution-space`.
+
+For each one, record one of:
+
+- **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it and would fail the tempting wrong patch or alternate failure mode.
+- **Accepted with rationale:** it is outside scope, not model-checkable in this environment, or requires human/domain verification; the rationale names that boundary explicitly.
+- **Triggered:** evidence matched an invalidation or stop/pivot condition; pause and route to `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
+
+Do not mark execution complete with a model-checkable named risk left untested, and do not downgrade a handed-off check to "accepted" because it is inconvenient. Do not count a non-adversarial check as retirement; if the check would pass the tempting wrong patch, route to Adjust. Naming a risk and then shipping through it is drift.
 
 ### Step 4: Salvage if Needed
 
-When to stop: approach has reversed 3+ times, scope keeps expanding, you're oscillating not converging, the finish line keeps moving.
-
-Don't fight lost work. Extract the learning and restart clean. Invoke `/salvage`.
+Stop when the approach has reversed repeatedly, scope keeps expanding, oscillation replaces convergence, or the finish line keeps moving. Extract learning with `/salvage` instead of protecting sunk-cost code.
 
 ## Output Format
 
-When execution completes successfully:
+```markdown
+## Execute
 
-```
-## Execution Complete
+### Execution Complete
 
 **Task:** [what was done]
 **Aim achieved:** [how it maps to the original aim]
 
 ### Declared Success Criteria
-- [criterion 1]
-- [criterion 2]
+- [criterion]
 
 ### Delivered Characteristics
 - [characteristic/result]: [met | partially met | deferred]
@@ -101,52 +96,39 @@ When execution completes successfully:
 - [file/component]: [what changed and why]
 
 ### Verification
-- [how it was tested/verified]
+- [test/check/manual observation]
+
+### Risk Retirement
+| Risk / Assumption / Stop Trigger | Status | Tempting Patch This Check Fails | Evidence / Route |
+|----------------------------------|--------|---------------------------------|------------------|
+| [Named item from handoff] | [retired / accepted / triggered] | [wrong-but-plausible local patch, or "N/A"] | [adversarial test/check/rationale/next route] |
 
 ### Needs Human Verification
-Claims that the model asserted but cannot independently confirm:
-- [characteristic that was claimed met but not externally observed]
-- [assumption that was carried forward without independent test]
-
-If this section is empty, say why.
+- [claim the model cannot independently confirm, or "none — because ..."]
 
 ### Notes
-- [anything relevant for future work]
+- [future-relevant note]
 ```
 
 When drift triggers a pause:
 
-```
-## Execution Paused - Drift Detected
+```markdown
+## Execute
+
+### Execution Paused - Drift Detected
 
 **Original aim:** [aim]
 **Current state:** [where things stand]
 **Drift:** [what diverged and why]
 
 ### Options
-1. [option 1]
-2. [option 2]
+1. [option]
+2. [option]
 3. Salvage and restart
 
-Recommendation: [your assessment]
+Recommendation: [assessment]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Problem Statement, Solution Space — essential for drift detection.
-
-**Writes:** Execute status with declared success criteria and delivered characteristics:
-
-```markdown
-## Execute
-**Updated:** <timestamp>
-**Status:** [pre-flight | in-progress | drift-detected | complete]
-
-[execution notes, declared criteria, delivered characteristics, drift observations]
-```
-
-## Position in Framework
-
-**Comes after:** `/solution-space` (you need a chosen approach to execute).
-**Leads to:** `/ship` to deliver, `/review` to verify, `/salvage` if drifting.
-**Can loop back to:** `/aim` or `/problem-space` via `/salvage` when the approach isn't working.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/execute` preserves the selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, stop/pivot triggers, and risk-retirement results; `/ship` and `/review` use declared success criteria, delivered characteristics, verification, risk-retirement evidence, and authority/frame drift.

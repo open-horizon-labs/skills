@@ -14,322 +14,130 @@ If no session file is referenced, produce your full output as text for the calle
 
 # /execute
 
-Do the actual work. Execute is the bridge from Solution Space to shipped code. Pre-flight checks, build, detect drift, salvage if needed.
-
-Execute sits within the larger **Intent -> Execution -> Review** loop. This skill handles the Execution phase, which itself contains an inner loop: build, check alignment, course-correct or salvage.
+Bridge from Solution Space to shipped code: pre-flight, build, detect drift, course-correct or salvage.
 
 ## When to Use
 
-Invoke `/execute` when:
+Invoke `/execute` when aim is clear, solution is chosen, context is loaded, and you are ready to build.
 
-- **Aim is clear** - you know the outcome you're trying to achieve
-- **Solution is chosen** - you've explored options and picked an approach
-- **Context is loaded** - you understand the constraints and guardrails
-- **Ready to build** - not still exploring or discovering
+**Do not use when:** Aim is unclear (`/aim`), options are still open (`/solution-space`), or the problem is ambiguous (`/problem-space`, `/problem-statement`).
 
-**Do not use when:**
-- Aim is unclear - use `/aim` first
-- Still exploring options - use `/solution-space` first
-- Problem is ambiguous - use `/problem-space` or `/problem-statement` first
+## JIT References
+
+Load [references/drift-boundaries.md](references/drift-boundaries.md) when execution starts changing the aim, scope, frame, or decision authority, or when the work may be hard to reverse.
 
 ## The Execute Process
 
-### Step 1: Pre-flight Check
+### Step 1: Pre-flight
 
-Before writing code, verify alignment:
-
-```
+```markdown
 Pre-flight Checklist:
-[ ] Aim is clear - what outcome am I producing?
-[ ] Constraints known - what must I NOT break?
-[ ] Context loaded - do I have the codebase understanding I need?
-[ ] Scope bounded - what am I specifically doing (and NOT doing)?
-[ ] Success criteria - how will I know when I'm done?
+[ ] Aim is clear — what outcome am I producing?
+[ ] Constraints known — what must I not break?
+[ ] Context loaded — do I understand the codebase and handoff?
+[ ] Scope bounded — what am I doing and not doing?
+[ ] Success criteria clear — how will I know when done?
+[ ] Decision basis clear — selected approach, criteria, assumptions, trade-offs, invalidation, and stop/pivot triggers carried forward?
+[ ] Authority boundaries clear — review, dissent, and human/domain-owner calls routed correctly?
+[ ] Readiness clear — why deepen now, what invalidates this, what triggers stop/pivot?
+[ ] Risk retirement clear — every named risk, alternate frame, invalidation signal, and stop/pivot trigger has a concrete check or an explicit evidence-backed reason it is out of scope?
 ```
 
-If any box can't be checked, stop and address it before proceeding. Ask clarifying questions if requirements are ambiguous.
+If a box cannot be checked, stop and address it first. If the work is a one-way door and `/dissent` has not run, flag it before proceeding.
 
-> "The task is [task]. The aim is [aim]. I'm specifically doing [scope]. I will NOT be touching [out of scope]. Success looks like [criteria]."
+Declare the phase shift:
+> "The task is [task]. The aim is [aim]. This ladders back to [selected approach] because [decision criteria]. Scope is [scope]. Out of scope is [non-goals]. Success is [criteria]. Assumptions are [critical assumptions]. Accepted trade-offs are [trade-offs]. Invalidated if [condition]. Stop/pivot if [trigger]."
+
+Before editing, translate the handoff into an execution checklist: declared success criteria, preservation constraints, adversarial risk-retirement checks, invalidation checks, and stop/pivot triggers. Every model-checkable named risk gets a check before completion; each evidence check must name the tempting wrong patch it would fail. Mark **Accepted with rationale** only when the risk is outside scope, not model-checkable in this environment, or requires human/domain judgment, and state why.
 
 ### Step 2: Build
 
-Do the work. Keep it focused.
+Retire named risks as you build: each risk must become a passing adversarial test/check, an evidence-backed non-issue, or a pause/pivot. A check is adversarial only if it could fail the first workable idea or local patch that would leave the risk alive.
 
-**Build principles:**
-- Work in small, testable increments
-- Commit logical units of change
-- Stay within the declared scope
-- If scope expands, pause and reassess (see Drift Detection)
-
-**During build:**
-1. Make the change
-2. Verify it works (tests, manual check, whatever's appropriate)
-3. Stage changes
-4. Run `/review` or the repo's current review workflow when available
-5. Handle review findings (fix trivial, create tasks for non-trivial)
-6. Commit with clear message
+Work in small, testable increments. Stay within declared scope. Verify behavior with the narrowest credible check that can falsify the tempting shortcut, not merely confirm the selected implementation's happy path. Run `/review` or the repo's review workflow when available. Commit logical units with clear messages.
 
 ### Step 3: Detect Drift
 
-Periodically check alignment during execution:
-
-**Drift signals:**
-- Scope is expanding beyond original task
-- You're touching files not mentioned in the plan
-- "While I'm here" thoughts keep appearing
-- Original estimate is significantly exceeded
-- Approach has changed direction multiple times
-- You're protecting code you've invested in
-
-**When you notice drift:**
-
-```
+```markdown
 Drift Check:
 - Original aim: [aim]
-- What I'm actually doing now: [current work]
-- Gap: [describe the divergence]
+- What I'm doing now: [current work]
+- Gap: [divergence]
 - Verdict: [aligned | minor drift | significant drift | lost]
+- Authority boundary: [clear | ambiguous | crossed]
 ```
 
-**Aligned:** Continue building.
+Aligned: continue. Minor drift: note and refocus. Significant drift: pause, refocus, confirm scope change, or salvage. Lost: invoke `/salvage`.
 
-**Minor drift:** Note it, continue if still valuable, or refocus.
+### Step 3.5: Risk Retirement Gate
 
-**Significant drift:** Pause. Either:
-- Refocus on original aim and defer the tangent
-- Acknowledge scope change and get confirmation
-- Salvage and restart
+Before declaring execution complete, review every risk, alternate frame, invalidation signal, and stop/pivot trigger inherited from `/solution-space`.
 
-**Lost:** Invoke `/salvage` immediately.
+For each one, record one of:
+
+- **Retired by evidence:** a test, code inspection, runtime check, or documented observation directly covers it and would fail the tempting wrong patch or alternate failure mode.
+- **Accepted with rationale:** it is outside scope, not model-checkable in this environment, or requires human/domain verification; the rationale names that boundary explicitly.
+- **Triggered:** evidence matched an invalidation or stop/pivot condition; pause and route to `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
+
+Do not mark execution complete with a model-checkable named risk left untested, and do not downgrade a handed-off check to "accepted" because it is inconvenient. Do not count a non-adversarial check as retirement; if the check would pass the tempting wrong patch, route to Adjust. Naming a risk and then shipping through it is drift.
 
 ### Step 4: Salvage if Needed
 
-When to stop and salvage:
-
-- Approach has reversed 3+ times
-- Scope keeps expanding while "done" keeps fuzzing
-- You're oscillating, not converging
-- The finish line keeps moving
-- Starting over feels right
-
-Don't fight lost work. Extract the learning and restart clean.
-
-> "Code is cheap now. Learning is the asset."
-
-Invoke `/salvage` to extract what you learned before restarting.
+Stop when the approach has reversed repeatedly, scope keeps expanding, oscillation replaces convergence, or the finish line keeps moving. Extract learning with `/salvage` instead of protecting sunk-cost code.
 
 ## Output Format
 
-When execution completes successfully:
+```markdown
+## Execute
 
-```
-## Execution Complete
+### Execution Complete
 
 **Task:** [what was done]
 **Aim achieved:** [how it maps to the original aim]
 
+### Declared Success Criteria
+- [criterion]
+
+### Delivered Characteristics
+- [characteristic/result]: [met | partially met | deferred]
+
 ### Changes
-- [file/component]: [what changed and why]
 - [file/component]: [what changed and why]
 
 ### Verification
-- [how it was tested/verified]
+- [test/check/manual observation]
+
+### Risk Retirement
+| Risk / Assumption / Stop Trigger | Status | Tempting Patch This Check Fails | Evidence / Route |
+|----------------------------------|--------|---------------------------------|------------------|
+| [Named item from handoff] | [retired / accepted / triggered] | [wrong-but-plausible local patch, or "N/A"] | [adversarial test/check/rationale/next route] |
+
+### Needs Human Verification
+- [claim the model cannot independently confirm, or "none — because ..."]
 
 ### Notes
-- [anything relevant for future work]
+- [future-relevant note]
 ```
 
 When drift triggers a pause:
 
-```
-## Execution Paused - Drift Detected
+```markdown
+## Execute
+
+### Execution Paused - Drift Detected
 
 **Original aim:** [aim]
 **Current state:** [where things stand]
 **Drift:** [what diverged and why]
 
 ### Options
-1. [option 1]
-2. [option 2]
+1. [option]
+2. [option]
 3. Salvage and restart
 
-Recommendation: [your assessment]
+Recommendation: [assessment]
 ```
 
-## Examples
+## Session Handoff
 
-### Example 1: Clean Execution
-
-```
-/execute
-
-Task: Add validation for empty strings in user input
-```
-
-**Pre-flight:**
-```
-Pre-flight Checklist:
-[x] Aim is clear - prevent empty strings from causing silent failures
-[x] Constraints known - don't break existing validation, maintain API compatibility
-[x] Context loaded - reviewed input processing flow, found 3 entry points
-[x] Scope bounded - only the 3 input handlers, not the downstream processors
-[x] Success criteria - empty strings rejected with clear error message
-```
-
-**Output:**
-```
-## Execution Complete
-
-**Task:** Add empty string validation to user input
-**Aim achieved:** Empty strings now rejected at entry points with clear error message
-
-### Changes
-- handlers/user.go: Added empty string check before processing
-- handlers/profile.go: Added empty string check before processing
-- handlers/settings.go: Added empty string check before processing
-- lib/validation.go: New isEmpty() helper for consistency
-
-### Verification
-- Added unit tests for each handler (empty, whitespace-only, valid)
-- Manual test: confirmed error message appears in UI
-
-### Notes
-- Downstream processors still accept empty strings (out of scope)
-- Consider adding validation to API gateway layer in future
-```
-
-### Example 2: Drift Detection Mid-Execution
-
-```
-/execute
-
-Task: Fix the timezone bug in calendar display
-```
-
-**Mid-execution drift check:**
-```
-Drift Check:
-- Original aim: Fix timezone display bug
-- What I'm actually doing now: Refactoring the entire date handling library
-- Gap: Went from fixing display to rewriting infrastructure
-- Verdict: Significant drift
-```
-
-**Output:**
-```
-## Execution Paused - Drift Detected
-
-**Original aim:** Fix timezone bug in calendar display
-**Current state:** Found the bug, but discovered date handling is inconsistent across 12 files
-
-**Drift:** Started fixing the display bug, realized the root cause is a design issue.
-Fixing it properly requires touching the date library, which affects everything.
-
-### Options
-1. Band-aid fix in display layer only (solves symptom, not cause)
-2. Refactor date handling (right fix, but 10x scope)
-3. Salvage learning, create proper task for date system redesign
-
-Recommendation: Option 3 - the date system needs intentional redesign, not
-accidental refactoring during a bug fix. Salvage what we learned, create a
-proper design task, apply band-aid for now.
-```
-
-### Example 3: Triggering Salvage
-
-```
-/execute
-
-Building the new auth flow
-```
-
-**After multiple iterations:**
-```
-## Execution Paused - Salvaging
-
-**Original aim:** Simplify authentication flow
-**Current state:** 4th approach attempted, complexity has increased
-
-The approach has reversed multiple times:
-1. Started with unified flow -> broke provider-specific handling
-2. Switched to provider adapters -> too much duplication
-3. Tried abstract base class -> inheritance nightmare
-4. Back to unified flow with exceptions -> where we started, but worse
-
-Invoking /salvage to extract learning before restart.
-```
-
-## Session Persistence
-
-This skill can persist context to `.oh/<session>.md` for use by subsequent skills.
-
-**If session name provided** (`/execute auth-refactor`):
-- Reads/writes `.oh/auth-refactor.md` directly
-
-**If no session name provided** (`/execute`):
-- After pre-flight, offer to save execution context:
-  > "Save to session? [suggested-name] [custom] [skip]"
-- Suggest a name based on git branch or the task description
-
-**Reading:** Check for existing session file. Read **Aim**, **Problem Statement**, **Solution Space** to understand what we're building and why. This is essential for drift detection.
-
-**Writing:** After pre-flight and during execution, write status to the session file:
-
-```markdown
-## Execute
-**Updated:** <timestamp>
-**Status:** [pre-flight | in-progress | drift-detected | complete]
-
-[execution notes, drift observations, etc.]
-```
-
-## Adaptive Enhancement
-
-### Base Skill (prompt only)
-Works anywhere. Manual pre-flight checklist, drift detection by reasoning. No persistence.
-
-### With .oh/ session file
-- Reads `.oh/<session>.md` for aim, constraints, selected solution
-- Writes execution status and notes to the session file
-- Drift detection compares current work against session aim
-
-### With Open Horizons MCP
-- Queries related past decisions and learnings
-- Logs execution decisions to graph database
-- Session file serves as local cache
-
-### With task management (ba, GitHub issues)
-- Creates subtasks for non-trivial findings
-- Updates task status as work progresses
-- Links commits to tasks
-
-### With code review (sg, CodeRabbit)
-- Runs automated review on staged changes
-- Triages findings by severity
-- Iterates until review passes
-
-## Position in Framework
-
-**Comes after:** `/solution-space` (you need a chosen approach to execute).
-**Leads to:** `/ship` to deliver, `/review` to verify, `/salvage` if drifting.
-**Can loop back to:** `/aim` or `/problem-space` via `/salvage` when the approach isn't working.
-
-## Leads To
-
-After execute, typically:
-- `/review` - Verify the work before committing
-- `/ship` - Deploy the change to users
-- `/salvage` - If drift was detected and restart needed
-
-## Repo-Native Alignment MCP
-When rna-server tools are available:
-- Call `oh_search_context` with your task to find the relevant outcome
-- Call `outcome_progress` to understand current state before starting
-- Call `oh_search_context("constraints", artifact_types: ["guardrail"])` for pre-flight check
-- After completing work: tag commits with `[outcome:X]`
-- If discovering constraints: call `oh_record_guardrail_candidate`
-- If learning something worth preserving: call `oh_record_metis`
-
----
-
-**Remember:** Execute is the inner loop. Stay focused on the aim. Code is cheap; thrashing is expensive. Detect drift early. Salvage without shame.
+If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. `/execute` preserves the selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, stop/pivot triggers, and risk-retirement results; `/ship` and `/review` use declared success criteria, delivered characteristics, verification, risk-retirement evidence, and authority/frame drift.

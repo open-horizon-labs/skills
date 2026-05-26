@@ -15,6 +15,10 @@ Invoke `/ship` when execution is complete, tests pass, review is done, and you n
 
 **Do not use when:** You're still building. Ship is for completed work.
 
+## JIT References
+
+Load [references/reality-contact.md](references/reality-contact.md) only when shipping reveals a different target environment, user behavior, ownership failure, or delivery-path tax than expected.
+
 ## The Ship Process
 
 ### Step 1: Identify the Delivery Path
@@ -51,13 +55,18 @@ Shipping isn't done until you verify:
 - **Is it working?** — intended behavior is present
 - **Is it reachable?** — users can access/use it
 - **Were the promised characteristics delivered?** — shipped result matches the declared success criteria from `/execute`
+- **Did reality match the frame?** — users/operators encountered the problem we thought we solved; hidden constraints or ownership failures are routed to the right learning artifact
 
 Create ad-hoc verification tests if needed — the point is confidence, not permanent infrastructure. Verification ties back to what the work claimed it would deliver, not only whether deployment completed.
+
+Ship remains delivery-focused: route failed verification or rollback learning to `/salvage`; route broader reality-contact learning to `/aim`, `/problem-space`, guardrails, or metis. Do not reopen shipped work unless verification fails.
 
 ## Output Format
 
 ```
-## Ship Report
+## Ship
+
+### Ship Report
 
 **Shipped:** [what was shipped]
 **Target:** [where it was shipped to]
@@ -80,32 +89,16 @@ Create ad-hoc verification tests if needed — the point is confidence, not perm
 - [x] [Declared criterion/characteristic 1]
 - [ ] [Declared criterion/characteristic 2, if not yet verified]
 
+### Reality Contact Check
+- Frame match: [matched | partially matched | missed]
+- Different problem encountered: [none | describe]
+- Hidden constraints / ownership failures: [none | describe]
+- Learning routed to: [`/salvage` | `/aim` | `/problem-space` | guardrail | metis | none]
+
 ### Recommendations
 [Any suggestions for reducing delivery-path tax in future]
 ```
 
-## Session Persistence
+## Session Handoff
 
-**Reads:** Aim, Solution Space, Execute status — including declared success criteria and deliverable characteristics.
-
-**Writes:** Deployment status and delivered-characteristics validation:
-
-```markdown
-## Ship
-**Updated:** <timestamp>
-**Status:** [staged | deployed | verified | rolled-back]
-
-[shipping notes, verification results, delivered-characteristics validation]
-```
-
-## Position in Framework
-
-**Comes after:** `/execute` (the work is done, now deliver it).
-**Leads to:** `/review` (did the shipped change achieve the aim?), then back to `/aim`.
-**This is the end of the line:** Ship is where code becomes value.
-
-## Key Vocabulary
-
-- **Delivery Path:** The journey from merged code to working install
-- **Delivery-Path Tax:** Friction that slows delivery (review time, merge time, gate time, approval time)
-- **Working Install:** The code is running and users can interact with it
+If a session file is in use, replace or append `## Ship`. Preserve delivery-path tax, verification status, delivered-characteristic validation, reality-contact result, and learning route.

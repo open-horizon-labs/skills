@@ -47,14 +47,27 @@ Decide what corpus to work with:
 - Entries that contradict each other (candidates for resolution)
 - Entries that are stale, generic, or overly context-specific (candidates for dismissal)
 
-### Step 3: Present for Human Review
+### Step 3: Myth vs. Metis Check
+
+Before proposing promotion or compaction, test whether the pattern is durable learning or a memorable story:
+
+- **Reality contact:** Did this recur across observations, or is it one vivid incident?
+- **Tied conditions:** When does it apply, and when would it mislead?
+- **Staleness:** Is the system, context, or constraint still the same?
+- **Judgment vs. old fear:** Does it improve current decisions, or preserve anxiety from an old failure?
+- **Scope:** Is it local, temporary, or general? Label it honestly.
+
+If the answer is weak, suggest Keep or Dismiss rather than Promote. Distill surfaces candidates; humans still approve every write.
+
+### Step 4: Present for Human Review
 
 Present each candidate group with four possible actions:
 
-```
+```markdown
 **Theme: [theme name]**
 Entries: [list with source IDs and one-line summaries]
 Suggested action: [Keep / Promote / Compact / Dismiss]
+Myth vs. metis: [reality contact, tied conditions, staleness, scope]
 Reason: [why this action fits]
 → Your call:
 ```
@@ -72,7 +85,7 @@ Reason: [why this action fits]
 **Compact** — multiple entries say the same thing. Human approves a merged version; originals archived or deleted.
 **Dismiss** — stale, generic, superseded, or so context-specific it misleads more than it helps.
 
-### Step 4: Write Results
+### Step 5: Write Results
 
 Only write what the human approved. No auto-promotion, no auto-deletion.
 
@@ -95,6 +108,7 @@ Only write what the human approved. No auto-promotion, no auto-deletion.
 - Source(s): [file paths or conversation reference]
 - Suggested: [Keep / Promote to guardrail / Compact / Dismiss]
 - Reason: [one sentence]
+- Myth vs. metis: [why this is durable situated learning, or why it may be myth/stale]
 → Decision: [human fills this in]
 
 [repeat for each proposal]
@@ -109,12 +123,11 @@ Only write what the human approved. No auto-promotion, no auto-deletion.
 - **Never auto-delete.** Dismissal proposals require human confirmation.
 - **Preserve provenance.** Every proposal links to source metis IDs or conversation context.
 - **Prefer situated metis over generic advice.** If a note does not add local leverage beyond what a foundation model would already know, treat it as dismissal or compaction candidate.
+- **Check myth before metis.** A memorable incident is not a pattern unless repeated reality contact and tied conditions make it decision-changing.
 - **Phase-aware.** Corpus-mode clustering must surface phase tags — cross-phase metis often misleads. A solution-space learning is not automatically relevant in problem-space.
 - **Graceful with sparse corpus.** With fewer than 5 entries, surface what exists without manufacturing false patterns. Don't cluster noise.
 - **Metis is contextual, not universal.** What worked in one context doesn't carry everywhere. The human selects what applies; distill surfaces candidates.
 
-## Position in Framework
+## Session Handoff
 
-**Comes after:** Multiple sessions of `/salvage` or `/execute` that accumulated metis, or end of any session with learnings worth capturing.
-**Leads to:** Cleaner search results. Guardrail candidates for human authoring. A compacted session file for the next session.
-**Relationship to `/salvage`:** Salvage is per-session extraction (especially from failure). Distill is corpus-level curation. They're complementary.
+Distill is corpus/session curation, not execution. Use after multiple salvages or after a session that produced reusable local learning. Human approval is required before promoting, compacting, or deleting anything.

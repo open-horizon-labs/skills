@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Validate skill prompt workflow contracts.
+
+This intentionally checks structural contracts that have caused review findings:
+section anchors emitted by output templates must match session handoff anchors,
+obligations carried in one phase must be preserved for the next phase, and
+agent copies must include the same critical contract fields as the source skill.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+ANCHOR_CONTRACTS = {
+    "aim/SKILL.md": "Aim",
+    "problem-space/SKILL.md": "Problem Space",
+    "problem-statement/SKILL.md": "Problem Statement",
+    "solution-space/SKILL.md": "Solution Space",
+    "execute/SKILL.md": "Execute",
+    "review/SKILL.md": "Review",
+    "dissent/SKILL.md": "Dissent",
+    "salvage/SKILL.md": "Salvage",
+    "ship/SKILL.md": "Ship",
+    "agents-claude/oh-aim.md": "Aim",
+    "agents-claude/oh-problem-space.md": "Problem Space",
+    "agents-claude/oh-problem-statement.md": "Problem Statement",
+    "agents-claude/oh-solution-space.md": "Solution Space",
+    "agents-claude/oh-execute.md": "Execute",
+    "agents-claude/oh-ship.md": "Ship",
+    "agents-omp/oh-aim.md": "Aim",
+    "agents-omp/oh-problem-space.md": "Problem Space",
+    "agents-omp/oh-problem-statement.md": "Problem Statement",
+    "agents-omp/oh-solution-space.md": "Solution Space",
+    "agents-omp/oh-execute.md": "Execute",
+    "agents-omp/oh-ship.md": "Ship",
+}
+
+LEGACY_TOP_LEVEL_HEADERS = {
+    "## Problem Space Map": "use `## Problem Space` as the persisted section anchor",
+    "## Review Summary": "use `## Review` as the persisted section anchor",
+    "## Execution Complete": "use `## Execute` with `### Execution Complete` underneath",
+    "## Solution Space Analysis": "use `## Solution Space` with `### Solution Space Analysis` underneath",
+    "## Dissent Report": "use `## Dissent` with `### Dissent Report` underneath",
+    "## Salvage Report": "use `## Salvage` with `### Salvage Report` underneath",
+    "## Ship Report": "use `## Ship` with `### Ship Report` underneath",
+}
+
+SOLUTION_SPACE_FILES = (
+    "solution-space/SKILL.md",
+    "agents-claude/oh-solution-space.md",
+    "agents-omp/oh-solution-space.md",
+)
+
+PHRASE_CONTRACTS = {
+    "solution-space/SKILL.md": (
+        "### Risk Retirement Plan",
+        "Risk retirement checks:",
+        "risk-retirement checks",
+        "- Stop/pivot triggers:",
+        "Planned Disposition",
+        "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
+    ),
+    "agents-claude/oh-solution-space.md": (
+        "### Risk Retirement Plan",
+        "Risk retirement checks:",
+        "risk-retirement checks",
+        "- Stop/pivot triggers:",
+        "Planned Disposition",
+        "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
+    ),
+    "agents-omp/oh-solution-space.md": (
+        "### Risk Retirement Plan",
+        "Risk retirement checks:",
+        "risk-retirement checks",
+        "- Stop/pivot triggers:",
+        "Planned Disposition",
+        "Accepted with rationale",
+        "Tempting Patch This Must Fail",
+        "adversarial check",
+    ),
+    "execute/SKILL.md": (
+        "### Risk Retirement",
+        "risk-retirement checks",
+        "risk-retirement results",
+        "Every model-checkable named risk gets a check before completion",
+        "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
+    ),
+    "agents-claude/oh-execute.md": (
+        "### Risk Retirement",
+        "risk-retirement checks",
+        "risk-retirement results",
+        "Every model-checkable named risk gets a check before completion",
+        "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
+    ),
+    "agents-omp/oh-execute.md": (
+        "### Risk Retirement",
+        "risk-retirement checks",
+        "risk-retirement results",
+        "Every model-checkable named risk gets a check before completion",
+        "do not downgrade a handed-off check",
+        "Tempting Patch This Check Fails",
+        "Do not count a non-adversarial check as retirement",
+    ),
+    "review/SKILL.md": (
+        "### Risk Retirement Review",
+        "Risk retirement complete?",
+        "risk-retirement review",
+        "incomplete execution",
+        "better explains the problem",
+        "non-adversarial check",
+        "missing/adversarial check",
+    ),
+}
+
+
+def tracked_files() -> set[str]:
+    output = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True)
+    return set(output.splitlines())
+
+
+def read(rel: str) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def top_level_header_exists(text: str, header: str) -> bool:
+    return re.search(rf"^{re.escape('## ' + header)}\s*$", text, re.MULTILINE) is not None
+
+
+def fail(failures: list[str], rel: str, message: str) -> None:
+    failures.append(f"{rel}: {message}")
+
+
+def validate() -> list[str]:
+    tracked = tracked_files()
+    failures: list[str] = []
+
+    for rel, anchor in ANCHOR_CONTRACTS.items():
+        if rel not in tracked:
+            fail(failures, rel, "expected tracked skill file is missing")
+            continue
+        text = read(rel)
+        handoff = f"replace or append `## {anchor}`"
+        if handoff not in text:
+            fail(failures, rel, f"session handoff must name literal anchor `{handoff}`")
+        if not top_level_header_exists(text, anchor):
+            fail(failures, rel, f"output template must emit top-level `## {anchor}`")
+
+    for rel in sorted(p for p in tracked if p.endswith(".md")):
+        text = read(rel)
+        for legacy, replacement in LEGACY_TOP_LEVEL_HEADERS.items():
+            if re.search(rf"^{re.escape(legacy)}\s*$", text, re.MULTILINE):
+                fail(failures, rel, f"legacy top-level header `{legacy}` remains; {replacement}")
+
+    for rel in SOLUTION_SPACE_FILES:
+        text = read(rel)
+        try:
+            handoff_text = text.split("## Session Handoff", 1)[1]
+        except IndexError:
+            fail(failures, rel, "missing `## Session Handoff` section")
+            continue
+        if "risk-retirement checks" not in handoff_text:
+            fail(failures, rel, "solution-space handoff must preserve `risk-retirement checks` for execute")
+
+    for rel, phrases in PHRASE_CONTRACTS.items():
+        text = read(rel)
+        for phrase in phrases:
+            if phrase not in text:
+                fail(failures, rel, f"missing contract phrase `{phrase}`")
+
+    return failures
+
+
+def main() -> int:
+    failures = validate()
+    if failures:
+        print("Skill contract validation failed:", file=sys.stderr)
+        for item in failures:
+            print(f"- {item}", file=sys.stderr)
+        return 1
+    print("Skill contract validation passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
