@@ -29,6 +29,7 @@ Fetch canonical files from:
 Files:
 - `oh-aim.md`
 - `oh-problem-space.md`
+- `oh-problem-weave.md` (optional multi-layer framing gate)
 - `oh-problem-statement.md`
 - `oh-solution-space.md`
 - `oh-execute.md`

@@ -92,4 +92,4 @@ Ask:
 
 ## Session Handoff
 
-If a session file is in use, read prior `Aim` / `Problem Space`, then replace or append `## Problem Statement`. Later phases carry forward the working story, constraints, assumptions, and invalidation signal.
+If a session file is in use, read prior `Aim` / `Problem Space` and optional `Problem Weave` candidate frames, then replace or append `## Problem Statement`. Treat the weave as evidence and alternatives, not consensus. Later phases carry forward the working story, constraints, assumptions, pressure test, and invalidation signal.

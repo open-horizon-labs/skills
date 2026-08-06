@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ANCHOR_CONTRACTS = {
     "aim/SKILL.md": "Aim",
     "problem-space/SKILL.md": "Problem Space",
+    "problem-weave/SKILL.md": "Problem Weave",
     "problem-statement/SKILL.md": "Problem Statement",
     "solution-space/SKILL.md": "Solution Space",
     "execute/SKILL.md": "Execute",
@@ -28,12 +29,14 @@ ANCHOR_CONTRACTS = {
     "ship/SKILL.md": "Ship",
     "agents-claude/oh-aim.md": "Aim",
     "agents-claude/oh-problem-space.md": "Problem Space",
+    "agents-claude/oh-problem-weave.md": "Problem Weave",
     "agents-claude/oh-problem-statement.md": "Problem Statement",
     "agents-claude/oh-solution-space.md": "Solution Space",
     "agents-claude/oh-execute.md": "Execute",
     "agents-claude/oh-ship.md": "Ship",
     "agents-omp/oh-aim.md": "Aim",
     "agents-omp/oh-problem-space.md": "Problem Space",
+    "agents-omp/oh-problem-weave.md": "Problem Weave",
     "agents-omp/oh-problem-statement.md": "Problem Statement",
     "agents-omp/oh-solution-space.md": "Solution Space",
     "agents-omp/oh-execute.md": "Execute",
@@ -56,7 +59,22 @@ SOLUTION_SPACE_FILES = (
     "agents-omp/oh-solution-space.md",
 )
 
+PROBLEM_WEAVE_FILES = (
+    "problem-weave/SKILL.md",
+    "agents-claude/oh-problem-weave.md",
+    "agents-omp/oh-problem-weave.md",
+)
+
 PHRASE_CONTRACTS = {
+    **{
+        rel: (
+            "### Wiring Follow-up",
+            "$record",
+            "/oh-plan <session>",
+            "Parent S&T step",
+        )
+        for rel in PROBLEM_WEAVE_FILES
+    },
     "solution-space/SKILL.md": (
         "### Risk Retirement Plan",
         "Risk retirement checks:",
