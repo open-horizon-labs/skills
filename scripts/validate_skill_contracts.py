@@ -173,6 +173,11 @@ def fail(failures: list[str], rel: str, message: str) -> None:
     failures.append(f"{rel}: {message}")
 
 
+def quoted_interface_value(text: str, key: str) -> str | None:
+    match = re.search(rf'^  {re.escape(key)}: "([^"]+)"\s*$', text, re.MULTILINE)
+    return match.group(1) if match else None
+
+
 def validate() -> list[str]:
     tracked = tracked_files()
     failures: list[str] = []
@@ -209,6 +214,30 @@ def validate() -> list[str]:
         for phrase in phrases:
             if phrase not in text:
                 fail(failures, rel, f"missing contract phrase `{phrase}`")
+
+    for skill_file in sorted(ROOT.glob("*/SKILL.md")):
+        skill_name = skill_file.parent.name
+        rel = f"{skill_name}/agents/openai.yaml"
+        metadata_file = ROOT / rel
+        if not metadata_file.is_file():
+            fail(failures, rel, "every first-class skill requires UI metadata")
+            continue
+
+        metadata = metadata_file.read_text(encoding="utf-8")
+        display_name = quoted_interface_value(metadata, "display_name")
+        short_description = quoted_interface_value(metadata, "short_description")
+        default_prompt = quoted_interface_value(metadata, "default_prompt")
+
+        if not display_name:
+            fail(failures, rel, "missing quoted `interface.display_name`")
+        if not short_description:
+            fail(failures, rel, "missing quoted `interface.short_description`")
+        elif not 25 <= len(short_description) <= 64:
+            fail(failures, rel, "`short_description` must be 25-64 characters")
+        if not default_prompt:
+            fail(failures, rel, "missing quoted `interface.default_prompt`")
+        elif f"${skill_name}" not in default_prompt:
+            fail(failures, rel, f"`default_prompt` must mention `${skill_name}`")
 
     return failures
 
