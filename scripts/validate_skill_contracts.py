@@ -71,7 +71,10 @@ PHRASE_CONTRACTS = {
             "### Wiring Follow-up",
             "$record",
             "/oh-plan <session>",
-            "Parent S&T step",
+            "### Sufficiency Groups",
+            "Parent step",
+            "Disposition",
+            "Review trigger",
         )
         for rel in PROBLEM_WEAVE_FILES
     },
@@ -84,6 +87,9 @@ PHRASE_CONTRACTS = {
         "Accepted with rationale",
         "Tempting Patch This Must Fail",
         "adversarial check",
+        "### S&T Selection",
+        "Selected-step sufficiency:",
+        "S&T step IDs",
     ),
     "agents-claude/oh-solution-space.md": (
         "### Risk Retirement Plan",
@@ -94,6 +100,9 @@ PHRASE_CONTRACTS = {
         "Accepted with rationale",
         "Tempting Patch This Must Fail",
         "adversarial check",
+        "### S&T Selection",
+        "Selected-step sufficiency:",
+        "S&T step IDs",
     ),
     "agents-omp/oh-solution-space.md": (
         "### Risk Retirement Plan",
@@ -104,6 +113,9 @@ PHRASE_CONTRACTS = {
         "Accepted with rationale",
         "Tempting Patch This Must Fail",
         "adversarial check",
+        "### S&T Selection",
+        "Selected-step sufficiency:",
+        "S&T step IDs",
     ),
     "execute/SKILL.md": (
         "### Risk Retirement",

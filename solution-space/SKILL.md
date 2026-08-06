@@ -30,6 +30,8 @@ Load [references/depth.md](references/depth.md) only when options are high-stake
 
 If you cannot state this clearly, return to `/problem-statement`. Do not add detail to compensate for an unclear frame.
 
+If `## Problem Weave` exists, read its candidate S&T steps and sufficiency groups. They are hypotheses, not preselected work. Preserve their IDs so the recommendation can explicitly select, reject, or defer them.
+
 ### Step 2: Generate Candidates
 
 List 3-4 materially different candidates before evaluating. Include the obvious option, status quo when real, and at least one option that changes altitude: band-aid, local optimum, reframe, or redesign.
@@ -64,6 +66,14 @@ Do not defer the choice to `/execute`. If the selected option depends on ignorin
 ### Step 5: Recommend
 
 Select the approach that is plausible enough under current constraints. If the recommendation is a one-way door — architecture, public API, data model, external commitment — run `/dissent` before `/execute`.
+
+When a Problem Weave exists, map the chosen approach back to its S&T steps:
+
+- mark only steps required by the recommendation `selected`;
+- mark disproven tactics `rejected` and unneeded-but-still-plausible tactics `deferred`;
+- preserve parent step, sufficiency group, owner, review trigger, and accepted trade-offs;
+- do not select a child whose required parent or sibling sufficiency set is absent without naming the gap;
+- route only selected step IDs to `/oh-plan`; candidate and deferred steps remain visible but unplanned.
 
 ## Output Format
 
@@ -106,6 +116,13 @@ Select the approach that is plausible enough under current constraints. If the r
 - [Trade-off 1]
 - [Trade-off 2]
 
+### S&T Selection
+| Step ID | Disposition | Parent | Sufficiency group | Why this disposition | Owner | Review trigger |
+|---|---|---|---|---|---|---|
+| [id] | [selected/rejected/deferred] | [root/id] | [group id] | [connection to recommendation/evidence] | [role] | [when to reassess] |
+
+**Selected-step sufficiency:** [why the selected set covers the chosen strategy, or the explicit gap that blocks planning]
+
 ### Execution Handoff
 - Preserve: [criterion or behavior later phases must preserve]
 - Verify via: [signal `/execute` and `/ship` should be able to check]
@@ -120,4 +137,4 @@ Select the approach that is plausible enough under current constraints. If the r
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, and `Problem Space`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, adversarial risk-retirement checks, invalidation signal, and stop/pivot triggers.
+If a session file is in use, read `Aim`, `Problem Statement`, `Problem Space`, and optional `Problem Weave`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, adversarial risk-retirement checks, invalidation signal, stop/pivot triggers, and S&T dispositions. `/oh-plan` consumes only `selected` S&T step IDs and their lineage.

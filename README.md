@@ -71,9 +71,9 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/teach-oh` preserves project-specific reorientation norms across sessions
 - `/aim` preserves intent: behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding evidence
 - `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
-- `/problem-weave` preserves independent layer frames: S&T steps, provenance, overlap, dependency, opposition, evidence needs, invalidation signals, and a gated follow-up for `$record` plus `/oh-plan`
+- `/problem-weave` preserves independent layer frames: recursive S&T steps, collective sufficiency groups, dispositions, owners, review triggers, provenance, opposition, evidence needs, and a gated follow-up for `$record` plus `/oh-plan`
 - `/problem-statement` preserves the frame: plausible working story, constraints, assumptions, pressure test, and invalidation signal
-- `/solution-space` preserves optionality: materially different candidates, interpretive variety, accepted trade-offs, and adversarial risk-retirement checks
+- `/solution-space` preserves optionality and commitment: materially different candidates, interpretive variety, selected/rejected/deferred S&T step IDs, accepted trade-offs, and adversarial risk-retirement checks
 - `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, adversarial checks that would fail the tempting local patch, and decisions that need review, dissent, or human judgment
 - `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
 - `/review` preserves independent judgment: result vs. aim, contract drift, incomplete risk retirement, and frame collapse routed separately from ordinary implementation drift
