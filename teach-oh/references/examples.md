@@ -9,7 +9,7 @@ Load only when the user asks what AGENTS.md output should look like.
 
 **The shift:** Action is cheap. Knowing what to do is scarce.
 
-**The sequence:** aim → problem-space → problem-statement → solution-space → execute → ship
+**The sequence:** aim → problem-space → optional problem-weave → problem-statement → solution-space → execute → ship
 
 **Where to start:**
 - Can't explain why you're building this → `/aim`

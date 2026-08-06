@@ -77,6 +77,7 @@ const CROSS_CUTTING = ["review", "dissent", "salvage"] as const;
 const SECTION_PATTERNS: Array<{ pattern: RegExp; skill: string }> = [
 	{ pattern: /^## Aim\s*$/m, skill: "aim" },
 	{ pattern: /^## Problem Space\s*$/m, skill: "problem-space" },
+	{ pattern: /^## Problem Weave\s*$/m, skill: "problem-weave" },
 	{ pattern: /^## Problem Statement\s*$/m, skill: "problem-statement" },
 	{ pattern: /^## Solution Space\s*$/m, skill: "solution-space" },
 	{ pattern: /^## Execute\s*$/m, skill: "execute" },
@@ -102,6 +103,7 @@ const SECTION_PATTERNS: Array<{ pattern: RegExp; skill: string }> = [
 const INTENT_SIGNALS: Record<string, RegExp> = {
 	"aim": /\b(what.?s the goal|the goal here|define the outcome|why are we|what are we trying|what outcome|success look|who is this for|what problem are we solving)\b/i,
 	"problem-space": /\b(what constraints|what.?s the landscape|what assumptions|what are the tradeoffs|what blockers|what are we dealing with|map the constraints)\b/i,
+	"problem-weave": /\b(spawn (multiple )?sub.?agents|interweav|S&T trees?|strategy and tactics trees?|overlap and opposition|across (the )?layers|all the things we have to fix)\b/i,
 	"problem-statement": /\b(the real problem|reframe|really the problem|solving the wrong|problem is actually|x-?y problem|problem isn.?t what)\b/i,
 	"solution-space": /\b(our options|compare options|what approaches|how should we approach|explore approaches|candidate solutions|evaluate trade.?offs|should we use .+ or)\b/i,
 	"execute": /\b(start coding|do the work|implement this|implement the|build this|start building|let.?s do it|write some code|get this done|make the change)\b/i,
@@ -264,13 +266,15 @@ function computeRecommendations(
 
 	// Intent can enrich state recommendations in two ways:
 	// 1. Cross-cutting skills (review/dissent/salvage) — always valid regardless of phase
-	// 2. Agreement — if intent matches the state recommendation, confidence is higher
+	// 2. Optional problem-weave — explicit multi-layer framing requests can interrupt
+	//    the normal sequence without making weaving mandatory for every session
 	const crossCuttingIntent = intentSignals.filter((s) =>
 		(CROSS_CUTTING as readonly string[]).includes(s),
 	);
 
 	// Build primary: state recommendation + any cross-cutting intent signals
-	const primary = [...new Set([...statePrimary, ...crossCuttingIntent])]
+	const weaveIntent = intentSignals.filter((s) => s === "problem-weave");
+	const primary = [...new Set([...statePrimary, ...crossCuttingIntent, ...weaveIntent])]
 		.filter(isAllowed)
 		.slice(0, 3);
 
@@ -305,7 +309,7 @@ function computeRecommendations(
 // Hook entry point
 // ---------------------------------------------------------------------------
 
-/** Phase skill names that have agent equivalents in .omp/agents/ */
+/** Required phase skill names that have agent equivalents in .omp/agents/ */
 const AGENT_PHASES = new Set(PHASE_ORDER);
 
 /** Check if phase agents are installed by looking for oh-<name>.md in .omp/agents/ */

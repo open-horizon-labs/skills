@@ -6,7 +6,7 @@ tools: Read, Write, Grep, Glob, WebFetch, WebSearch
 
 ## Session Context
 If the assignment includes a session name or .oh/<name>.md path:
-1. Read the session file to understand prior phase outputs
+1. Read the session file to understand prior phase outputs, including optional `## Problem Weave` candidate frames
 2. Submit your full analysis as your final output — the caller will persist it to the session file
 
 If no session file is referenced, produce your full output as text for the caller to handle.
@@ -100,4 +100,4 @@ Ask:
 
 ## Session Handoff
 
-If a session file is in use, read prior `Aim` / `Problem Space`, then replace or append `## Problem Statement`. Later phases carry forward the working story, constraints, assumptions, and invalidation signal.
+If a session file is in use, read prior `Aim` / `Problem Space` and optional `Problem Weave` candidate frames, then replace or append `## Problem Statement`. Treat the weave as evidence and alternatives, not consensus. Later phases carry forward the working story, constraints, assumptions, and invalidation signal.

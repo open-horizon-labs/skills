@@ -14,7 +14,7 @@ Re-run the install command to pull the latest version.
 
 ## The Framework
 
-10 commands forming the language of strategic execution:
+12 commands forming the language of strategic execution:
 
 ### Setup (When starting or when aims shift)
 
@@ -28,6 +28,7 @@ Re-run the install command to pull the latest version.
 |-------|-------------|
 | `/aim` | Clarify the outcome you want—a change in behavior, not a feature |
 | `/problem-space` | Map what we're optimizing and what constraints we treat as real |
+| `/problem-weave` | Decompose cross-layer problems, then interweave independent S&T trees |
 | `/problem-statement` | Define the framing. Change the statement, change the solution space |
 
 ### Execution (Build & ship)
@@ -50,7 +51,7 @@ Re-run the install command to pull the latest version.
 ## The Loop
 
 ```
-Intent (aim, problem-space, problem-statement)
+Intent (aim, problem-space, optional problem-weave, problem-statement)
     │
     ▼
 Execution (solution-space, execute, ship)
@@ -70,8 +71,9 @@ The workflow is strongest when each phase preserves one kind of shared meaning a
 - `/teach-oh` preserves project-specific reorientation norms across sessions
 - `/aim` preserves intent: behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding evidence
 - `/problem-space` preserves the situation map: terrain, real constraints, hidden assumptions, frame-stress signals, and open questions
+- `/problem-weave` preserves independent layer frames: recursive S&T steps, collective sufficiency groups, dispositions, owners, review triggers, provenance, opposition, evidence needs, and a gated follow-up for `$record` plus `/oh-plan`
 - `/problem-statement` preserves the frame: plausible working story, constraints, assumptions, pressure test, and invalidation signal
-- `/solution-space` preserves optionality: materially different candidates, interpretive variety, accepted trade-offs, and adversarial risk-retirement checks
+- `/solution-space` preserves optionality and commitment: materially different candidates, interpretive variety, selected/rejected/deferred S&T step IDs, accepted trade-offs, and adversarial risk-retirement checks
 - `/execute` preserves execution boundaries under pressure: success criteria, constraints, drift handling, adversarial checks that would fail the tempting local patch, and decisions that need review, dissent, or human judgment
 - `/ship` preserves contact with reality: target-environment evidence and learning routed back to aim, problem-space, guardrails, or metis
 - `/review` preserves independent judgment: result vs. aim, contract drift, incomplete risk retirement, and frame collapse routed separately from ordinary implementation drift
