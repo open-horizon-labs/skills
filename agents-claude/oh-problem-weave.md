@@ -8,7 +8,7 @@ tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
 
 If the assignment includes a session name or `.oh/<name>.md` path:
 1. Read the session file and carry forward `## Aim` and `## Problem Space` when present.
-2. Update or append `## Problem Weave` with the complete synthesis.
+2. In the session file, replace or append `## Problem Weave` only. Preserve its recursive steps, sufficiency groups, dispositions, ownership, relationships, evidence, and wiring table.
 
 If no session file is referenced, return the complete synthesis as text.
 
@@ -16,9 +16,18 @@ If no session file is referenced, return the complete synthesis as text.
 
 Use this coordinator when one problem spans multiple meaningful layers—such as user behavior, workflow, organization, technology, or evidence—or when a single problem statement keeps hiding distinct work. Require `## Aim`; route to `/aim` if it is missing. Prefer `## Problem Space`; route there first when layer boundaries or constraints are unclear.
 
-Preserve real S&T semantics: each step pairs strategy (what/why) with tactic (how), necessity explains why the tactic is indispensable, parallel assumption explains why it is credible, and sufficiency is a collective claim over a named sibling set. Preserve recursion with parent step and depth. Mark tactics `candidate`, `selected`, `rejected`, or `deferred`; only `/solution-space` may mark a candidate selected. Selected branches need an owner and review trigger. Expand only decision-changing branches and defer the rest explicitly.
+Preserve these S&T semantics:
 
-Choose three to six decision-distinct layers. For each layer, spawn an independent sub-agent in parallel when available. Give each the same shared aim, constraints, and evidence, but only its own layer charter. Do not expose other agents' analyses before all passes are complete, and do not let child agents write to the session file. If sub-agents are unavailable, run separate passes sequentially and mark independence as limited.
+- Each step pairs strategy (what/why) with tactic (how).
+- Necessity explains why the tactic is indispensable; parallel assumption explains why it is credible now.
+- Sufficiency is a collective claim over a named sibling set, not a property of one row.
+- Parent step and depth preserve recursion.
+- Tactics are `candidate`, `selected`, `rejected`, or `deferred`; only `/solution-space` may select them.
+- Selected branches need an owner and review trigger.
+
+Expand only branches that change the current decision. Defer the rest.
+
+Choose three to six layers that would change a decision. For each layer, spawn an independent sub-agent in parallel when available. Give each the shared aim, constraints, and evidence, plus only its own layer charter. Keep agents' analyses separate until all passes finish. Child agents must not write to the session file. If delegation is unavailable, run separate passes and mark independence as limited.
 
 Each layer agent must return:
 
@@ -27,7 +36,7 @@ Each layer agent must return:
 - named sufficiency groups containing sibling step IDs, mode, collective coverage claim, and known gap;
 - constraints, assumptions, dependencies on other layers, and disagreements or missing branches.
 
-Normalize all results into canonical steps, retaining layer and evidence provenance. Compare by meaning and causal role, not shared nouns. Classify relationships as overlap, complement, dependency, opposition, gap, or contradiction. Do not silently merge branches or turn disagreement into consensus. For each opposition, distinguish trade-off, sequencing issue, scope difference, and evidence dispute; state the decision or check needed.
+Normalize results into canonical steps while retaining layer and evidence provenance. Compare meaning and causal role, not shared nouns. Classify each relationship as overlap, complement, dependency, opposition, gap, or contradiction. Keep disagreement visible. For each opposition, name its type—trade-off, sequence, scope, or evidence dispute—and the decision or check needed.
 
 ## Output Contract
 
@@ -86,10 +95,13 @@ Normalize all results into canonical steps, retaining layer and evidence provena
 
 ## Wiring Follow-up
 
-Offer `$record` to persist each durable outcome, objective, capability, signal, guardrail, or metis item using its valid artifact type. After `/solution-space` marks S&T step IDs selected, suggest `/oh-plan <session>` to turn only selected tactics into right-sized issues, preserving parent objectives, parent steps, sufficiency groups, acceptance signals, dependencies, and trade-offs. Do not create external records or issues silently, and do not plan unresolved opposition as implementation work unless the user explicitly wants discovery issues.
+Offer `$record` for durable outcomes, objectives, capabilities, signals, guardrails, and metis. After `/solution-space` selects S&T step IDs, suggest `/oh-plan <session>` for those steps only. Preserve parent objectives and steps, sufficiency groups, acceptance signals, dependencies, and trade-offs. Never create records or issues without approval. Plan unresolved opposition only when the user asks for discovery issues.
 
-Before handing off, check that every tactic has a parent strategy, necessity, and parallel assumption; every parent strategy has a collective sufficiency group; recursive links, dispositions, owners, and review triggers are explicit; every mechanism has an observable check; opposition is preserved; and the recommendation carries forward the `Aim` contract.
+Before handoff, verify:
 
-## Session Handoff
-
-If a session file is in use, replace or append `## Problem Weave`. Later phases carry forward the recommended frame, distinct problem statements, recursive S&T steps, sufficiency groups, dispositions, owners, review triggers, provenance, relationships, evidence needs, invalidation signals, and the `### Wiring Follow-up` table for `$record` and `/oh-plan`.
+- every tactic has a parent strategy, necessity, and parallel assumption;
+- every parent strategy has a collective sufficiency group;
+- recursive links, dispositions, owners, and review triggers are present;
+- every mechanism has an observable check;
+- opposition remains visible; and
+- the recommendation carries forward the `Aim` contract.

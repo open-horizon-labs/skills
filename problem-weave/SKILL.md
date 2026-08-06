@@ -1,11 +1,11 @@
 ---
 name: problem-weave
-description: Decompose a cross-layer problem into independent problem statements and Strategy & Tactics trees, then interweave them to expose overlap, opposition, gaps, and the framing that should carry forward. Use when one problem has several users, systems, teams, or competing explanations, or when a single problem statement keeps hiding important work; optionally route durable branches to $record and selected tactics to /oh-plan.
+description: Map a cross-layer problem with independent problem statements and Strategy & Tactics trees, then interweave overlap, opposition, dependencies, and gaps. Use when one frame hides distinct work across users, systems, teams, or explanations. Routes durable artifacts to $record and selected tactics to /oh-plan.
 ---
 
 # /problem-weave
 
-Build a multi-perspective map of what must change before choosing solutions. This is a coordinator skill: it uses independent passes to reduce anchoring, then synthesizes their problem statements and Strategy & Tactics (S&T) trees without pretending disagreement is resolved.
+Map what must change across layers before choosing solutions. Independent passes reduce anchoring; synthesis keeps disagreement visible.
 
 Use it when:
 
@@ -18,13 +18,13 @@ Skip it when the problem is already single-layer and crisp; use `/problem-statem
 
 ## Aim
 
-**Aim:** People facing a multi-layer problem can see the distinct behavior changes and necessary work they are solving for, understand where the frames reinforce or contradict one another, and choose a defensible framing before solution design begins.
+**Aim:** People facing a multi-layer problem can distinguish the behavior changes and necessary work, see where frames reinforce or contradict one another, and choose a framing before solution design.
 
-**Mechanism:** Run independent, layer-specific framing passes; have each produce a problem statement and an S&T tree; normalize and interweave the results; preserve opposition and uncertainty as explicit decision material.
+**Mechanism:** Run independent, layer-specific framing passes. Each produces a problem statement and S&T tree. Normalize and interweave the results while preserving opposition and uncertainty.
 
 **Hypothesis:** Independent views expose hidden problem statements and cross-layer dependencies that a single framing pass would miss, while a shared tree vocabulary makes the differences comparable.
 
-**Feedback signal:** A human can identify the primary frame, alternate frames, cross-layer dependencies, unresolved tensions, and invalidation signals without re-reading the raw agent outputs.
+**Feedback signal:** A human can identify the primary and alternate frames, cross-layer dependencies, unresolved tensions, and invalidation signals without reading the raw agent outputs.
 
 **Guardrails:** Do not turn tactics into implementation requirements; do not merge unlike objectives merely because they share a noun; do not label disagreement as consensus; do not proceed to solution selection while a material framing conflict is hidden.
 
@@ -32,7 +32,9 @@ Skip it when the problem is already single-layer and crisp; use `/problem-statem
 
 ### 1. Establish the common contract
 
-Read the current session's `## Aim` and `## Problem Space`, if present. Carry forward the aim's behavior change, why it matters, mechanism-as-hypothesis, assumptions, feedback signal, and guardrails. An explicit `## Aim` is required: if it is missing, stop and route to `/aim` rather than inventing the shared objective. A `## Problem Space` is strongly preferred; if it is missing and the layer boundaries or constraints are unclear, route to `/problem-space` first.
+Read the current session's `## Aim` and `## Problem Space`, if present. Carry forward the aim's behavior change, rationale, mechanism-as-hypothesis, assumptions, feedback signal, and guardrails.
+
+`## Aim` is required. If it is missing, route to `/aim`; do not invent the shared objective. If `## Problem Space` is missing and the layers or constraints are unclear, route there first.
 
 State the current frame in one paragraph, including:
 
@@ -59,7 +61,7 @@ Do not expand the whole tree up front. Prioritize branches that are necessary, u
 
 ### 2. Choose the layers
 
-Choose three to six lenses that are genuinely decision-distinct. These are independent views over the problem, not levels in the S&T hierarchy. Prefer lenses present in the situation; do not manufacture branches to fill a quota. Typical lenses are:
+Choose three to six lenses that would change a decision. They are independent views, not levels in the S&T hierarchy. Use lenses present in the situation; do not invent branches to fill a quota. Typical lenses are:
 
 1. **User/outcome:** what people need to do or decide differently.
 2. **Workflow/operations:** how work moves, where handoffs or feedback fail.
@@ -67,7 +69,7 @@ Choose three to six lenses that are genuinely decision-distinct. These are indep
 4. **System/technical:** capabilities, interfaces, data, reliability, or architecture.
 5. **Evidence/measurement:** what is observable, how success is detected, and which claims are weak.
 
-Record why each lens matters and what it must not assume about the others. Begin with the root objective, then elaborate only the one or two branches whose absence, uncertainty, or opposition changes the current decision. Stop a branch when its tactic is plan-ready, rejected, or explicitly deferred. If there is only one meaningful lens, stop and recommend `/problem-statement` instead.
+Record why each lens matters and what it must not assume about the others. Start at the root objective. Elaborate only the one or two branches whose absence, uncertainty, or opposition changes the current decision. Stop when a tactic is plan-ready, rejected, or deferred. If only one lens matters, use `/problem-statement` instead.
 
 ### 3. Delegate independent framing passes
 
@@ -171,7 +173,7 @@ When the synthesis identifies more than one durable outcome, objective, capabili
 
 ### 8. Hand off deliberately
 
-If a session file is in use, replace or append `## Problem Weave`. Preserve the recommended frame, distinct problem statements, interweave map, unresolved tensions, assumptions, evidence needs, and invalidation signals. Do not overwrite `## Aim`, `## Problem Space`, or `## Problem Statement` unless the user explicitly asks.
+If a session file is in use, replace or append `## Problem Weave` only. Carry forward the recommended frame, distinct problem statements, recursive steps, sufficiency groups, dispositions, owners, review triggers, provenance, relationships, evidence needs, invalidation signals, and wiring table. Do not overwrite `## Aim`, `## Problem Space`, or `## Problem Statement` unless asked.
 
 ## Output Format
 
@@ -252,7 +254,3 @@ Before finishing, verify:
 - The output is sufficient for the next phase without requiring the reader to inspect raw agent transcripts.
 - Every durable outcome/objective/capability is either mapped to a valid `$record` route or explicitly marked as a candidate requiring normalization.
 - Every proposed plan item maps to a selected S&T tactic and is gated on solution selection unless explicitly requested for discovery.
-
-## Session Handoff
-
-If a session file is in use, replace or append `## Problem Weave`. Later phases carry forward the recommended working frame, distinct problem statements, recursive S&T steps, sufficiency groups, dispositions, owners, review triggers, provenance, overlaps, dependencies, opposition, evidence needs, invalidation signals, and the `### Wiring Follow-up` table for `$record` and `/oh-plan`.

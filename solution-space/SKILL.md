@@ -30,7 +30,7 @@ Load [references/depth.md](references/depth.md) only when options are high-stake
 
 If you cannot state this clearly, return to `/problem-statement`. Do not add detail to compensate for an unclear frame.
 
-If `## Problem Weave` exists, read its candidate S&T steps and sufficiency groups. They are hypotheses, not preselected work. Preserve their IDs so the recommendation can explicitly select, reject, or defer them.
+If `## Problem Weave` exists, read its candidate S&T steps and sufficiency groups. Treat them as hypotheses, not preselected work. Keep their IDs so the recommendation can select, reject, or defer each step.
 
 ### Step 2: Generate Candidates
 
@@ -137,4 +137,7 @@ When a Problem Weave exists, map the chosen approach back to its S&T steps:
 
 ## Session Handoff
 
-If a session file is in use, read `Aim`, `Problem Statement`, `Problem Space`, and optional `Problem Weave`, then replace or append `## Solution Space`. `/execute` reuses the selected approach, working story, success signal, decision criteria, critical assumptions, accepted trade-offs, adversarial risk-retirement checks, invalidation signal, stop/pivot triggers, and S&T dispositions. `/oh-plan` consumes only `selected` S&T step IDs and their lineage.
+If a session file is in use, read `Aim`, `Problem Statement`, `Problem Space`, and optional `Problem Weave`, then replace or append `## Solution Space`.
+
+- `/execute` reuses the selected approach, working story, success signal, criteria, assumptions, trade-offs, risk-retirement checks, invalidation signal, stop/pivot triggers, and S&T dispositions.
+- `/oh-plan` consumes only `selected` S&T step IDs and their lineage.
