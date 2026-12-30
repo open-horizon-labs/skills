@@ -1,15 +1,12 @@
-# Product and Process Dissent Lens
+# Product & Process Lens
 
-## Check
+## Steer
+- **User outcome vs. internal elegance:** changes user experience or only team preference?
+- **Adoption:** who changes behavior and why?
+- **Process tax:** recurring coordination, approval, or maintenance load created?
+- **Opportunity cost:** higher-value path foreclosed?
+- **Early failure signal:** earliest observable falsifier?
 
-- **Outcome:** Does this improve what users experience, or only the internal construct the team prefers?
-- **Adoption:** Who must change behavior, and why would they?
-- **Process tax:** What recurring coordination, approval, or maintenance burden does this create?
-- **Opportunity cost:** What higher-value path becomes unavailable if this proceeds?
-- **Feedback:** What signal would prove this decision is failing early enough to reverse or adjust?
-
-## Response Shape
-
-- Tie objections to user-visible outcome or team operating cost.
-- Challenge internal elegance when it does not change adoption or delivery.
-- Define the earliest observable failure signal.
+## Require
+- Tie objections to user outcome or recurring operating cost.
+- Define earliest observable failure signal for reversal/adjustment.

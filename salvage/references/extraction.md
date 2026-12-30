@@ -1,21 +1,15 @@
 # Salvage Extraction Reference
 
-Load only when a salvage needs deeper learning extraction than the core report.
+Trigger: salvage needs deeper extraction than core report. Extract only what occurred; never pad empty buckets.
 
-Extract what is present; do not pad empty categories.
-
-## Categories
-
-1. **Model shifts:** what assumption changed?
-2. **Frame shifts:** what story stopped explaining reality?
-3. **Guardrails:** what constraint was discovered the hard way?
-4. **Missing context:** what should have been found or asked earlier?
-5. **Ownership / coordination:** what authority, owner, handoff, review, dissent, or verification boundary blurred?
-6. **Local practices:** what situated metis should carry forward?
-7. **Reusable fragments:** what code, pattern, or partial approach is worth keeping?
+## Buckets
+1. **Model shifts:** changed assumptions.
+2. **Frame shifts:** story that stopped fitting reality.
+3. **Guardrails:** hard-won constraints.
+4. **Missing context:** what earlier discovery/questions would have surfaced.
+5. **Ownership / coordination:** blurred authority, owner, handoff, review, dissent, or verification boundary.
+6. **Local metis:** non-obvious local patterns/constraints.
+7. **Reusable fragments:** code/patterns worth keeping.
 
 ## Persistence
-
-Persist metis, not noise. Generic advice that adds no local leverage should be omitted. If repeated salvages surface the same lesson, run `/distill`; the corpus has knowledge but it is not being consulted.
-
-If OH/RNA tools are available, check for existing related metis/guardrails before creating new entries to avoid duplicates.
+Persist situated metis only; drop generic advice. Check existing OH/RNA metis/guardrails before adding to avoid duplicates. Repeated salvages on same lesson → `/distill`.

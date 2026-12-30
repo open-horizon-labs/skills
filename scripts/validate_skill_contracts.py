@@ -155,6 +155,44 @@ PHRASE_CONTRACTS = {
     ),
 }
 
+REFERENCE_MIRRORS = {
+    "problem-statement/references/framing.md": (
+        "agents-claude/references/framing.md",
+        "agents-omp/references/framing.md",
+    ),
+    "solution-space/references/depth.md": (
+        "agents-claude/references/depth.md",
+        "agents-omp/references/depth.md",
+    ),
+    "execute/references/drift-boundaries.md": (
+        "agents-claude/references/drift-boundaries.md",
+        "agents-omp/references/drift-boundaries.md",
+    ),
+    "ship/references/reality-contact.md": (
+        "agents-claude/references/reality-contact.md",
+        "agents-omp/references/reality-contact.md",
+    ),
+    "dissent/references/flow-and-constraints.md": (
+        "problem-space/references/flow-and-constraints.md",
+        "agents-claude/references/flow-and-constraints.md",
+        "agents-omp/references/flow-and-constraints.md",
+    ),
+    "dissent/references/evidence-quality.md": (
+        "problem-space/references/evidence-quality.md",
+        "execute/references/evidence-quality.md",
+        "agents-claude/references/evidence-quality.md",
+        "agents-omp/references/evidence-quality.md",
+    ),
+    "dissent/references/experimental-rigor.md": (
+        "execute/references/experimental-rigor.md",
+        "review/references/experimental-rigor.md",
+        "agents-claude/references/experimental-rigor.md",
+        "agents-omp/references/experimental-rigor.md",
+    ),
+}
+
+REF_LINK_RE = re.compile(r"\((references/[^)\s]+\.md)\)")
+
 
 def tracked_files() -> set[str]:
     output = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True)
@@ -238,6 +276,59 @@ def validate() -> list[str]:
             fail(failures, rel, "missing quoted `interface.default_prompt`")
         elif f"${skill_name}" not in default_prompt:
             fail(failures, rel, f"`default_prompt` must mention `${skill_name}`")
+
+    prompt_files = [
+        *sorted(ROOT.glob("*/SKILL.md")),
+        *sorted(ROOT.glob("agents-claude/oh-*.md")),
+        *sorted(ROOT.glob("agents-omp/oh-*.md")),
+    ]
+    for prompt_file in prompt_files:
+        rel = prompt_file.relative_to(ROOT).as_posix()
+        refs = sorted(set(REF_LINK_RE.findall(prompt_file.read_text(encoding="utf-8"))))
+        for ref in refs:
+            if not (prompt_file.parent / ref).is_file():
+                fail(failures, rel, f"missing referenced file `{ref}`")
+        if prompt_file.parent.name in {"agents-claude", "agents-omp"}:
+            skill_name = prompt_file.stem.removeprefix("oh-")
+            source_file = ROOT / skill_name / "SKILL.md"
+            if source_file.is_file():
+                source_refs = sorted(
+                    set(REF_LINK_RE.findall(source_file.read_text(encoding="utf-8")))
+                )
+                if refs != source_refs:
+                    fail(
+                        failures,
+                        rel,
+                        f"reference links {refs} drift from `{skill_name}/SKILL.md` {source_refs}",
+                    )
+
+    for canonical, mirrors in REFERENCE_MIRRORS.items():
+        canonical_path = ROOT / canonical
+        if not canonical_path.is_file():
+            fail(failures, canonical, "canonical reference file is missing")
+            continue
+        expected = canonical_path.read_text(encoding="utf-8")
+        for mirror in mirrors:
+            mirror_path = ROOT / mirror
+            if not mirror_path.is_file():
+                fail(failures, mirror, f"missing mirror of `{canonical}`")
+                continue
+            if mirror_path.read_text(encoding="utf-8") != expected:
+                fail(failures, mirror, f"mirror drifted from canonical `{canonical}`")
+
+    install_rel = "teach-oh/references/install.md"
+    install_text = read(install_rel)
+    omp_refs = sorted(p.name for p in (ROOT / "agents-omp/references").glob("*.md"))
+    claude_refs = sorted(p.name for p in (ROOT / "agents-claude/references").glob("*.md"))
+    if omp_refs != claude_refs:
+        fail(
+            failures,
+            "agents-omp/references",
+            f"agent reference sets differ: omp={omp_refs}, claude={claude_refs}",
+        )
+    for name in sorted(set(omp_refs) | set(claude_refs)):
+        if f"`references/{name}`" not in install_text:
+            fail(failures, install_rel, f"install guide does not list `references/{name}`")
 
     return failures
 

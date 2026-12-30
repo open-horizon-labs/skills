@@ -5,81 +5,49 @@ description: Extract learning before restarting. Code is a draft; learning is th
 
 # /salvage
 
-Extract learning before restarting. **Code is cheap; learning is the asset.**
+Extract situated learning before restarting failed or drifting work.
 
-## When to Use
-
-Invoke `/salvage` when work is drifting, approach reversed multiple times, scope keeps expanding, the finish line keeps moving, or starting over feels right.
-
-**Do not use when:** Work is on track. Salvage is extraction before restart, not routine reflection.
+## Trigger
+Use: drift, ≥3 reversals, expanding scope, moving finish line, restart feels right.
+Skip: work on track (not routine reflection).
 
 ## JIT References
+- [references/extraction.md](references/extraction.md): deeper extraction beyond core report.
 
-Load [references/extraction.md](references/extraction.md) only when a salvage needs deeper learning extraction than the core report.
+## Steer
+1. **State:** name salvage reason, original aim, observed reality.
+2. **Extract only what occurred (never pad empty buckets):** learnings, frame shifts (`old → new` + evidence), hard-won guardrails (reason + trigger), missing context, ownership/coordination breakdowns, reusable fragments.
+3. **Persist situated metis only:** drop generic advice. Check existing RNA/OH metis/guardrails first — strengthen/update instead of duplicating. Repeated salvages on same lesson → `/distill`.
 
-## The Salvage Process
-
-### Step 1: Acknowledge the State
-
-> "This session/approach is being salvaged because [reason]. The original aim was [aim]. What happened was [reality]."
-
-### Step 2: Extract What Matters
-
-Extract only what is present; do not pad empty categories.
-
-Core categories:
-- **Learnings:** what changed your understanding?
-- **Frame shifts:** what story stopped explaining reality?
-- **Guardrails:** what constraint was discovered the hard way?
-- **Missing context:** what should have been found or asked earlier?
-- **Ownership / coordination:** what authority, owner, handoff, review, dissent, or verification boundary blurred?
-- **Reusable fragments:** what code, pattern, or partial approach is worth keeping?
-
-If RNA/OH tools are available, check existing metis/guardrails before writing new ones. Update or strengthen existing entries rather than creating near-duplicates.
-
-### Step 3: Package for Fresh Start
-
-Synthesize a restart kit: original aim, why salvaged, key learnings, frame shift, new guardrails, ownership/coordination breakdown, context for restart, and reusable fragments.
-
-### Step 4: Persist Learning
-
-Persist metis, not noise. Record only non-obvious constraints, anomalies, trade-offs, and local patterns that would change a later decision. Generic best-practice advice adds context cost without local leverage.
-
-If repeated salvages surface the same learning, run `/distill`; the corpus has knowledge but it is not being consulted.
-
-## Output Format
+## Output
 
 ```markdown
 ## Salvage
 
 ### Salvage Report
-
-**Salvaged:** [date/session identifier]
-**Reason:** [why this work is being salvaged]
-**Original Aim:** [what we were trying to do]
+**Salvaged:** [date/session] | **Reason:** [why] | **Original Aim:** [aim]
 
 ### Learnings
-[Numbered list of key insights]
+1. [insight]
 
 ### Frame Shifts
-[Old frame → new frame, with evidence]
+- [old frame → new frame + evidence]
 
 ### New Guardrails
-[Explicit constraints with reason and trigger]
+- [constraint — reason — trigger]
 
 ### Missing Context
-[What would have helped]
+- [what would have changed decisions]
 
 ### Ownership / Coordination Breakdowns
-[Authority boundary, missing owner, or handoff rule]
+- [blurred authority, owner, or handoff]
 
 ### Reusable Fragments
-[Code or patterns worth keeping]
+- [code/pattern worth keeping]
 
 ### Fresh Start Recommendation
-[How to approach this next time]
+[next approach]
 ```
 
 ## Session Handoff
-
-If a session file is in use, read prior phase sections, then replace or append `## Salvage`. Later attempts use the salvage report as restart context, not as a mandate to preserve failed code.
+If a session file is in use, read prior phase sections, then replace or append `## Salvage`. Use as restart context, not mandate to preserve failed code.
