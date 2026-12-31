@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment"
+  short_description: "Resolve uncertainty with a discriminating test"
+  default_prompt: "Use $experiment to find the smallest real test that would change what we do."

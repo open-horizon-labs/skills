@@ -1,25 +1,11 @@
-# Teach-OH Install Reference
+# Optional project integration
 
-Trigger: AGENTS.md drafted + user wants optional OMP or Claude Code hooks/agents.
+Use this only when the user wants project-level help. A single installed skill already works without a hook, phase state, agents, or an alignment service.
 
-Pin `<ref>` to release tag or commit SHA (never floating `master`). Verify published checksums before installing. Do not fabricate/rewrite canonical files.
+Start with a trusted checkout of `open-horizon-labs/skills` at the revision the user selected. If only this card is present, obtain that checkout or provide the instructions instead of guessing a download URL. Review the scripts before running them.
 
-## OMP Hook (if `.omp/` or `omp` on PATH)
-Ask before installing. Fetch:
-`https://raw.githubusercontent.com/open-horizon-labs/skills/<ref>/hooks-omp/oh-skills-phase.ts` → `.omp/hooks/oh-skills-phase.ts`
+For specialized agents, from the checkout run `python3 -B scripts/build_agents.py omp NEW_DIRECTORY` or `python3 -B scripts/build_agents.py claude NEW_DIRECTORY`. Choose a new staging directory, **not** an active configuration directory. Each `oh-<name>.md` carries its practice; keep the corresponding `references/` paths alongside it. The destination for approved files is `.omp/agents/` or `.claude/agents/` in the target project.
 
-## OMP Phase Agents (after hook, if OMP detected)
-Fetch from `https://raw.githubusercontent.com/open-horizon-labs/skills/<ref>/agents-omp/` → `.omp/agents/`:
-- `oh-aim.md`, `oh-problem-space.md`, `oh-problem-weave.md` (optional), `oh-problem-statement.md`, `oh-solution-space.md`, `oh-execute.md`, `oh-ship.md`
+For optional OMP suggestions, use `hooks-omp/oh-skills-phase.ts` in the checkout. Install that file alone under `.omp/hooks/`. It can suggest a relevant entry from the current request, not authorize work. To limit suggestions use `projectSkills` or `disabledSkills` (lists of current names) in `.oh/skills-config.json`. Set `useAgents` to false to prefer skills. The hook does not infer completion from old session files.
 
-Fetch `agents-omp/references/` → `.omp/agents/references/`:
-- `references/framing.md`
-- `references/depth.md`
-- `references/drift-boundaries.md`
-- `references/reality-contact.md`
-- `references/flow-and-constraints.md`
-- `references/evidence-quality.md`
-- `references/experimental-rigor.md`
-
-## Claude Code Phase Agents (if Claude Code detected)
-Fetch `agents-claude/` → `.claude/agents/` and `agents-claude/references/` → `.claude/agents/references/` (same agent + reference list). Pre-packaged Claude agents include MCP preambles; do not append custom preambles.
+Show the exact destinations, conflicts and proposed changes before writing. Preserve local changes. On upgrade, identify retired phase agents and old configuration keys with the owner rather than silently deleting them. After approval, install just the agreed files and verify that the intended agent or skill can be discovered in a new session. Report anything not yet observed.

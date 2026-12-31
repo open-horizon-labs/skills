@@ -1,45 +1,24 @@
 ---
 name: aim
-description: Clarify the outcome you want - a change in user behavior, not a feature shipped. Use at the start of any work to ground the session in strategic intent.
+description: Establish what would count as improvement when the request names a feature, people disagree about success, or the original purpose is slipping.
 ---
 
 # /aim
 
-Ground work in user behavior change before framing or implementation.
+Whose situation are we trying to improve? Start with an occasion on which the difference would matter. What could someone do, rely on or avoid then that they cannot now?
 
-## Trigger
-Use: new work, fuzzy scope, competing valid solutions, drift, stakeholder misalignment.
-Skip: aim already crisp → `/problem-statement` or `/problem-space`.
+Imagine we deliver the request perfectly. Nothing improves. Tell the most plausible version of that story. What did we take for granted about how the change would help?
 
-## Steer
-1. **Behavior change ≠ feature:** state what users do differently, not what ships. Reject abstract qualities (`simplicity`, `speed`, `clarity`) as aims — name what they enable that their absence blocks.
-2. **Mechanism as hypothesis:** separate change, causal hypothesis, and assumptions. Zero assumptions = red flag (name ≥1 or justify none).
-3. **Feedback signal:** observable, timely, attributable to mechanism.
-4. **Shared intent:** protect aim from premature mechanism; verify stakeholders can restate the same behavior change and name the misunderstanding signal (feature delivered, aim missed).
-5. **Guardrails:** boundary + reason + revisit trigger.
+Now give the person the improvement without delivering the request. What had to change instead? If the requested form really is indispensable, find out what makes it so.
 
-## Output
+Who else lives with the consequences? Look for a case one party would celebrate and another would call a failure. Don't settle that disagreement by averaging their goals or quietly choosing for them.
 
-```markdown
-## Aim
+Offer a description of success that would let someone recognize a different good solution. Name the observation that would distinguish success from a convincing substitute, when it could be seen, and what must not be sacrificed to get there. Keep the proposed mechanism a hypothesis. If the aim is already clear, use it.
 
-**Aim:** [behavior change]
-**Why it matters:** [consequence if unchanged]
-**Current → Desired:** [current behavior] → [desired behavior]
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-### Mechanism
-- **Change:** [intervention]
-- **Hypothesis:** [causal link to outcome]
-- **Assumptions:** [premises required]
-- **Misunderstanding Signal:** [feature understood, aim missed]
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
 
-### Feedback
-- **Signal:** [observable metric/event]
-- **Timeframe:** [when signal arrives]
-
-### Guardrails
-- [boundary — reason — revisit trigger]
-```
-
-## Session Handoff
-If a session file is in use, replace or append `## Aim`. Carry forward outcome, rationale, mechanism-as-hypothesis, assumptions, feedback signal, guardrails, and misunderstanding signal as the contract for later phases.
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->

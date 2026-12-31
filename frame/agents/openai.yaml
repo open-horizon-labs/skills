@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frame"
+  short_description: "Find an explanation that changes what we would do"
+  default_prompt: "Use $frame to make sense of this situation and identify what would change your account."

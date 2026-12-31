@@ -1,45 +1,24 @@
 ---
 name: teach-oh
-description: Project setup. Explore the codebase, ask about strategy and aims, write persistent context to AGENTS.md. Run when starting or when aims shift.
+description: Calibrate Open Horizons to a new or changing project when local priorities, trade-offs or decision rights are unclear.
 ---
 
 # /teach-oh
 
-Discover repo context, ask only missing strategic questions, and draft working-context-sized `AGENTS.md` additions for approval.
+What would a capable newcomer get wrong here, even after reading the docs? Learn how people make decisions in this project. Use `/learn` instead when a particular result changes what you believe.
 
-## Trigger
-Use: new project, recurring context loss across sessions, shifted aims/constraints.
-Skip: mid-task execution.
+Look for answers before asking. Read the applicable project instructions, decisions and examples of recent work. Compare what the docs say with what the code, tests, CI and reviews actually do. Consult existing `.oh/` records or RNA/OH context when available. Distinguish a stated requirement from a habit you inferred.
 
-## JIT References
-- [references/examples.md](references/examples.md): user asks for AGENTS.md shape.
-- [references/install.md](references/install.md): AGENTS.md drafted + user wants optional OMP/Claude hooks or agents.
-- RNA setup → `/setup` (do not inline).
+Bring the owner a concrete choice the evidence leaves open. Whose outcome matters when priorities collide? When is a familiar shortcut unsafe, who may make an exception, and what would make them reconsider? Ask only what could change how you work here. These [contrasting examples](references/examples.md) show how a local judgment can change the advice.
 
-## Steer
-1. **Discover first:** inspect stack, structure, build/CI, AGENTS.md/CLAUDE.md/README/CONTRIBUTING/`.oh/`/ADRs, commits, documented constraints. Never ask what tools can find.
-2. **Ask only missing essentials:**
-   - **Aims:** project outcome, target users, success behavior, current priority.
-   - **Constraints:** unbending limits, intentional trade-offs, explicit non-goals.
-   - **Decisions:** how decisions/done work, sacred patterns.
-   - **Sensemaking & reorientation:** frame-collapse signals; who calls drift/dissent/salvage/reframe; mandatory dissent gates; salvage triggers; distinct roles (implementer/reviewer/dissenter/SME/owner); overriding evidence; local metis/guardrails.
-   - **Avoid:** past mistakes, ill-fitting patterns, sensitive areas.
-3. **Draft & approve:** keep `AGENTS.md` working-context sized (not full docs). Always include Project Context; include OH Framework block only if wanted. Present draft for approval before writing; offer install help afterward only if environment supports it.
+If future sessions would benefit, propose exact, brief edits to the relevant project guidance, such as `AGENTS.md`. Keep the reason, scope and source close to the decision. Link to maintained details rather than copying them. If the guidance already works, leave it alone. Wait for explicit approval of the text and destination before the designated writer makes any change.
 
-## Output
+If the user also wants optional hooks or agents, consult [installation](references/install.md). Calibrating to a project does not authorize installation.
 
-Discovery turn:
-```markdown
-## Teach-OH Summary
-### Discovered
-- Stack / Structure / Existing docs / Current focus
-### Questions
-1. [targeted missing questions]
-```
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-After answers:
-```markdown
-## Proposed AGENTS.md Addition
-[OH Framework if requested + Project Context]
-**Write to AGENTS.md?** [Yes/No — exact additions/updates]
-```
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->

@@ -1,68 +1,24 @@
 ---
 name: dissent
-description: Devil's advocate. Seek contrary evidence before locking in. Use when about to make a significant decision, when confidence is high but stakes are higher, or when people are converging too quickly.
+description: Seek independent contrary evidence before a consequential commitment, especially when confidence is high, objections have become predictable or a compelling metric drives the decision.
 ---
 
 # /dissent
 
-Stress-test decisions and their underlying evidence before committing.
+If you can obtain an independent account, give someone the situation and primary evidence before revealing the favored answer. If everyone has seen it, don't mistake separate responses for independent discovery.
 
-## Trigger
-Use: one-way doors (architecture, public API, major hires), high confidence + high stakes, premature convergence, defending a position, "obvious" path, or intervention resting on an unchallenged causal explanation, measured bottleneck, or empirical comparison.
-Skip: initial option generation / brainstorming.
+Put the case for the decision in terms its proponent would recognize. What would we expect to observe if it were right? If the most important assumption were wrong instead, what would we expect to see? **Are we seeing any of that already?** Go looking where the original investigation was least likely to look.
 
-## Dissent Lenses (JIT — supplement, never replace core process)
-- Architecture / public APIs / hard-to-reverse tech: [references/architecture.md](references/architecture.md)
-- Narrative / positioning / framing: [references/writing-framing.md](references/writing-framing.md)
-- Teaching / onboarding / curriculum: [references/learning.md](references/learning.md)
-- Product / ops / workflow / prioritization: [references/product-process.md](references/product-process.md)
-- Throughput / latency / queues / bottlenecks / local vs. global wins: [references/flow-and-constraints.md](references/flow-and-constraints.md)
-- Traces / dashboards / unexplained residuals / sampling / measurement validity: [references/evidence-quality.md](references/evidence-quality.md)
-- Causal claims / optimizations / benchmarks / before-after: [references/experimental-rigor.md](references/experimental-rigor.md)
+What might the evidence itself prevent us from noticing? If a measurement carries the argument, [interrogate the instrument](references/evidence.md). When support comes from an analogy, ask which relationship has to transfer and whether it does.
 
-## Steer
-1. **Steel-man:** best charitable version of approach, reasoning, expected outcome.
-2. **Contrary evidence:** **challenge the evidence before the conclusion** (sound inference from incomplete/misleading data still fails). Seek disconfirming data, dissenting views, prior failures, inconvenient omissions.
-3. **Pre-mortem (≥3 modes):** Functional failure, Adoption failure, Opportunity cost — trace backwards from failure to ignored warning signs + broken assumption.
-4. **Hidden assumptions:** user, system, resources, stability — each with `Evidence`, `Risk if Wrong`, `Test`.
-5. **Reconstruct story:** still true, weakest assumption, changed situation model, belief shifts, smallest fitting next action.
-6. **Decide:** `PROCEED` | `ADJUST` (with concrete changes) | `RECONSIDER` (back to `/solution-space`). Flag ADR/decision note if one-way door.
+Suppose the plan worked exactly as advertised, yet we regret the decision. Reconstruct how that happened. Who had reason to act differently, what became harder to change, or what better possibility did we give up? Would inaction be worse?
 
-## Output
+Rebuild the best account after the challenge. Identify what actually changed your confidence, what still holds and the smallest action justified now. If the case survives, say why. Preserve a material objection or decision reserved for someone else rather than manufacturing agreement or opposition.
 
-```markdown
-## Dissent
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-### Dissent Report
-**Decision:** [target] | **Stakes:** [why] | **Confidence before:** [H/M/L]
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
 
-### Steel-Man Position
-[strongest case]
-
-### Contrary Evidence
-1. [point]
-
-### Pre-Mortem Scenarios
-1. **Functional:** [path]
-2. **Adoption:** [path]
-3. **Opportunity cost:** [path]
-
-### Hidden Assumptions
-| Assumption | Evidence | Risk if Wrong | Test |
-|---|---|---|---|
-| [item] | [basis] | [impact] | [validation] |
-
-### Reconstructed Story
-- **Still true:** [survived]
-- **Weakest assumption:** [highest risk]
-- **Changed model / beliefs:** [updates]
-- **Next action:** [smallest move]
-
-### Decision
-**Recommendation:** [PROCEED / ADJUST / RECONSIDER] | **Confidence after:** [H/M/L]
-**Reasoning / Adjustments:** [why + changes if ADJUST]
-**Follow-up artifact:** [ADR path / decision note / none]
-```
-
-## Session Handoff
-If a session file is in use, replace or append `## Dissent`. Preserve recommendation, reasoning, assumptions tested, and follow-up artifact path.
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->

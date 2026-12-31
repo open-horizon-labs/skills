@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compose"
+  short_description: "Build a small arrangement with room to change"
+  default_prompt: "Use $compose to work out what we need now and which options are worth keeping open."

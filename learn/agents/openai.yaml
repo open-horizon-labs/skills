@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn"
+  short_description: "Discover what we would now decide differently"
+  default_prompt: "Use $learn to compare expectations to what happened and find the lesson worth carrying forward."

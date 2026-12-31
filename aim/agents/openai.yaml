@@ -1,4 +1,4 @@
 interface:
   display_name: "Aim"
-  short_description: "Clarify the behavior change that defines success"
-  default_prompt: "Use $aim to define the user behavior change this work should produce."
+  short_description: "Distinguish improvement from delivering the request"
+  default_prompt: "Use $aim to find what would count as a real improvement here and what could fool us."

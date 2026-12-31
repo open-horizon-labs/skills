@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulate"
+  short_description: "Follow a proposal through use and changing conditions"
+  default_prompt: "Use $simulate to walk through this proposal and find where the outcome might depart from the intent."

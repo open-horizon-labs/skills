@@ -1,4 +1,4 @@
 interface:
   display_name: "Dissent"
-  short_description: "Stress-test a decision with structured dissent"
-  default_prompt: "Use $dissent to challenge this decision, surface hidden assumptions, and recommend whether to proceed."
+  short_description: "Challenge the evidence behind a decision"
+  default_prompt: "Use $dissent to seek contrary evidence and tell me which parts of the decision survive."

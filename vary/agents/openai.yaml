@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vary"
+  short_description: "Discover what can vary and what must stay related"
+  default_prompt: "Use $vary to find a distinction we are missing or a dependency we introduced ourselves."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Ship"
-  short_description: "Deliver completed work to users"
-  default_prompt: "Use $ship to map and complete the path from finished code to a working user installation."
+  short_description: "Audit delivery or verify an authorized release"
+  default_prompt: "Use $ship to audit the delivery path without changing it. Release only if I explicitly authorize the artifact and target, then verify the result there."

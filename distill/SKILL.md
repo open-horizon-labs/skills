@@ -1,47 +1,24 @@
 ---
 name: distill
-description: Human-led curation of accumulated metis and guardrails. Surface patterns across sessions, propose what to promote, compact, or dismiss. Use after multiple sessions, before a new phase, or when search results feel noisy.
+description: Curate accumulated project knowledge with human approval when lessons across sessions repeat, conflict, or go stale.
 ---
 
 # /distill
 
-Curate accumulated metis and propose keep/promote/compact/dismiss actions for human approval.
+What should future sessions rely on, and where would that advice mislead them? Start with a decision the accumulated notes should help someone make. For a change in understanding from the current work alone, use `/learn`.
 
-## Trigger
-Use: after multiple sessions, pre-phase, noisy `oh_search_context`, repeated `/salvage` themes, end of successful session (use `/distill`, not `/salvage`, when work went well).
-Skip: mid-execution.
+Read the relevant session records and local guidance. Where available, use RNA/OH `oh_search_context` to find related `.oh/metis/` observations and `.oh/guardrails/` rules. Follow matches back to their sources. Say what history you could actually inspect. Don’t infer a pattern from a sparse record.
 
-## Guardrails
-- **Human decides:** never auto-promote or auto-delete. A theme is not a guardrail until human approves.
-- **Provenance:** link every proposal to source metis IDs or conversation context.
-- **Situated metis > generic advice:** foundation-model knowledge lacking local leverage = dismiss/compact candidate.
-- **Phase-aware:** surface phase tags in corpus clustering (cross-phase metis misleads).
-- **Sparse corpus:** <5 entries → surface as-is; don't manufacture clusters.
+Did the same thing happen independently, or did several notes retell one incident? Compare the conditions, contrary cases and what has changed since. A workaround for a retired client may still matter to customers on older versions. What evidence would let us narrow or retire it? Keep unresolved differences visible rather than merging them into false agreement.
 
-## Steer
-1. **Scope:** `session` (default, no RNA) or `corpus` (RNA `oh_search_context`, filterable by outcome/phase/recency).
-2. **Surface candidates:** co-occurring entries (compact), recurring patterns (promote), contradictions (resolve), stale/generic/over-specific entries (dismiss).
-3. **Myth vs. metis check:** reality contact (recurred vs. single vivid incident), tied conditions (when applies vs. misleads), staleness, judgment vs. old fear, honest scope (local/temporary/general). Weak → Keep or Dismiss.
-4. **Present for review:** `Keep` | `Promote` (draft guardrail stub with frontmatter `id`, `outcome`, `severity: soft`, `title` for human approval) | `Compact` (merged entry + originals to archive/delete) | `Dismiss`.
-5. **Write approved only:** metis → `.oh/metis/<slug>.md`; approved guardrails → `.oh/guardrails/<slug>.md`; offer session-file compaction (keep settled decisions as brief anchors).
+Show the human the exact change you recommend, where it belongs and what would happen to the originals. Cite source IDs, paths or conversation turns, the evidence behind the judgment and when to revisit it. A useful observation can stay local without becoming a rule. Leaving the records alone is a valid choice.
 
-## Output
+Wait for explicit human approval of the specific edits. Permission to review or promote a lesson does not authorize archiving or deleting its sources. Only the designated writer may apply approved changes, preserving provenance and following existing project conventions. Distinguish what changed from what remains a proposal.
 
-```markdown
-## Distill Summary
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-**Scope:** [session | corpus — filters] | **Reviewed:** [N]
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
 
-### Proposals
-**[Theme]**
-- Sources: [IDs/paths] | Suggested: [Keep / Promote / Compact / Dismiss]
-- Myth vs. metis: [reality contact, tied conditions, staleness, scope]
-- Reason: [one line]
-→ Decision: [human]
-
-### Results Written
-- [approved file paths]
-```
-
-## Session Handoff
-Curation pause, not execution; human approval gates all promotions, compactions, and deletions.
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->

@@ -1,348 +1,96 @@
 #!/usr/bin/env python3
-"""Validate skill prompt workflow contracts.
+"""Check the deliverable cards, not an agent's vocabulary or reasoning style."""
 
-This intentionally checks structural contracts that have caused review findings:
-section anchors emitted by output templates must match session handoff anchors,
-obligations carried in one phase must be preserved for the next phase, and
-agent copies must include the same critical contract fields as the source skill.
-"""
-
-from __future__ import annotations
-
+import argparse
 import re
-import subprocess
-import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
-ANCHOR_CONTRACTS = {
-    "aim/SKILL.md": "Aim",
-    "problem-space/SKILL.md": "Problem Space",
-    "problem-weave/SKILL.md": "Problem Weave",
-    "problem-statement/SKILL.md": "Problem Statement",
-    "solution-space/SKILL.md": "Solution Space",
-    "execute/SKILL.md": "Execute",
-    "review/SKILL.md": "Review",
-    "dissent/SKILL.md": "Dissent",
-    "salvage/SKILL.md": "Salvage",
-    "ship/SKILL.md": "Ship",
-    "agents-claude/oh-aim.md": "Aim",
-    "agents-claude/oh-problem-space.md": "Problem Space",
-    "agents-claude/oh-problem-weave.md": "Problem Weave",
-    "agents-claude/oh-problem-statement.md": "Problem Statement",
-    "agents-claude/oh-solution-space.md": "Solution Space",
-    "agents-claude/oh-execute.md": "Execute",
-    "agents-claude/oh-ship.md": "Ship",
-    "agents-omp/oh-aim.md": "Aim",
-    "agents-omp/oh-problem-space.md": "Problem Space",
-    "agents-omp/oh-problem-weave.md": "Problem Weave",
-    "agents-omp/oh-problem-statement.md": "Problem Statement",
-    "agents-omp/oh-solution-space.md": "Solution Space",
-    "agents-omp/oh-execute.md": "Execute",
-    "agents-omp/oh-ship.md": "Ship",
-}
-
-LEGACY_TOP_LEVEL_HEADERS = {
-    "## Problem Space Map": "use `## Problem Space` as the persisted section anchor",
-    "## Review Summary": "use `## Review` as the persisted section anchor",
-    "## Execution Complete": "use `## Execute` with `### Execution Complete` underneath",
-    "## Solution Space Analysis": "use `## Solution Space` with `### Solution Space Analysis` underneath",
-    "## Dissent Report": "use `## Dissent` with `### Dissent Report` underneath",
-    "## Salvage Report": "use `## Salvage` with `### Salvage Report` underneath",
-    "## Ship Report": "use `## Ship` with `### Ship Report` underneath",
-}
-
-SOLUTION_SPACE_FILES = (
-    "solution-space/SKILL.md",
-    "agents-claude/oh-solution-space.md",
-    "agents-omp/oh-solution-space.md",
-)
-
-PROBLEM_WEAVE_FILES = (
-    "problem-weave/SKILL.md",
-    "agents-claude/oh-problem-weave.md",
-    "agents-omp/oh-problem-weave.md",
-)
-
-PHRASE_CONTRACTS = {
-    **{
-        rel: (
-            "### Wiring Follow-up",
-            "$record",
-            "/oh-plan <session>",
-            "### Sufficiency Groups",
-            "Parent step",
-            "Disposition",
-            "Review trigger",
-        )
-        for rel in PROBLEM_WEAVE_FILES
-    },
-    "solution-space/SKILL.md": (
-        "### Risk Retirement Plan",
-        "Risk retirement checks:",
-        "risk-retirement checks",
-        "- Stop/pivot triggers:",
-        "Planned Disposition",
-        "Accepted with rationale",
-        "Tempting Patch This Must Fail",
-        "adversarial check",
-        "### S&T Selection",
-        "Selected-step sufficiency:",
-        "S&T step IDs",
-    ),
-    "agents-claude/oh-solution-space.md": (
-        "### Risk Retirement Plan",
-        "Risk retirement checks:",
-        "risk-retirement checks",
-        "- Stop/pivot triggers:",
-        "Planned Disposition",
-        "Accepted with rationale",
-        "Tempting Patch This Must Fail",
-        "adversarial check",
-        "### S&T Selection",
-        "Selected-step sufficiency:",
-        "S&T step IDs",
-    ),
-    "agents-omp/oh-solution-space.md": (
-        "### Risk Retirement Plan",
-        "Risk retirement checks:",
-        "risk-retirement checks",
-        "- Stop/pivot triggers:",
-        "Planned Disposition",
-        "Accepted with rationale",
-        "Tempting Patch This Must Fail",
-        "adversarial check",
-        "### S&T Selection",
-        "Selected-step sufficiency:",
-        "S&T step IDs",
-    ),
-    "execute/SKILL.md": (
-        "### Risk Retirement",
-        "risk-retirement checks",
-        "risk-retirement results",
-        "Every model-checkable named risk gets a check before completion",
-        "do not downgrade a handed-off check",
-        "Tempting Patch This Check Fails",
-        "Do not count a non-adversarial check as retirement",
-    ),
-    "agents-claude/oh-execute.md": (
-        "### Risk Retirement",
-        "risk-retirement checks",
-        "risk-retirement results",
-        "Every model-checkable named risk gets a check before completion",
-        "do not downgrade a handed-off check",
-        "Tempting Patch This Check Fails",
-        "Do not count a non-adversarial check as retirement",
-    ),
-    "agents-omp/oh-execute.md": (
-        "### Risk Retirement",
-        "risk-retirement checks",
-        "risk-retirement results",
-        "Every model-checkable named risk gets a check before completion",
-        "do not downgrade a handed-off check",
-        "Tempting Patch This Check Fails",
-        "Do not count a non-adversarial check as retirement",
-    ),
-    "review/SKILL.md": (
-        "### Risk Retirement Review",
-        "Risk retirement complete?",
-        "risk-retirement review",
-        "incomplete execution",
-        "better explains the problem",
-        "non-adversarial check",
-        "missing/adversarial check",
-    ),
-}
-
-REFERENCE_MIRRORS = {
-    "problem-statement/references/framing.md": (
-        "agents-claude/references/framing.md",
-        "agents-omp/references/framing.md",
-    ),
-    "solution-space/references/depth.md": (
-        "agents-claude/references/depth.md",
-        "agents-omp/references/depth.md",
-    ),
-    "execute/references/drift-boundaries.md": (
-        "agents-claude/references/drift-boundaries.md",
-        "agents-omp/references/drift-boundaries.md",
-    ),
-    "ship/references/reality-contact.md": (
-        "agents-claude/references/reality-contact.md",
-        "agents-omp/references/reality-contact.md",
-    ),
-    "dissent/references/flow-and-constraints.md": (
-        "problem-space/references/flow-and-constraints.md",
-        "agents-claude/references/flow-and-constraints.md",
-        "agents-omp/references/flow-and-constraints.md",
-    ),
-    "dissent/references/evidence-quality.md": (
-        "problem-space/references/evidence-quality.md",
-        "execute/references/evidence-quality.md",
-        "agents-claude/references/evidence-quality.md",
-        "agents-omp/references/evidence-quality.md",
-    ),
-    "dissent/references/experimental-rigor.md": (
-        "execute/references/experimental-rigor.md",
-        "review/references/experimental-rigor.md",
-        "agents-claude/references/experimental-rigor.md",
-        "agents-omp/references/experimental-rigor.md",
-    ),
-}
-
-REF_LINK_RE = re.compile(r"\((references/[^)\s]+\.md)\)")
+OPERATIONS = ("aim", "frame", "vary", "compose", "simulate", "dissent", "experiment", "execute", "learn")
+PROTOCOLS = ("problem-weave", "review", "ship", "salvage", "distill", "teach-oh")
+START = "<!-- Generated from foundation.md; edit the source, not this block. -->"
+END = "<!-- End shared practice. -->"
+REFERENCE = re.compile(r"\]\((references/[^)]+)\)")
 
 
-def tracked_files() -> set[str]:
-    output = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True)
-    return set(output.splitlines())
+@dataclass(frozen=True)
+class Card:
+    name: str
+    description: str
+    body: str
+    references: tuple[str, ...]
 
 
-def read(rel: str) -> str:
-    return (ROOT / rel).read_text(encoding="utf-8")
+def sync_foundation(root: Path, cards: dict[Path, str], block: str) -> None:
+    # Only the delimited region is generated. Refuse to overwrite an ambiguous edit.
+    updates = {}
+    for path, text in cards.items():
+        if START not in text and END not in text:
+            updates[path] = f"{text.rstrip()}\n\n{block}\n"
+        elif text.count(START) == text.count(END) == 1 and text.index(START) < text.index(END):
+            updates[path] = text[:text.index(START)] + block + text[text.index(END) + len(END):]
+        else:
+            raise ValueError(f"{path.relative_to(root)}: damaged foundation delimiters")
+    for path, updated in updates.items():
+        if updated != cards[path]:
+            path.write_text(updated, encoding="utf-8")
+            cards[path] = updated
 
 
-def top_level_header_exists(text: str, header: str) -> bool:
-    return re.search(rf"^{re.escape('## ' + header)}\s*$", text, re.MULTILINE) is not None
+def interface(path: Path, name: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    fields = dict(re.findall(r'^  (\w+): "(.+)"$', text, re.M))
+    if not text.startswith("interface:\n") or not fields.get("display_name"):
+        raise ValueError(f"{name}: missing UI name")
+    if not 25 <= len(fields.get("short_description", "")) <= 64:
+        raise ValueError(f"{name}: short_description must be 25–64 characters")
+    if not re.search(rf"\${name}(?![\w-])", fields.get("default_prompt", "")):
+        raise ValueError(f"{name}: default_prompt must invoke ${name}")
 
 
-def fail(failures: list[str], rel: str, message: str) -> None:
-    failures.append(f"{rel}: {message}")
+def load_cards(root: Path = ROOT, *, sync: bool = False) -> list[Card]:
+    names = {p.parent.name for p in root.glob("*/SKILL.md")}
+    mismatch = names.symmetric_difference(OPERATIONS + PROTOCOLS)
+    if mismatch:
+        raise ValueError(f"Missing or unexpected cards: {', '.join(sorted(mismatch))}")
+    foundation = (root / "foundation.md").read_text(encoding="utf-8").strip()
+    block = f"{START}\n{foundation}\n{END}"
+    files = {p: p.read_text(encoding="utf-8") for p in sorted(root.glob("*/SKILL.md"))}
+    if sync:
+        sync_foundation(root, files, block)
+
+    cards = []
+    for path, text in files.items():
+        folder = path.parent
+        name = folder.name
+        header = re.match(rf"---\nname: {name}\ndescription: ([^\n]+)\n---\n", text)
+        if not header or ": " in header[1] or " #" in header[1]:
+            raise ValueError(f"{name}: use a matching slug and one plain YAML description line")
+        body = text[header.end():].lstrip()
+        if not body.startswith(f"# /{name}\n"):
+            raise ValueError(f"{name}: skill heading disagrees with invocation")
+        if body.count(START) != 1 or body.count(END) != 1 or block not in body:
+            raise ValueError(f"{name}: shared practice drifted; use --sync")
+        links = set(REFERENCE.findall(body))
+        files_here = {p.relative_to(folder).as_posix() for p in folder.glob("references/*.md")}
+        if links != files_here:
+            raise ValueError(f"{name}: missing or unlinked references: {sorted(links ^ files_here)}")
+        interface(folder / "agents/openai.yaml", name)
+        cards.append(Card(name, header[1], body, tuple(sorted(links))))
+    return cards
 
 
-def quoted_interface_value(text: str, key: str) -> str | None:
-    match = re.search(rf'^  {re.escape(key)}: "([^"]+)"\s*$', text, re.MULTILINE)
-    return match.group(1) if match else None
-
-
-def validate() -> list[str]:
-    tracked = tracked_files()
-    failures: list[str] = []
-
-    for rel, anchor in ANCHOR_CONTRACTS.items():
-        if rel not in tracked:
-            fail(failures, rel, "expected tracked skill file is missing")
-            continue
-        text = read(rel)
-        handoff = f"replace or append `## {anchor}`"
-        if handoff not in text:
-            fail(failures, rel, f"session handoff must name literal anchor `{handoff}`")
-        if not top_level_header_exists(text, anchor):
-            fail(failures, rel, f"output template must emit top-level `## {anchor}`")
-
-    for rel in sorted(p for p in tracked if p.endswith(".md")):
-        text = read(rel)
-        for legacy, replacement in LEGACY_TOP_LEVEL_HEADERS.items():
-            if re.search(rf"^{re.escape(legacy)}\s*$", text, re.MULTILINE):
-                fail(failures, rel, f"legacy top-level header `{legacy}` remains; {replacement}")
-
-    for rel in SOLUTION_SPACE_FILES:
-        text = read(rel)
-        try:
-            handoff_text = text.split("## Session Handoff", 1)[1]
-        except IndexError:
-            fail(failures, rel, "missing `## Session Handoff` section")
-            continue
-        if "risk-retirement checks" not in handoff_text:
-            fail(failures, rel, "solution-space handoff must preserve `risk-retirement checks` for execute")
-
-    for rel, phrases in PHRASE_CONTRACTS.items():
-        text = read(rel)
-        for phrase in phrases:
-            if phrase not in text:
-                fail(failures, rel, f"missing contract phrase `{phrase}`")
-
-    for skill_file in sorted(ROOT.glob("*/SKILL.md")):
-        skill_name = skill_file.parent.name
-        rel = f"{skill_name}/agents/openai.yaml"
-        metadata_file = ROOT / rel
-        if not metadata_file.is_file():
-            fail(failures, rel, "every first-class skill requires UI metadata")
-            continue
-
-        metadata = metadata_file.read_text(encoding="utf-8")
-        display_name = quoted_interface_value(metadata, "display_name")
-        short_description = quoted_interface_value(metadata, "short_description")
-        default_prompt = quoted_interface_value(metadata, "default_prompt")
-
-        if not display_name:
-            fail(failures, rel, "missing quoted `interface.display_name`")
-        if not short_description:
-            fail(failures, rel, "missing quoted `interface.short_description`")
-        elif not 25 <= len(short_description) <= 64:
-            fail(failures, rel, "`short_description` must be 25-64 characters")
-        if not default_prompt:
-            fail(failures, rel, "missing quoted `interface.default_prompt`")
-        elif f"${skill_name}" not in default_prompt:
-            fail(failures, rel, f"`default_prompt` must mention `${skill_name}`")
-
-    prompt_files = [
-        *sorted(ROOT.glob("*/SKILL.md")),
-        *sorted(ROOT.glob("agents-claude/oh-*.md")),
-        *sorted(ROOT.glob("agents-omp/oh-*.md")),
-    ]
-    for prompt_file in prompt_files:
-        rel = prompt_file.relative_to(ROOT).as_posix()
-        refs = sorted(set(REF_LINK_RE.findall(prompt_file.read_text(encoding="utf-8"))))
-        for ref in refs:
-            if not (prompt_file.parent / ref).is_file():
-                fail(failures, rel, f"missing referenced file `{ref}`")
-        if prompt_file.parent.name in {"agents-claude", "agents-omp"}:
-            skill_name = prompt_file.stem.removeprefix("oh-")
-            source_file = ROOT / skill_name / "SKILL.md"
-            if source_file.is_file():
-                source_refs = sorted(
-                    set(REF_LINK_RE.findall(source_file.read_text(encoding="utf-8")))
-                )
-                if refs != source_refs:
-                    fail(
-                        failures,
-                        rel,
-                        f"reference links {refs} drift from `{skill_name}/SKILL.md` {source_refs}",
-                    )
-
-    for canonical, mirrors in REFERENCE_MIRRORS.items():
-        canonical_path = ROOT / canonical
-        if not canonical_path.is_file():
-            fail(failures, canonical, "canonical reference file is missing")
-            continue
-        expected = canonical_path.read_text(encoding="utf-8")
-        for mirror in mirrors:
-            mirror_path = ROOT / mirror
-            if not mirror_path.is_file():
-                fail(failures, mirror, f"missing mirror of `{canonical}`")
-                continue
-            if mirror_path.read_text(encoding="utf-8") != expected:
-                fail(failures, mirror, f"mirror drifted from canonical `{canonical}`")
-
-    install_rel = "teach-oh/references/install.md"
-    install_text = read(install_rel)
-    omp_refs = sorted(p.name for p in (ROOT / "agents-omp/references").glob("*.md"))
-    claude_refs = sorted(p.name for p in (ROOT / "agents-claude/references").glob("*.md"))
-    if omp_refs != claude_refs:
-        fail(
-            failures,
-            "agents-omp/references",
-            f"agent reference sets differ: omp={omp_refs}, claude={claude_refs}",
-        )
-    for name in sorted(set(omp_refs) | set(claude_refs)):
-        if f"`references/{name}`" not in install_text:
-            fail(failures, install_rel, f"install guide does not list `references/{name}`")
-
-    return failures
-
-
-def main() -> int:
-    failures = validate()
-    if failures:
-        print("Skill contract validation failed:", file=sys.stderr)
-        for item in failures:
-            print(f"- {item}", file=sys.stderr)
-        return 1
-    print("Skill contract validation passed.")
-    return 0
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync", action="store_true", help="refresh the shared practice inside portable cards")
+    args = parser.parse_args()
+    try:
+        cards = load_cards(sync=args.sync)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(f"Validated {len(cards)} cards ({len(OPERATIONS)} operations, {len(PROTOCOLS)} protocols).")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

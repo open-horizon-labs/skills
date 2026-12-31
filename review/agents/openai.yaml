@@ -1,4 +1,4 @@
 interface:
   display_name: "Review"
-  short_description: "Check alignment and drift before committing"
-  default_prompt: "Use $review to check this work against its aim, detect drift, and decide whether to continue or adjust."
+  short_description: "Test the work against its claims and intended use"
+  default_prompt: "Use $review to inspect the work independently. Show where the evidence contradicts a claim, where it leaves a question open, and what would change the decision."

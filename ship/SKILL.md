@@ -1,53 +1,24 @@
 ---
 name: ship
-description: Deliver code to users. Optimize the path from merged code to working install. Use when execution is complete and you need to get changes into users' hands.
+description: Audit a stalled delivery path or carry an explicitly authorized release to a named target and verify it there.
 ---
 
 # /ship
 
-Move verified work from repo to working user install; surface delivery-path tax and reality contact.
+**Audit is read-only.** If the request is to investigate, prepare, check readiness or explain a delay, trace the actual path from revision to recipient using existing evidence. Where did the last attempt stop? Distinguish time waiting for a person from time doing work or repeating it. Identify who can clear the blockage. Don’t trigger builds, retry jobs, merge, tag, publish, deploy or install. If the request is ambiguous, stay here.
 
-## Trigger
-Use: execution complete, verified, reviewed — ready to deliver (or standalone audit of a stalled delivery pipeline without deploying).
-Skip: still building.
+**Release only with explicit authority for this artifact, destination and scope.** Check what the proposed action triggers automatically, including downstream publication. Verify the exact revision or package, required review, checks and approvals, and that no unresolved blocker remains. Know how to recognize success and when to stop, who can intervene and how to recover. An irreversible step needs explicit approval of that risk. If a prerequisite is missing or the target has changed, stop before acting and say what’s needed.
 
-## JIT References
-- [references/reality-contact.md](references/reality-contact.md): target-environment mismatch, unexpected user behavior, ownership failure, or delivery-path tax.
+Use the established release path within those limits. Confirm the result of each consequential step before advancing. On failure, uncertain state or a stop signal, halt further rollout. Check what already happened before any retry. Follow the authorized recovery plan, verify recovery on the target and alert the responsible person if intervention is needed. Don’t improvise a rollback or bypass a gate.
 
-## Steer
-1. **Delivery path & tax:** map concrete stages + owners (`local → PR/review → merge → CI/CD → staging/prod → user install`); name bottlenecks (review queue, branch instability, serial/flaky CI, approvals, deploy duration, rollback gaps, manual steps).
-2. **Execute ship:** trigger/monitor CI pipeline or run ordered deploy steps; confirm each stage before advancing.
-3. **Post-ship verification:** deployment ≠ done. Verify running, working, reachable, `/execute` promised characteristics, and frame match (ad-hoc target checks fine).
-4. **Route learning:** do not reopen shipped work unless verification fails. Failed verification / rollback → `/salvage`. Broader reality-contact learning → `/aim`, `/problem-space`, guardrail, or metis.
+**What can the intended recipient actually use?** Verify the released version on the named target, reach it through the intended access path and exercise the promised behavior and critical protections there with permitted data. A green pipeline or a working local copy cannot establish this. For [mixed versions or partial delivery](references/reality-contact.md), bound the claim to what you observed.
 
-## Output
+Tell the user what changed where, the evidence for it and what remains unverified or blocked. If you can’t reach the target, give the operator a specific check and expected result. Distinguish working delivery from evidence that the change helped people.
 
-```markdown
-## Ship
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-### Ship Report
-**Shipped:** [artifact] | **Target:** [env] | **Path:** [route]
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
 
-### Delivery-Path Tax Identified
-- [friction]: [cost]
-
-### Ship Actions Taken
-1. [action — result]
-
-### Verification
-- [x] Deployed | Running | Reachable | User-facing behavior confirmed
-
-### Delivered Characteristics Validation
-- [x/ ] [declared criterion from `/execute`]
-
-### Reality Contact Check
-- **Frame match:** [matched / partially matched / missed]
-- **Different problem / hidden constraints / ownership gaps:** [none or describe]
-- **Learning routed to:** [`/salvage` | `/aim` | `/problem-space` | guardrail | metis | none]
-
-### Recommendations
-[delivery-path tax reductions]
-```
-
-## Session Handoff
-If a session file is in use, replace or append `## Ship`. Preserve delivery-path tax, verification status, delivered-characteristic validation, reality-contact result, and learning route.
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->

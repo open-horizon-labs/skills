@@ -1,62 +1,24 @@
 ---
 name: execute
-description: Do the work. Pre-flight, build, detect drift, salvage if needed. Use when you have a clear aim and are ready to implement.
+description: Carry out a justified intervention, from a small fix to a coordinated change, while preserving commitments and checking the actual result.
 ---
 
 # /execute
 
-Implement the chosen approach, retire named risks adversarially, and catch drift early.
+Start from the change the user authorized and the result they need. What would count as done? What must keep working, and what would make this no longer the right intervention? Use decisions and evidence already available. Resolve a missing prerequisite before taking the step that depends on it. Don't restart discovery for routine work.
 
-## Trigger
-Use: aim clear, solution selected, ready to build.
-Skip: aim/options/problem unclear → `/aim`, `/problem-space`, `/problem-statement`, or `/solution-space`.
+Make the smallest coherent change that can produce the result. Follow its effects through actual callers and people who rely on it. Where is each important guarantee enforced? Don't silently change the goal, trade away a protected interest, or cross an authority boundary. Surface an unchallenged hard-to-reverse decision before committing to it.
 
-## JIT References
-- [references/drift-boundaries.md](references/drift-boundaries.md): execution altering aim/scope/frame/authority, or hard-to-reverse move.
-- [references/evidence-quality.md](references/evidence-quality.md): verifying traces, measurements, or instrumentation.
-- [references/experimental-rigor.md](references/experimental-rigor.md): benchmarks, performance experiments, or before/after claims.
+When reality surprises you, find out what failed. A faulty implementation needs a correction. A counterexample to the design calls for a different arrangement. Evidence against the original explanation warrants revisiting the problem. If the finish line keeps moving, extract what is worth keeping before continuing.
 
-## Steer
-1. **Pre-flight:** confirm aim, constraints, scope, success criteria, decision basis, authority boundaries, readiness, and risk-retirement plan. Flag unchallenged one-way doors for `/dissent`. Convert handoff into checklist. `Every model-checkable named risk gets a check before completion` naming the tempting wrong patch it must fail. Mark `Accepted with rationale` only if out of scope, not model-checkable here, or needs human/domain judgment.
-2. **Build & retire:** small testable increments. Verify with narrowest adversarial check that fails the tempting shortcut (not happy-path only). Run `/review` when available; commit logical units.
-3. **Drift check:** compare original aim vs. current work (`aligned` | `minor drift` | `significant drift` | `lost` → `/salvage`) + authority boundary (`clear` | `ambiguous` | `crossed`).
-4. **Risk Retirement Gate (before completion):** classify every inherited risk, alternate frame, invalidation signal, and stop/pivot trigger:
-   - **Retired by evidence:** directly tested/inspected; would fail tempting wrong patch.
-   - **Accepted with rationale:** explicit out-of-scope / uncheckable / human boundary.
-   - **Triggered:** pause → `/problem-statement`, `/problem-space`, `/review`, or `/salvage`.
-   - Never leave a model-checkable risk untested; `do not downgrade a handed-off check` for convenience. `Do not count a non-adversarial check as retirement` — route to Adjust.
-5. **Salvage trigger:** repeated reversals, expanding scope, oscillating approach, or moving finish line → `/salvage`.
+Before declaring success, account for the commitments and unresolved risks you inherited. For each checkable one, obtain evidence that would fail the plausible wrong fix. If the same check passes both, improve the check; don't convert inconvenience into acceptance. When a stop condition holds, stop the affected work. Route unobservable claims or trade-offs to the actual decision owner.
 
-## Output
+Carry through the delivery authorized by the request. For a release, use /ship where available; never assume permission to publish. Distinguish the change made, behavior observed, and anything still awaiting verification. Don't report a working outcome just because an artifact exists.
 
-```markdown
-## Execute
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Shared practice
 
-### Execution Complete
-**Task:** [done] | **Aim achieved:** [mapping]
+Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
 
-### Declared Success Criteria
-- [criterion]
-
-### Delivered Characteristics
-- [characteristic]: [met | partially met | deferred]
-
-### Changes
-- [file/component]: [what + why]
-
-### Verification
-- [checks run + results]
-
-### Risk Retirement
-| Risk / Assumption / Stop Trigger | Status | Tempting Patch This Check Fails | Evidence / Route |
-|---|---|---|---|
-| [item] | [retired / accepted / triggered] | [tempting wrong patch, or "N/A"] | [adversarial check / rationale / route] |
-
-### Needs Human Verification
-- [claim, or "none — because ..."]
-```
-
-If drift pauses execution, emit `## Execute` with `### Execution Paused - Drift Detected` (`Original aim`, `Current state`, `Drift`, `Options`, `Recommendation`).
-
-## Session Handoff
-If a session file is in use, read `Aim`, `Problem Statement`, and `Solution Space`, then replace or append `## Execute`. Preserve selected approach, decision criteria, critical assumptions, accepted trade-offs, invalidation signal, stop/pivot triggers, risk-retirement checks, and risk-retirement results for `/review` and `/ship`.
+Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+<!-- End shared practice. -->
