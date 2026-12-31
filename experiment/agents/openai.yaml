@@ -1,4 +1,0 @@
-interface:
-  display_name: "Experiment"
-  short_description: "Make rival predictions disagree in a small test"
-  default_prompt: "Use $experiment to find a safe comparison that would change our choice. Run it if authorized and distinguish results from predictions."

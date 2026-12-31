@@ -1,4 +1,0 @@
-interface:
-  display_name: "Frame"
-  short_description: "Retell the problem to uncover a different move"
-  default_prompt: "Use $frame to explain what fits poorly here. What would we see and do differently if we followed a different part of the story?"

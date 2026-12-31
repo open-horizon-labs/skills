@@ -17,6 +17,20 @@ class PortableCards(unittest.TestCase):
             self.assertEqual(local.read_text(), "Locally maintained behavior")
             self.assertEqual(list(Path(folder).iterdir()), [local])
 
+    def test_reasoning_agents_cannot_edit_run_or_delegate(self):
+        with TemporaryDirectory() as folder:
+            for host, delegate in (("omp", "task"), ("claude", "agent")):
+                package = Path(folder) / host
+                build(host, package)
+                operational = {"write", "edit", "bash", delegate}
+                for name in ("problem-space", "problem-statement", "solution-space", "execute"):
+                    with self.subTest(host=host, name=name):
+                        header = (package / f"oh-{name}.md").read_text().split("\n---\n", 1)[0]
+                        tools = re.search(r"^tools: (.+)$", header, re.M)
+                        self.assertIsNotNone(tools)
+                        granted = operational.intersection(re.split(r",\s*", tools[1].lower()))
+                        self.assertEqual(granted, operational if name == "execute" else set())
+
     def test_detached_agents_can_open_their_own_references(self):
         with TemporaryDirectory() as folder:
             for host in ("omp", "claude"):

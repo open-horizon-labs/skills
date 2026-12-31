@@ -1,4 +1,0 @@
-interface:
-  display_name: "Knowledge"
-  short_description: "Find what we can know in time to choose"
-  default_prompt: "Use $knowledge to find what this decision turns on. Who could tell in time, at what cost, and what would we do differently?"

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Compose"
-  short_description: "Invent a simpler way and see what else it allows"
-  default_prompt: "Use $compose to find another way to meet the need with what we have. Recommend what to provide now and what can wait."

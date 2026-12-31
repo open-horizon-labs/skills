@@ -24,18 +24,24 @@ afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 
 test.each([
 	["Who should benefit from this change?", "aim"],
-	["What else could explain the delays?", "frame"],
-	["How did these facts come to be true?", "mechanism"],
-	["Who could have known enough to decide before closing?", "knowledge"],
-	["What different stories might this label hide?", "discrimination"],
-	["Help me reconstruct a hard call made last week.", "practice"],
-	["Which constraints are linked, and what can we vary independently?", "vary"],
-	["What is the smallest set of primitives that covers these cases?", "compose"],
+	["What else could explain the delays?", "problem-statement"],
+	["Draft a problem statement for the delays.", "problem-statement"],
+	["How did these facts come to be true?", "problem-space"],
+	["Who could have known enough to decide before closing?", "problem-space"],
+	["What different stories might this label hide?", "problem-space"],
+	["Help me reconstruct a hard call made last week.", "problem-space"],
+	["Reconstruct that hard call. Who knew what when?", "problem-space"],
+	["Which constraints are linked, and what can we vary independently?", "problem-space"],
+	["What constraints does our own proposal introduce?", "problem-space"],
+	["Identify constraints imposed by this design.", "problem-space"],
+	["What is the smallest set of primitives that covers these cases?", "solution-space"],
+	["Explore alternative approaches to handling delays.", "solution-space"],
 	["How would this play out if every team adopted it?", "simulate"],
 	["Give me the strongest case against our plan.", "dissent"],
-	["What observation would distinguish these competing explanations?", "experiment"],
+	["What observation would distinguish these competing explanations?", "problem-statement"],
+	["What else could explain this? Design a field test.", "problem-statement"],
 	["Implement the agreed design.", "execute"],
-	["What did we learn from the pilot?", "learn"],
+	["What did we learn from the pilot?", "problem-statement"],
 	["Map the conflicts between these perspectives.", "problem-weave"],
 	["Please review this patch before merge.", "review"],
 	["Roll this out to users.", "ship"],
@@ -56,13 +62,15 @@ test("neither old records nor an ambiguous request choose a skill", async () => 
 	expect((await request("Who should benefit?"))?.message.content).toContain("/aim");
 });
 
-test("the topic alone or competing ways into a decision don't pick a discovery skill", async () => {
+test("a topic alone, distinct needs or explicit commands don't pick a discovery skill", async () => {
 	for (const prompt of [
 		"Fix the locking mechanism.",
 		"Search the knowledge base for practice materials.",
 		"Review the discrimination policy.",
-		"Reconstruct that hard call. Who knew what when?",
-		"Use /practice to reconstruct the difficult decision.",
+		"Document the constraints in our proposal.",
+		"What constraints does our proposal introduce? Explore alternative designs.",
+		"Reconstruct that hard call. Who knew what when? Design a field test.",
+		"Use /problem-space to reconstruct the difficult decision.",
 	]) {
 		expect(await request(prompt)).toBeUndefined();
 	}

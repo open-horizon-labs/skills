@@ -7,29 +7,33 @@ import type { HookAPI } from "@oh-my-pi/pi-coding-agent";
 const signals: [slug: string, pattern: RegExp, question: string][] = [
 	["aim", /\b(who (should benefit|benefits)|what are we trying to achieve|what outcome (do we want|matters)|what should change for (our |the )?users|define (the |our )?desired outcome)\b/i,
 		"Who should be better off, and what must stay intact?"],
-	["frame", /\b((explore|find|propose|generate|what are) (the |some )?(competing|alternative) explanations|what else (could|would) explain|solving the wrong problem|reframe (this|the) problem)\b/i,
+	["problem-statement", /\b((explore|find|propose|generate|what are) (the |some )?(competing|alternative) explanations|what else (could|would) explain|solving the wrong problem|reframe (this|the) problem|(write|draft|clarify) (our |the |a )?problem statement)\b/i,
 		"Which explanation would change the decision?"],
-	["mechanism", /\b(how did (these (facts|things)|this) (come to be true|become true)|trace (the )?(independent|shared) causes of|what could change one without (changing|touching) the other)\b/i,
+	["problem-space", /\b(how did (these (facts|things)|this) (come to be true|become true)|trace (the )?(independent|shared) causes of|what could change one without (changing|touching) the other)\b/i,
 		"What could have made one of these facts different?"],
-	["knowledge", /\b(who (knew|knows) what (and )?when|who (would|could) (have )?(know|known) (enough|in time) to|where (was|is) the knowledge to decide)\b/i,
+	["problem-space", /\b(who (knew|knows) what (and )?when|who (would|could) (have )?(know|known) (enough|in time) to|where (was|is) the knowledge to decide)\b/i,
 		"Who could know enough while there's still time to act?"],
-	["discrimination", /\b(what (different (stories|cases)|distinctions) (does|do|could|might) (this|that|our|these) (term|word|label|category|status|labels) (hide|collapse|lump together)|what goes by the same name)\b/i,
+	["problem-space", /\b(what (different (stories|cases)|distinctions) (does|do|could|might) (this|that|our|these) (term|word|label|category|status|labels) (hide|collapse|lump together)|what goes by the same name)\b/i,
 		"Which cases behind that description would we handle differently?"],
-	["practice", /\b(reconstruct (a|the|their|that) (hard|difficult|tough) (decision|call)|what did (the |our )?(practitioner|expert|operator) (notice|pick up on)|elicit (local |their )?(tacit knowledge|know.how))\b/i,
+	["problem-space", /\b(reconstruct (a|the|their|that) (hard|difficult|tough) (decision|call)|what did (the |our )?(practitioner|expert|operator) (notice|pick up on)|elicit (local |their )?(tacit knowledge|know.how))\b/i,
 		"What did someone notice in the moment that changed the call?"],
-	["vary", /\b(what can (we )?vary independently|what (has to|must) (move|vary|change) together|independent (axes|dimensions) of (change|variation)|degrees of freedom do we have)\b/i,
+	["problem-space", /\b(what can (we )?vary independently|what (has to|must) (move|vary|change) together|independent (axes|dimensions) of (change|variation)|degrees of freedom do we have)\b/i,
 		"What can vary independently, and what moves together?"],
-	["compose", /\b((smallest|minimal|minimum) set of (reusable )?(capabilities|primitives|building blocks)|combine (these |the )?(primitives|capabilities) to (cover|support|generate))\b/i,
+	["problem-space", /\b((what|which) (new )?constraints (does|did|would|could|will) (our (own )?|this |the )(proposal|design|solution|approach) (introduce|create|impose|add)|(identify|discover|find|test) (the )?constraints (introduced|created|imposed|added) by (our (own )?|this |the )(proposal|design|solution|approach))\b/i,
+		"Which constraints would disappear if we dropped our proposal?"],
+	["solution-space", /\b((explore|generate|propose) (some |the )?(alternative|competing) (solutions|approaches|designs))\b/i,
+		"Which trade-offs would make one approach preferable to another?"],
+	["solution-space", /\b((smallest|minimal|minimum) set of (reusable )?(capabilities|primitives|building blocks)|combine (these |the )?(primitives|capabilities) to (cover|support|generate))\b/i,
 		"What could we remove and still produce the needed cases?"],
 	["simulate", /\b(play out (this|the|a) scenario|walk through (the )?(downstream|second.order) (effects|consequences)|simulate (how|what happens|the rollout)|how (would|will) this play out)\b/i,
 		"What happens when other people adapt or usage grows?"],
 	["dissent", /\b(devil['’]s advocate|strongest (case|argument) against|seek (out )?(contrary|disconfirming) evidence|challenge (our|this|the) (assumption|decision|consensus|plan))\b/i,
 		"What independent evidence cuts against the favored choice?"],
-	["experiment", /\b((what|which) (observation|experiment|measurement|test) (could|would|will) (distinguish|discriminate|separate|tell)|design (an? |the )?(field test|experiment)|test this (hypothesis|assumption) in (practice|production|the field))\b/i,
+	["problem-statement", /\b((what|which) (observation|experiment|measurement|test) (could|would|will) (distinguish|discriminate|separate|tell)|design (an? |the )?(field test|experiment)|test this (hypothesis|assumption) in (practice|production|the field))\b/i,
 		"Which real observation would make us choose differently?"],
 	["execute", /\b(implement|build|apply|carry out) (the |our |this )?(chosen|agreed|approved|selected) (approach|change|design|plan|intervention|fix|solution)\b/i,
 		"How can we make the chosen change and verify its effect?"],
-	["learn", /\b(what did we learn from|update (our|the) (model|assumptions) (from|based on|in light of)|how (does|should) (this|the) evidence change)\b/i,
+	["problem-statement", /\b(what did we learn from|update (our|the) (model|assumptions) (from|based on|in light of)|how (does|should) (this|the) evidence change)\b/i,
 		"What belief changes, and where does the evidence apply?"],
 	["problem-weave", /\b(weave (together )?(the |these |our )?(frames|problem statements|perspectives)|overlap and opposition|map (the )?(overlaps|conflicts|dependencies) (across|between) (the |these )?(layers|frames|teams|perspectives))\b/i,
 		"Where do independent accounts overlap or pull against each other?"],
@@ -50,8 +54,8 @@ function requestSignal(prompt: string) {
 	let match;
 	for (const signal of signals) {
 		if (!signal[1].test(prompt)) continue;
-		if (match) return; // Multiple needs: don't choose for the user.
-		match = signal;
+		if (match && match[0] !== signal[0]) return; // Don't choose between skills.
+		match ??= signal;
 	}
 	return match;
 }

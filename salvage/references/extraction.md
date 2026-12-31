@@ -1,9 +1,7 @@
-# What survives a restart?
+# When a restart could lose the useful discovery
 
-A team wants interrupted imports to resume without duplicating orders. The session has turned into a queue rewrite. A trace shows the payment service accepted a charge before the worker timed out. A replay test passes against a fake service that never accepts a charge on timeout.
+Remove the proposed fix from the account. Which input, observation or failed prediction would still constrain a fresh design? Keep the smallest reproducible contrast, its source and the condition the previous check failed to exercise.
 
-**“Retries failed, so replace the queue”** loses the useful discovery. A different queue could still replay the charge. Keep the trace location and the input that reproduced the timeout. The test can exercise retries, but its passing result says nothing about duplicate charges after an ambiguous response.
+Find the last justified decision, not merely the last clean revision. Separate useful changes from assumptions they depend on. Mark intersections with concurrent or unattributed work. Don't reset, stash or discard it.
 
-**“Go back to the last good commit”** confuses a sound decision with a clean checkout. The unfinished change also contains another contributor’s import mapping. Leave both edits in place. Point out where the retry logic and mapping intersect rather than assuming they can be reverted separately.
-
-If this was a sandbox run, a fresh attempt could simulate acceptance followed by a lost reply. If a live order might already have been charged, don’t replay it. The payments owner needs the affected order reference and the unresolved charge status. The same technical discovery calls for a different recovery.
+If a live action may have taken effect, don't replay it to learn what happened. Preserve its identifier, last confirmed effect and unresolved exposure for the authorized recovery owner. A safe reproduction and a live recovery are different jobs.

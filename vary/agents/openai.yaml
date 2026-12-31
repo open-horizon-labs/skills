@@ -1,4 +1,0 @@
-interface:
-  display_name: "Vary"
-  short_description: "Cross cases to find hidden differences and ties"
-  default_prompt: "Use $vary to construct cases our description misses. Which differences change the answer, and what has to stay related?"

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Mechanism"
-  short_description: "Find what to vary by tracing how a fact came about"
-  default_prompt: "Use $mechanism to trace how a fact we're relying on came to be true. What could change it, and how far would that change travel?"

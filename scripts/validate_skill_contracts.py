@@ -8,10 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OPERATIONS = (
-    "aim", "frame", "mechanism", "knowledge", "discrimination", "practice",
-    "vary", "compose", "simulate", "dissent", "experiment", "execute", "learn",
+    "aim", "problem-space", "problem-statement", "solution-space", "simulate", "execute",
 )
-PROTOCOLS = ("problem-weave", "review", "ship", "salvage", "distill", "teach-oh")
+PROTOCOLS = ("problem-weave", "dissent", "review", "ship", "salvage", "distill", "teach-oh")
 START = "<!-- Generated from foundation.md; edit the source, not this block. -->"
 END = "<!-- End shared practice. -->"
 REFERENCE = re.compile(r"\]\((references/[^)]+)\)")

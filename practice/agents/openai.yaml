@@ -1,4 +1,0 @@
-interface:
-  display_name: "Practice"
-  short_description: "Find the cue that tipped a hard call"
-  default_prompt: "Use $practice to reconstruct a hard call from the work or a firsthand account. What did someone notice, and what small difference could have changed their choice?"

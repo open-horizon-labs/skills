@@ -1,11 +1,7 @@
-# Could the comparison be fooling us?
+# When reviewing a claimed improvement
 
-Suppose a new search index halves query time. The old index ran first on a cold machine; the new one got warm filesystem caches. How much of the gain would the old index show on a second run?
+Reconstruct the comparison that actually ran. Could the winner have been picked by order, prior exposure, a different mix of inputs or extra opportunities to try? Swap labels in thought. Would the judge have applied the same standard?
 
-Look for a comparison that separates the explanations. Alternating versions under matched load can expose time trends. If warming carries over between runs, use isolated starts and compare cold and warm behavior separately. Does the effect disappear when the change is reversed? A query that bypasses the index should give a useful control unless the index also affects shared resources.
+Recover the original prediction, selection rule and stopping condition. Separate discoveries made after seeing the results. Count independent assignments, not all downstream observations. Put abandoned attempts back in the denominator.
 
-Follow a request from submission to visible results. Where does the timer start and stop? If it excludes queueing, or timeouts vanish from the sample, faster reported queries can coexist with worse waits. Check that the versions return equally useful results. A faster lookup can be real even when the claim about users remains unproven.
-
-The same trap occurs when a new lesson is judged only by scores among finishers. Compare who started, who left and who attempted an unfamiliar task. Repeated answers from one learner aren’t independent learners. Changes in prior experience or access to help could explain a difference between cohorts.
-
-Compare the original prediction and stopping rule with the analysis actually reported. Was the winning measure chosen after seeing the results? How large is the effect against ordinary variation and the smallest improvement worth the cost? Preserve a promising observation as such when the design can’t establish its cause.
+Compare the claimed benefit with the point where measurement stopped. Could the local improvement be genuine and the downstream effect absent? Keep the observation even when the attribution fails. Name the smallest additional contrast that would change the decision.

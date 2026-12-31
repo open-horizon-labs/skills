@@ -1,4 +1,0 @@
-interface:
-  display_name: "Discrimination"
-  short_description: "Find the differences a description leaves out"
-  default_prompt: "Use $discrimination to find different stories that fit these words. What, if anything, turns on telling them apart?"

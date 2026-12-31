@@ -17,9 +17,9 @@ TOOLS = {
 def agent(card: Card, host: str) -> str:
     read, edit, run, delegate = TOOLS[host]
     tools = [read]
-    if card.name in {"execute", "experiment", "ship", "distill", "teach-oh"}:
+    if card.name in {"execute", "ship", "distill", "teach-oh"}:
         tools.append(edit)
-    if card.name in {"execute", "experiment", "ship"}:
+    if card.name in {"execute", "ship"}:
         tools.append(run)
     if card.name in {"problem-weave", "execute"}:
         tools.append(delegate)

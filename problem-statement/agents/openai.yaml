@@ -1,0 +1,4 @@
+interface:
+  display_name: "Problem Statement"
+  short_description: "Reframe the problem and test rival explanations"
+  default_prompt: "Use $problem-statement to find another explanation that would change our choice. What could we observe to tell the two apart?"

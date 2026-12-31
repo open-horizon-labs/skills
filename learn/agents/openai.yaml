@@ -1,4 +1,0 @@
-interface:
-  display_name: "Learn"
-  short_description: "Replay a decision in light of what happened"
-  default_prompt: "Use $learn to compare what happened with what we expected. What could we recognize in time to choose better next time?"
