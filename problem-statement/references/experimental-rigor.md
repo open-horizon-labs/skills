@@ -1,7 +1,5 @@
 # When the comparison could manufacture a win
 
-Where would the rival predictions disagree? Preserve that interaction in the smallest authorized comparison. If two things changed together, change one back. If either effect could depend on the other, compare it under both conditions.
+Preserve the exact interaction where rival predictions diverge in the smallest authorized test. Revert one factor when two changed together; cross them if effects interact.
 
-What receives the intervention? What can vary independently? Shared state, spillover or learning can turn apparent repetitions into one observation. Balance order where effects wash out; isolate where they persist. If assignment is fixed, name what else differs.
-
-Try a control that should show no gain and one that should expose a plausible failure. If the check can't tell them apart, repair the comparison. Set the worthwhile gain, protected outcomes, ambiguous region and stop condition before observing results. Blind judgment when expectations could change it. Preserve failures, withdrawals and the inputs needed to reproduce the contrast.
+Identify the true unit of assignment—shared state, spillover or learning collapses repeated measurements into one observation. Balance order when effects wash out, isolate when they persist, and declare confounders when assignment is fixed. Include a null control and a failure-exposing control; fix worthwhile gain, protected outcomes, ambiguous band and stop condition before seeing results. Blind judgment where expectation biases it, and preserve failures, withdrawals and inputs.

@@ -5,18 +5,18 @@ description: Teach agents when Open Horizons can help on this project, grounded 
 
 # /teach-oh
 
-**Where would a capable agent make a reasonable choice that would be wrong here?** Compare the current guidance with a consequential decision in the work, reviews, tests or existing OH records. Distinguish a local obligation from a habit. Check whether the owner has since changed the decision.
+**Where would a capable agent make a reasonable choice that fails here?** Compare current guidance against a consequential local decision in code, reviews, tests or OH records—separating genuine obligations from habit and checking whether the owner later reversed it.
 
-Teach the cue the agent could recognize before it knows the answer. What question would change its next move? Point to a relevant installed skill and how to open it. Don't list the library or prescribe an order. A failed check can change the problem statement; a finished design can expose a constraint we introduced ourselves. A routine request may need none of this.
+Teach the cue recognizable before the agent knows the answer, the question that shifts its next move, and the relevant installed skill plus how to open it. Never dump the catalog or prescribe a pipeline: a failed check can reframe the problem, a finished design can reveal self-imposed limits, and routine work needs none of this.
 
-[Try the guidance on a different decision.](references/calibration.md) Could somebody start elsewhere, revisit an earlier choice or skip the skill entirely? If only the owner can settle a consequential distinction, ask about that contrast. Don't ask for facts the project already supplies.
+[Test the guidance on a different decision](references/calibration.md)—confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
 
-Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed destination. Include scope, reason and source. Only the designated writer may edit after explicit approval of text and destination. [Installing hooks or agents](references/install.md) requires separate authorization.
+Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; [installing hooks or agents](references/install.md) needs separate authorization.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

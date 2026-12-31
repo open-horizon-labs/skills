@@ -5,18 +5,18 @@ description: Review the actual change against the request, including guarantees 
 
 # /review
 
-**What would pass our check and still let someone down? What would keep the promise and fail our check?** Recover the promise independently of the author's rationale. Try both questions on the actual work, including your own last revision.
+**What passes our check yet lets someone down? What keeps the promise yet fails our check?** Recover the promise independently of the author's rationale and test both questions against the actual work, including your own last revision.
 
-Follow a consequence past the point the author verified. Could the apparent success mask a failure at use? If the claim rests on a comparison, [could the comparison itself account for the result?](references/experimental-rigor.md)
+Trace consequences past where verification stopped to spot upstream success masking downstream failure. If a claim rests on a comparison, [audit the comparison itself](references/experimental-rigor.md).
 
-Pick a refusal, mandatory step or early commitment. Who needed it? Hold their interest fixed and remove just that restriction. Find the nearest legitimate case it would exclude or the specific failure it prevents. Don't turn a possible hazard into a new obligation without evidence.
+Take a refusal, mandatory step or early commitment, hold its beneficiary's interest fixed, and remove just that restriction to find either the nearest legitimate case it blocks or the concrete failure it prevents. Don't turn a hypothetical hazard into a new requirement without evidence.
 
-Use a focused check where permitted. Try the correction on a case that already works. Lead with the finding that changes the decision, where it occurs and the smallest sufficient correction. Distinguish a demonstrated failure, a live objection and a limit of inspection. If nothing warrants changing, say so. Review doesn't authorize edits, publication or experiments on people.
+Run a focused check where permitted and test any proposed fix against a case that already works. Lead with the finding that changes the decision, its location and the smallest sufficient correction—separating demonstrated failures, live objections and limits of inspection. Say when nothing warrants changing. Review authorizes no edits, publication or experiments on people.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

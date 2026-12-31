@@ -1,11 +1,11 @@
 # Optional project integration
 
-Use this only when the user wants project-level help. A single installed skill already works without a hook, phase state, agents, or an alignment service.
+Use only when the user asks for project-level integration; any single installed skill works without hooks, phase state, agents or an alignment service.
 
-Start with a trusted checkout of `open-horizon-labs/skills` at the revision the user selected. If only this card is present, obtain that checkout or provide the instructions instead of guessing a download URL. Review the scripts before running them.
+Work from a trusted checkout of `open-horizon-labs/skills` at the user-selected revision—if only this card is present, obtain that checkout or give instructions rather than guessing a download URL. Review scripts before running them.
 
-For specialized agents, from the checkout run `python3 -B scripts/build_agents.py omp NEW_DIRECTORY` or `python3 -B scripts/build_agents.py claude NEW_DIRECTORY`. Choose a new staging directory, **not** an active configuration directory. Each `oh-<name>.md` carries its practice; keep the corresponding `references/` paths alongside it. The destination for approved files is `.omp/agents/` or `.claude/agents/` in the target project.
+For specialized agents, run `python3 -B scripts/build_agents.py omp NEW_DIRECTORY` or `python3 -B scripts/build_agents.py claude NEW_DIRECTORY` from the checkout into a fresh staging directory, **not** an active config directory. Keep each `oh-<name>.md` alongside its `references/` paths; approved destinations are `.omp/agents/` or `.claude/agents/`.
 
-For optional OMP suggestions, use `hooks-omp/oh-skills-phase.ts` in the checkout. Install that file alone under `.omp/hooks/`. It can suggest a relevant entry from the current request, not authorize work. To limit suggestions use `projectSkills` or `disabledSkills` (lists of current names) in `.oh/skills-config.json`. Set `useAgents` to false to prefer skills. The hook does not infer completion from old session files.
+For optional OMP suggestions, install `hooks-omp/oh-skills-phase.ts` alone under `.omp/hooks/`. It suggests an entry from the current request—never authorizes work or infers completion from old session files. Limit or steer suggestions in `.oh/skills-config.json` via `projectSkills`, `disabledSkills` (current names), and `useAgents: false` (prefer skills).
 
-Show the exact destinations, conflicts and proposed changes before writing. Preserve local changes. On upgrade, identify retired phase agents and old configuration keys with the owner rather than silently deleting them. After approval, install just the agreed files and verify that the intended agent or skill can be discovered in a new session. Report anything not yet observed.
+Show exact destinations, conflicts and changes before writing, preserving local edits. On upgrade, review retired phase agents and obsolete config keys with the owner rather than silently deleting them. After approval, install only agreed files, verify discovery in a new session, and report anything unobserved.

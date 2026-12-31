@@ -5,20 +5,18 @@ description: Curate project knowledge with human approval when lessons across se
 
 # /distill
 
-**If this advice disappeared, which future decision would go worse?** Start with that choice. One episode can change a local expectation without warranting a standing instruction.
+**If this advice vanished, which future decision would go worse?** Start from that choice; one episode rarely earns a standing rule.
 
-Read the relevant session records and project guidance. Where available, use RNA/OH `oh_search_context` to find related `.oh/metis/` observations and `.oh/guardrails/` rules. Trace matches to original evidence. How many independent events are there once retellings collapse? State what history you could actually inspect.
+Inspect session records, project guidance, and—where available—RNA/OH `oh_search_context` for `.oh/metis/` observations and `.oh/guardrails/` rules. Trace matches to primary evidence, collapse retellings to independent events, and state what history you actually read.
 
-Take a candidate lesson from one episode. Cover the ending of another. Given only what was knowable at the decision, what would the advice have changed? Check against the outcome and contrary cases, acknowledging any hindsight. Where apparently opposite lessons both worked, what condition would let a future reader choose between them?
+Take a candidate lesson from one episode, hide the ending of another, and test what it would have changed given only what was knowable at the turn—checking against contrary cases while flagging hindsight. Where opposite lessons both worked, extract the condition that tells them apart. Withdraw an old rule in thought to find who still relies on its original premises and what evidence would narrow or retire it. Keep thin records local and preserve unresolved tensions.
 
-Try withdrawing an old rule in thought. Who might still rely on the circumstances that justified it? Identify evidence that would narrow or retire it. Preserve unresolved differences and don't generalize from a thin record. Sometimes a local observation or no change serves better.
-
-Show the human the exact proposed edits, destinations and treatment of originals. Cite source IDs, paths or turns, the reason and when to reconsider. Wait for explicit human approval of the specific edits. Promotion doesn't authorize archiving or deleting sources. Only the designated writer applies approved changes using local conventions and preserving provenance. Report what actually changed and what remains proposed.
+Present the human exact proposed edits, destinations, treatment of originals, source IDs/paths/turns, rationale, and reconsideration triggers. Wait for explicit approval of the specific edits; promotion doesn't authorize archiving or deleting sources. Only the designated writer applies approved edits using local conventions and preserving provenance, then reports what changed versus what remains proposed.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

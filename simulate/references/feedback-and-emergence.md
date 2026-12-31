@@ -1,7 +1,5 @@
 # When a useful individual response becomes common
 
-Let everyone who can benefit copy it. Carry the backlog, depleted capacity and changed expectations into the next round. Which resource did the first success depend on that later attempts can't all have?
+Let everyone who benefits copy the move, carrying backlog, depleted capacity and shifted expectations into the next round to find the shared resource early movers quietly relied on.
 
-Compare the rate of work created with work completed, counting what each retry actually consumes. Distinguish a second request from a second job. Can the backlog keep growing after the original disruption ends? What would make people stop amplifying it?
-
-Vary the uncertain rate until the conclusion flips. Check whether the real system can reach that threshold before paying to prevent it.
+Compare work created against work completed—counting real retry cost and distinguishing a second request from a second job—to see whether backlog self-sustains after the trigger ends and what stops amplification. Sweep the uncertain rate until the verdict flips, then verify the real system can cross that threshold before paying to block it.

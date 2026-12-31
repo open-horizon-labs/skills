@@ -1,5 +1,5 @@
 # When the requester specifies a mechanism
 
-Grant the benefit without the requested mechanism. Who would still object, and on what grounds? Look for a second job the mechanism does for someone else: evidence of consent, recourse, coordination, the ability to act without asking.
+Grant the benefit without the requested mechanism and ask who still objects. Look for a second job the mechanism silently does—consent, recourse, coordination, or acting without asking.
 
-Try removing just the inconvenience that prompted the request. Which objections disappear? Preserve any remaining obligation independently of your preferred way to meet it. Ask the owner only about a difference that changes the choice.
+Remove only the inconvenience that triggered the request. Preserve any remaining obligation independently of your preferred route, and bring the owner only a difference that changes the choice.

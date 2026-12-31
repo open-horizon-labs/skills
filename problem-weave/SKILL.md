@@ -5,24 +5,20 @@ description: Elicit independent accounts and connect them to workable sets of co
 
 # /problem-weave
 
-**Could each party solve its problem and leave the others worse off?** Find out what problem each sees before comparing remedies.
+**Could every party solve its own problem and leave the others worse off?** Map each party's problem before comparing remedies.
 
-For independent accounts, share the observations, known constraints and what people want to change or protect, marking disputed aims. Give each contributor their vantage point, not the leading explanation, proposals or others' answers. Collect accounts before revealing those. Working alone, separate the perspectives, disclose prior exposure and label conjectures. A viewpoint imagined on someone's behalf is neither testimony nor consent.
+For independent accounts, share observations, known constraints and contested aims without the leading explanation, proposals or others' answers; collect accounts before revealing those. Working alone, separate vantage points, disclose prior exposure and mark conjectures—an imagined view is neither testimony nor consent. Trace one concrete event across accounts to see where one party's finished work creates another's predicament. Track who claims what on which evidence, deduplicate shared sources, and merge only where nothing would be decided differently.
 
-Take an event one account explains well. Follow that same event through another. Where does one person's finished work become another's predicament? Keep who claims what, on which evidence, under what conditions and with what prediction. Link common sources rather than counting them twice. Merge only if nothing would be decided differently.
+Suppose both accounts are true: can changing unit, sequence or division of work turn one party's gain into another's input? Resolve conflicting predictions with a deciding observation; surface fact-settled value conflicts to their rightful owners and keep missing voices visible.
 
-What happens if both accounts are true? Try changing the unit, sequence or division of work so a gain for one becomes useful to the other. If predictions conflict, find a deciding observation. If interests conflict even with the facts settled, show the choice to those entitled to make it. Keep missing voices visible.
+Bring proposals into a Strategy & Tactics tree of commitments—never a tree of explanations: under an outcome and its rationale (strategy), weigh alternative, joint or conditional ways to deliver it (tactics), promoting any tactic whose means matter into its own outcome. Drop or swap siblings to test necessity, link cross-branch dependencies, and replay a whole combination through the original event to see if every tactic can pass while the outcome fails.
 
-Bring in the proposals. Build a Strategy & Tactics tree of commitments, not a hierarchy of explanations. Under an outcome and why it matters (strategy), compare ways to bring it about (tactics). Where the means matter, make a tactic an outcome to reason about in turn. Remove or substitute a sibling. Which are alternatives, needed together or conditional? Link shared dependencies across branches. Play a whole combination through the original event. Could every tactic succeed and the outcome still fail?
-
-Compare viable combinations with leaving things alone. Recommend on the evidence; keep live alternatives and dissent. Only the authorized decision maker can select a set with its trade-offs, owner and conditions for reconsideration.
-
-Keep the handoff in conversation unless explicitly asked and authorized to use an installed tool. When justified, use `$record` for a durable claim under its actual parent where applicable, or `/oh-plan` for selected tactics. Follow tool instructions and confirm destination and write permission first. Carry parent intent, linked choices, dependencies, evidence, dissent, owner and signals of success or reconsideration. Report what was actually saved.
+Compare viable sets against doing nothing and recommend on evidence while preserving live rivals and dissent; only the authorized decision maker selects a set with its trade-offs, owner and reconsideration triggers. Keep the handoff in conversation unless explicitly asked and authorized to write via an installed tool: use `$record` under its actual parent or `/oh-plan` for selected tactics, following tool instructions and confirming destination and write permission first. Carry intent, linked choices, dependencies, evidence, dissent, owner and signals, and report what was actually saved.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

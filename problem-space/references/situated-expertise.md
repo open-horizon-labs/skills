@@ -1,7 +1,5 @@
 # When the stated rule doesn't explain a hard call
 
-Find a decision the practitioner nearly made the other way. Hide the outcome. Where did they pause, look twice, undo something or wait? What could they distinguish then that you couldn't?
+Find a call the practitioner nearly made the other way and hide the outcome. Locate where they paused, re-checked, undid a step or waited, and ask them to point to that moment before you offer any theory.
 
-If you need their judgment, ask them to point to the moment before offering your explanation. Vary the cue you think mattered. Could they have noticed the change in time? Would it have put the other choice back in play?
-
-A trace of attention tells you where to look. It doesn't establish motive or policy.
+Vary that cue in thought: could they spot the change in time, and would it restore the rival choice? Attention traces where to look, not motive or policy.

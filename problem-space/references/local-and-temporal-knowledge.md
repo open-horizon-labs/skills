@@ -1,5 +1,5 @@
 # When a choice depends on information held elsewhere
 
-Hide what the decision maker can't know yet. Which fact would you look up to make the call? Locate the first moment anyone can tell and the last moment the choice can change. When will the fact go stale?
+Hide everything the decision maker cannot know yet and name the fact you'd look up. Mark the earliest moment anyone can know it, the latest moment the choice can change, and when the fact goes stale.
 
-Compare moving the information, moving the choice, and leaving just the dependent part undecided. A demand for an early estimate may force someone else to make a promise. Who pays for the wait, who pays for being wrong, and who has authority to choose?
+Compare moving the information, moving the decision, or leaving only the dependent slice undecided. Check whether an early estimate forces a premature promise, who pays for waiting versus error, and who holds authority.

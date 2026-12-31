@@ -5,22 +5,18 @@ description: Explore different arrangements, find the least that meets the need 
 
 # /solution-space
 
-**How could we produce the result if the obvious centerpiece were unavailable?** Start with what already works, including doing nothing. Work back from a real use: just before it succeeds, what must be possible, for whom? Who or what can make that true? Work forward from what's on hand until the two accounts meet.
+**How would we deliver the result if the obvious centerpiece vanished?** Start from what already works—including doing nothing. Work backward from just before a real use succeeds (what must hold, for whom) and forward from what's on hand until the routes meet.
 
-[Strip the names off the steps.](references/capability-decomposition.md) Keep what each needs and what it makes possible. Could the same move, repeated or with different participants, do two apparently different jobs? Invent another route by moving a decision, reversing who comes to whom or feeding one result into another activity.
+[Strip component names](references/capability-decomposition.md) down to inputs and enabled moves: can one move reused or re-aimed do two jobs, or can moving a decision, reversing direction or feeding one output into another open a cleaner route? Where you splice routes, expose what each side silently expects from the other and either anchor that promise where info and authority meet or redesign it away.
 
-Splice the routes. What did each side of the join silently count on the other to supply? Where can someone with the right information and authority keep that promise across every path? Could a different arrangement remove the need for the promise?
+Drop an entire capability—not just its vendor—and test whether the remaining pieces still cover ordinary and hard cases; if not, check whether the result or only this route needed it, and if so, verify you didn't just shift the labor onto someone else.
 
-Take away a whole ability, not just its usual provider. Can you still produce the required cases, ordinary and demanding, by combining what remains? If not, is the missing ability needed for the result or only for this route? If so, did you simplify the work or just push it onto someone else?
-
-[What else could someone accomplish by recombining just what survived?](references/sufficiency-and-generativity.md) Walk from today's arrangement to a useful possibility nobody requested. Would a choice we're making now rule it out? Compare [what we pay even if we never use it](references/commitment-and-reversibility.md) with the cost of changing later. Try the same reasoning on your preferred design.
-
-Recommend a concrete arrangement and show how it works. What earns a place now? What can we leave possible without building it? When is it cheaper to start over later? Give the observation that would favor the closest rival. Preserve dependencies of any shared choice; a recommendation doesn't select it.
+Probe [what else the surviving minimal set unlocks unasked](references/sufficiency-and-generativity.md), and test whether today's choices unnecessarily foreclose it. Weigh [carrying cost if unused](references/commitment-and-reversibility.md) against replacement cost later, including on your favorite design. Recommend a concrete arrangement—what to build now, leave open or rebuild later—plus the observation favoring the closest rival. Preserve shared-choice dependencies; recommending doesn't select.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

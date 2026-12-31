@@ -5,22 +5,18 @@ description: Carry an authorized change through its real uses, from a routine fi
 
 # /execute
 
-**Where will someone first be able to tell the change took effect?** Use the request, prior decisions and evidence. If the work is straightforward, make the change and check it there. No fresh design exercise.
+**Where will someone first see the change take effect?** If the work is straightforward, change it and check it there—no fresh design exercise.
 
-For a change with reach, trace that use back to what controls it. Which other paths depend on the same fact? If we changed just the obvious spot, where could the old result still occur, or a legitimate use stop working? Make the smallest complete change at the source and through the affected uses. Preserve unrelated work.
+For work with reach, trace that use back to what controls it and forward to every other path sharing that fact. Make the smallest complete change at the source and across affected uses so neither the old result leaks nor a legitimate use breaks, leaving unrelated work untouched.
 
-Honor agreed constraints, dependencies, objections and stop conditions. Resolve a prerequisite before relying on it. Was the limit we're about to enforce an owner's decision or just our first idea? [When does a fix change the deal?](references/drift-boundaries.md) Stop at the boundary and take a new trade-off or change of mandate to its owner.
+Honor agreed constraints, dependencies, objections and stop conditions; resolve prerequisites before relying on them. Check [whether a local limit came from the owner or our implementation](references/drift-boundaries.md), and stop at any boundary that alters the deal or mandate. When a check surprises you, locate the first divergence and fix at the level that failed—execution, mechanism or prediction—instead of compensating downstream.
 
-When a check surprises you, locate the first difference between expected and actual behavior. Was the chosen move carried out incorrectly, could it never deliver the promise, or was the prediction itself mistaken? Fix at that level within scope. Don't keep compensating downstream.
-
-For each checkable commitment, including what must keep working, obtain evidence that would expose the tempting incomplete fix. If the same check passes both, [what observation would separate them?](references/reality-contact.md) Seek it rather than lowering the bar.
-
-Follow through on authorized delivery. A release needs explicit authority for the artifact, destination and scope, required gates and verification on target; use `/ship` when available. Report what changed, what you observed and what still needs a check or decision. An artifact alone proves neither use nor benefit.
+Verify each commitment, including what must keep working, with evidence that would expose the tempting incomplete fix; if a check passes both, [find the observation that separates them](references/reality-contact.md) instead of lowering the bar. Release requires explicit authority for the artifact, destination and scope, required gates and target verification (use `/ship` when available). Report what changed, what you observed and what remains unchecked or undecided.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
-Use the question that could change this decision, including on your own work. No sequence is required. Work it through yourself; involve the owner where their evidence, judgment or authority matters. Show the consequential difference, not the exercise.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->
