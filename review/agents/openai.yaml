@@ -1,4 +1,4 @@
 interface:
   display_name: "Review"
-  short_description: "Test the work against its claims and intended use"
-  default_prompt: "Use $review to inspect the work independently. Show where the evidence contradicts a claim, where it leaves a question open, and what would change the decision."
+  short_description: "Tell sound work from a convincing shortcut"
+  default_prompt: "Use $review to inspect the work where a convincing shortcut would let someone down. Lead with findings that change the decision and identify limits of the evidence."

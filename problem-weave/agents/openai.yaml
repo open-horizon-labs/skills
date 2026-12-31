@@ -1,4 +1,4 @@
 interface:
   display_name: "Problem Weave"
-  short_description: "Compare independent accounts before choosing tactics"
-  default_prompt: "Use $problem-weave to frame the problem independently before comparing proposals. Show where the accounts disagree and which tactics could work together."
+  short_description: "Connect independent accounts without losing conflicts"
+  default_prompt: "Use $problem-weave to compare independent accounts before remedies. Where do they constrain one another, and which commitments could work together?"

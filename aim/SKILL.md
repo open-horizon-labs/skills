@@ -1,24 +1,22 @@
 ---
 name: aim
-description: Establish what would count as improvement when the request names a feature, people disagree about success, or the original purpose is slipping.
+description: Find what would count as improvement when the request names a means, a measure could mislead or people want different things.
 ---
 
 # /aim
 
-Whose situation are we trying to improve? Start with an occasion on which the difference would matter. What could someone do, rely on or avoid then that they cannot now?
+**What would someone do differently the day after we succeed?** Picture them facing a situation they face today. Where would their choices, effort or exposure first differ? If all you can picture is them using what we delivered, follow them a little further.
 
-Imagine we deliver the request perfectly. Nothing improves. Tell the most plausible version of that story. What did we take for granted about how the change would help?
+Imagine two accounts of that day. In one, the requested thing is there and the numbers look good, yet the person is no better off. How? In the other, the person gets the benefit without the requested thing. Work back from that moment. Which obstacle had to disappear, and what else could have removed it? If the form itself matters, who relies on it and why?
 
-Now give the person the improvement without delivering the request. What had to change instead? If the requested form really is indispensable, find out what makes it so.
+Move the end of the story. Does today's gain survive the next round? Follow the work or risk that disappeared. Did someone else inherit it? Find the choice on which the people affected would disagree even if they agreed on all the facts. Leave that trade-off to its owners.
 
-Who else lives with the consequences? Look for a case one party would celebrate and another would call a failure. Don't settle that disagreement by averaging their goals or quietly choosing for them.
-
-Offer a description of success that would let someone recognize a different good solution. Name the observation that would distinguish success from a convincing substitute, when it could be seen, and what must not be sacrificed to get there. Keep the proposed mechanism a hypothesis. If the aim is already clear, use it.
+Offer a way to recognize the improvement in their terms. What could we observe, where and when, that would favor the better day over the better-looking one? Include what must stay true. Use an established aim when it suffices; discovering another route doesn't change the mandate.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

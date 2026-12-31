@@ -1,24 +1,26 @@
 ---
 name: simulate
-description: Walk a proposal through actual use when consequences are unclear, the design stays abstract, or time, scale and interacting participants could change the result.
+description: Play out a situation or proposal to discover what becomes possible or breaks as time, scale and participants interact.
 ---
 
 # /simulate
 
-Put a particular participant in a particular situation. Follow what they do through the proposed arrangement until somebody experiences the result. At a handoff, what does the next participant actually know, what can they change, and what are we assuming on their behalf?
+**Could you play every part without a narrator telling anyone what to do?** Start at a real moment or a plausible one marked as such. Give each participant only what they can know, do and decide then. Make a move. What changed in the world, what changed in someone's understanding, and what can happen now that couldn't before?
 
-Change the circumstances at an inconvenient moment. What has gone stale? What survives interruption? Let people notice the changed situation and respond in their own interests. Follow those responses back into the system. Would the individual remedy still work if everyone tried it?
+Follow a promise from the moment it's made to the moment someone relies on it. Rewind and interrupt the action between those moments. What survives, what has gone stale and what can't be called back? Can a different order of events lead to the same apparent present but require a different next move?
 
-Try to make every part do its job correctly while the whole produces an unacceptable result. Descend from the abstract guarantee to the last place the outcome can still be prevented. What information and authority exist there? What happens along another path? Then run a neighboring legitimate case through the same protection.
+Try to let every part do its job correctly while the whole fails. Where did the paths first diverge? At the last chance to prevent the loss, who could still tell them apart, and what were they empowered to do?
 
-If something fails, locate the earliest divergence between what was needed and what the arrangement could supply. Does it expose a new requirement, an unnecessary dependency, a missing mechanism, or a mistaken account of the situation? Revisit the present design before adding machinery for the hypothetical future.
+Let people learn from the outcome. What will they try next time? Turn that response into a rule and run it across a crowd or a season. Carry what each round leaves behind into the next. What accumulates, runs out or feeds back? If amounts matter, vary uncertain estimates and find where the result turns. Zoom in on the interaction that made the difference.
 
-Return the consequential case, the prediction and a way to check it. A plausible walkthrough is not evidence that the real system behaves that way.
+Play **toward** a desirable surprise, too. Suppose someone puts an ordinary result to a new use. Can you reach that future move by move with what exists now? If a step needs magic, change who does what or when and replay from there. Does the altered arrangement still serve the original case?
+
+Take the decisive turn back to the proposal. What can we now simplify, what relationship needs protecting even on another path, or which assumption should we abandon? Replay the change on both sides of the distinction. Return the prediction and how to check it, not the walkthrough as proof.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

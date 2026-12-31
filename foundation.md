@@ -1,5 +1,5 @@
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.

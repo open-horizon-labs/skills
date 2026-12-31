@@ -1,4 +1,4 @@
 interface:
   display_name: "Learn"
-  short_description: "Discover what we would now decide differently"
-  default_prompt: "Use $learn to compare expectations to what happened and find the lesson worth carrying forward."
+  short_description: "Replay a decision in light of what happened"
+  default_prompt: "Use $learn to compare what happened with what we expected. What could we recognize in time to choose better next time?"

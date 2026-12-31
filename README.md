@@ -1,44 +1,59 @@
 # Open Horizons Skills
 
-Use a skill when it could change what you do next. Start with the situation, not a workflow. A rough solution can help you understand the problem long before you decide to build it.
+Open Horizons is a set of questions people and agents can use to find options neither started with. Try changing something in a situation and working out what follows. Sometimes the most useful discovery is **what to change in the picture itself**.
 
-> A team wants a lower price. Would we still choose this supplier if the lead time doubled? In a warehouse with a month's stock, maybe. In a clinic ordering for tomorrow, probably not. Which of our orders are we treating as interchangeable?
+> **Educator:** Classes can now enter the gallery at either end. Do we need a second script for the portrait mystery?
+>
+> **Agent:** Keep every stop and walk the tour backwards. Where would the children know too much, or too little?
+>
+> **Educator:** Just the letter. It names the sitter. We want the children to argue from both portraits before they read it.
+>
+> **Agent:** What if the teacher carries the letter in an envelope and opens it after the class makes its case? Can the portraits come in either order now?
 
-That question might change the unit of the decision from *a supplier* to *a particular order*. It doesn't yet justify building a sourcing platform.
+The order of *rooms* looked important. The order of *discoveries* might be enough. That suggests a new possibility: two groups could walk in opposite directions and meet to compare theories before opening one envelope. There's also a quick way to break the idea: can someone read the answer on a wall label?
+
+A question like that is a tool for doing the work, not homework for the user. If someone just needs a typo fixed, fix it.
 
 ## Try a skill
 
 From a checkout of this revision, load the folder you want with an Agent Skills client. For example, `npx skills add . -a claude-code --skill vary` installs a project skill. To try one in OMP without changing your global installation, start `omp --no-skills --skill "$PWD/vary"` from this checkout. Use a clean project or a new session when comparing versions. The checked-in cards already contain the shared practice; they don't require a running service or this repository at runtime.
 
+Give a skill the actual work and the point of uncertainty. For example: “`/simulate` Two classes take this tour ten minutes apart. Use the attached guide. Where could the first class spoil the mystery for the second?” You don't need a project setup, an earlier skill or a special output format.
+
 ## Nine operations
 
-| Use | When |
+| Try | When you want to know… |
 |---|---|
-| `/aim` | You might deliver exactly what was asked for without improving anyone's situation. |
-| `/frame` | An observation doesn't fit the story, or the request smuggles in a solution. |
-| `/vary` | You don't know which differences matter, or which dependencies you created. |
-| `/compose` | You need a concrete arrangement that works today without buying every possible future. |
-| `/simulate` | A proposal looks sound until people, delays or failures interact. |
-| `/dissent` | A consequential decision rests on an account nobody has seriously challenged. |
-| `/experiment` | Different explanations call for different actions and a real observation could settle it. |
-| `/execute` | You can justify an intervention and need to carry it through to a verified result. |
-| `/learn` | Experience changed what you would notice or do next time. |
+| `/aim` | Could we deliver exactly what's requested and still leave someone no better off? |
+| `/frame` | What else might explain this if we followed a different part of the story? |
+| `/vary` | Which differences change the answer? Which things must stay related even if we rearrange them? |
+| `/compose` | What's the least we need to provide, and what else would that let us do? |
+| `/simulate` | What happens next, once people notice, respond and try again? |
+| `/dissent` | Where would we find evidence the favored account misses? |
+| `/experiment` | What small, safe comparison could change the choice? |
+| `/execute` | How do we make the authorized change and check the result where people rely on it? |
+| `/learn` | Knowing what happened, what could we recognize in time to choose differently next time? |
 
-These are not stages. For instance, `/simulate` can expose a missing guarantee in a nearly finished change. `/vary` might then show that the guarantee belongs to a different boundary. If a local correction suffices, make it. Don't run nine exercises.
+Use one, or let a discovery in one change the work in another. Reversing the walk with `/vary` exposed a relationship. `/compose` moved responsibility for the reveal from the route to the teacher. `/simulate` could send us back to `/aim`: does it matter that children guess correctly, or that they can make a case from what they saw? There's no prescribed order.
 
 ## Six protocols
 
-Use `/problem-weave` to obtain independent perspectives and connect overlapping work without losing opposition. `/review` checks an actual artifact against its intent, not its author's confidence. `/ship` handles an authorized delivery or a delivery-path audit. `/salvage` extracts a fresh start when an approach stops paying off. `/distill` curates learning across episodes with human approval. `/teach-oh` helps a project establish its own constraints, decision rights and working practices.
+| Try | When the work calls for… |
+|---|---|
+| `/problem-weave` | Independent accounts, with conflicts and dependencies preserved when choosing what to do together. |
+| `/review` | A second opinion on an implementation, draft, lesson or experiment, grounded in the actual work. |
+| `/ship` | A read-only delivery audit, or an explicitly authorized release verified at its destination. |
+| `/salvage` | A fresh starting point that keeps useful evidence and leaves everyone's work intact. |
+| `/distill` | A human decision about which lessons across sessions still belong in project guidance. |
+| `/teach-oh` | Local calibration around priorities, exceptions and who can decide. |
 
-## Carry understanding, not reports
+## What to carry forward
 
-Work in conversation unless the project already has a place for this knowledge or asks you to create one. In a named `.oh/<name>.md` or equivalent, keep the current account near the decision it informs. Have one writer integrate discoveries. Preserve the reason for a changed conclusion rather than leaving contradictory phase reports for the next person to reconcile.
+Keep the discovery where it changes a decision. The gallery might need just a direction in the teacher's copy: “Before opening the letter, ask for evidence from **both** portraits.” A walkthrough predicts what that instruction will do. Watching a class use it could tell us something different.
 
-For the purchasing example, the useful handoff might be:
+Work in conversation unless there's an agreed place for the knowledge. In a named `.oh/<name>.md` or equivalent, have one designated writer update the relevant claim or choice, linking the evidence, disagreements and conditions for revisiting it. Don't accumulate a report per skill.
 
-> We expected a lower unit price to reduce total cost. Last week's urgent order needed a courier that cost more than the discount. Compare landed cost by required date. We haven't established how often this happens. Before changing all orders, check the last quarter's invoices against delivery deadlines.
-
-A test can preserve a distinction better than a paragraph. A protected decision needs an owner, not another test. If using Outcomes, keep intent, ownership and commitments on the Strategy & Tactics tree; link shared dependencies, contrary evidence and counterexamples where they can be found from each affected decision. A tree of responsibilities need not be a tree of reality. A proposal is not permission to issue work, publish records or deploy.
+If using Outcomes, keep intent, ownership and commitments on the Strategy & Tactics tree. Link shared dependencies, counterexamples and contrary evidence wherever they affect a decision. The tree shows who is responsible for what; it needn't force every explanation into a single branch. A proposal is not permission to issue work, publish records or deploy.
 
 ## Optional integrations
 

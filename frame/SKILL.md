@@ -1,24 +1,22 @@
 ---
 name: frame
-description: Find a better explanation when a request seems solution-shaped, evidence fits poorly, estimates keep missing, or successive fixes leave the issue intact.
+description: Recast a problem or opportunity when the usual explanation hides options, a remedy keeps failing or an observation doesn't fit.
 ---
 
 # /frame
 
-Take an actual incident or an opportunity someone cannot yet act on. Describe what happened without using the names of the proposed solutions. What would have to be true for the request to make sense?
+**Where did we decide one case ends and another begins?** Take a particular incident, failed attempt or opportunity. Recover what happened and what someone was trying to do. Leave the proposed remedy out of the description. Which fact is hardest to explain on the prevailing account?
 
-Build a provisional explanation that makes a next move possible. Distinguish what you observed from what you inferred and what you recognize from elsewhere. Look for the fact your explanation has to work hardest to accommodate.
+Tell the same story with a different subject. Instead of following a department, follow one request across departments. Instead of following the request, follow a promise through all the requests it generates. Where does a pattern appear or disappear? What looks perverse in one telling and sensible in another?
 
-Tell the story from somewhere else. What looks like a local mistake but makes sense to another participant? Does the pattern survive a change of timescale or population? A surprising explanation matters if it changes what we'd do.
+Can you express the pattern as a relationship that would produce the observed events? Change one link in thought. Where else would the effect travel, and where could we get relief without the usual fix? Sketch that move. Which supposed limit did you have to relax? Trace it to its source, who can change it and under what conditions. Don't cross a real boundary to try an idea.
 
-Who or what makes a supposed constraint binding? When local knowledge is available, inspect its source and conditions. A habit is not a law; an inconvenient obligation is not a habit. Trace the effect of relaxing an assumption without actually violating a boundary.
-
-What observation would lead you to prefer a different account? If the available evidence cannot distinguish them, preserve the live alternative and choose a reversible move that works under either or helps tell them apart. Don't demand a complete map before learning from a sketch.
+Put the rival accounts up against the awkward fact and look for an observation on which they part company. Separate local evidence from inference and borrowed analogies. Prefer the account that explains more and changes a real choice. If neither wins, keep the difference alive in a reversible move that helps either way or tells them apart.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

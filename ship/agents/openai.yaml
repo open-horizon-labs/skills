@@ -1,4 +1,4 @@
 interface:
   display_name: "Ship"
-  short_description: "Audit delivery or verify an authorized release"
-  default_prompt: "Use $ship to audit the delivery path without changing it. Release only if I explicitly authorize the artifact and target, then verify the result there."
+  short_description: "Trace delivery or verify an authorized release"
+  default_prompt: "Use $ship for a read-only delivery audit. Release only with explicit authority for this artifact, destination and scope, then verify through the recipient's route."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Distill"
-  short_description: "Curate lessons across sessions with human approval"
-  default_prompt: "Use $distill to compare past lessons against their sources and propose specific changes for my approval before editing."
+  short_description: "Find which lessons still earn a place in guidance"
+  default_prompt: "Use $distill to compare lessons across sessions against original evidence and contrary cases. Propose exact changes for my approval before editing."

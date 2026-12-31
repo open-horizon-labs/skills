@@ -1,4 +1,4 @@
 interface:
   display_name: "Salvage"
-  short_description: "Recover drifting work without discarding changes"
-  default_prompt: "Use $salvage to find where we went off course, preserve the work, and explain what we can safely resume or stop."
+  short_description: "Recover a sound starting point without losing work"
+  default_prompt: "Use $salvage to find the last justified choice, what survives a change of approach and what can safely resume. Leave the work intact."

@@ -1,24 +1,28 @@
 ---
 name: problem-weave
-description: Compare independent accounts of a problem when different people, systems or explanations imply conflicting or interdependent commitments.
+description: Elicit independent accounts and connect them to workable sets of commitments when perspectives, interests or proposed actions collide.
 ---
 
 # /problem-weave
 
-What would each person call the problem if they had never heard the proposed fix? Share the observed situation, what people want to change or protect, and known constraints. Leave disputed aims open. Give independent contributors only that common ground and their vantage point. Collect their accounts before revealing proposals or each other’s answers. Working alone, reason separately from each position and disclose what you already knew. Don’t attribute a conjecture to an absent person.
+**Could each party solve its problem and leave the others worse off?** Find out what problem each sees before comparing remedies.
 
-Keep each account intact long enough to ask who is blocked, why, what they predict and what would change their mind. Then bring in the proposals. Would acting on “fewer alerts” mean filtering noise for operators or fixing incidents for customers? Merge only where keeping the accounts separate would change no decision. Preserve whose claim it was, the evidence behind it and any qualifications. Link dependencies and shared evidence across accounts. Keep opposing predictions for a deciding observation and conflicting interests for the people entitled to decide. A missing voice isn’t agreement.
+For independent accounts, share the observations, known constraints and what people want to change or protect, marking disputed aims. Give each contributor their vantage point, not the leading explanation, proposals or others' answers. Collect accounts before revealing those. Working alone, separate the perspectives, disclose prior exposure and label conjectures. A viewpoint imagined on someone's behalf is neither testimony nor consent.
 
-Use a Strategy & Tactics tree to show commitments, not to rank explanations. Under an outcome and why it matters (strategy), try ways to advance it (tactics). A tactic can become a more specific outcome where a choice turns on how it works. What breaks without it? Why this move over a substitute? Which siblings are alternatives, needed together or useful only under certain conditions? Play out the combination. Where could each part work and the parent outcome still fail?
+Take an event one account explains well. Follow that same event through another. Where does one person's finished work become another's predicament? Keep who claims what, on which evidence, under what conditions and with what prediction. Link common sources rather than counting them twice. Merge only if nothing would be decided differently.
 
-Compare whole sets, including doing nothing. Recommend only what the evidence supports, keeping alternatives that would change the choice. Treat a set as selected only by the authorized decision maker, with the trade-offs understood, an owner and a reason to revisit it. Leave unresolved choices open.
+What happens if both accounts are true? Try changing the unit, sequence or division of work so a gain for one becomes useful to the other. If predictions conflict, find a deciding observation. If interests conflict even with the facts settled, show the choice to those entitled to make it. Keep missing voices visible.
 
-Only if requested, justified and installed, use `$record` for a durable claim under its actual parent where applicable, or `/oh-plan` for selected tactics. Follow the tool’s instructions and confirm the destination and permission to write. Pass through the parent outcome, linked choices, dependencies, evidence, dissent, owner and success or reconsideration signals. Report what the tool actually saved. Otherwise leave the proposed handoff in conversation.
+Bring in the proposals. Build a Strategy & Tactics tree of commitments, not a hierarchy of explanations. Under an outcome and why it matters (strategy), compare ways to bring it about (tactics). Where the means matter, make a tactic an outcome to reason about in turn. Remove or substitute a sibling. Which are alternatives, needed together or conditional? Link shared dependencies across branches. Play a whole combination through the original event. Could every tactic succeed and the outcome still fail?
+
+Compare viable combinations with leaving things alone. Recommend on the evidence; keep live alternatives and dissent. Only the authorized decision maker can select a set with its trade-offs, owner and conditions for reconsideration.
+
+Keep the handoff in conversation unless explicitly asked and authorized to use an installed tool. When justified, use `$record` for a durable claim under its actual parent where applicable, or `/oh-plan` for selected tactics. Follow tool instructions and confirm destination and write permission first. Carry parent intent, linked choices, dependencies, evidence, dissent, owner and signals of success or reconsideration. Report what was actually saved.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

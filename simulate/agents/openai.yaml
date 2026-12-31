@@ -1,4 +1,4 @@
 interface:
   display_name: "Simulate"
-  short_description: "Follow a proposal through use and changing conditions"
-  default_prompt: "Use $simulate to walk through this proposal and find where the outcome might depart from the intent."
+  short_description: "Replay a turning point and follow the consequences"
+  default_prompt: "Use $simulate to play this out from the participants' positions. Find a turning point and show what a different move would make possible."

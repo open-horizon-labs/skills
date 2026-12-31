@@ -1,4 +1,4 @@
 interface:
   display_name: "Dissent"
-  short_description: "Challenge the evidence behind a decision"
-  default_prompt: "Use $dissent to seek contrary evidence and tell me which parts of the decision survive."
+  short_description: "Seek evidence the favored account might miss"
+  default_prompt: "Use $dissent to find the strongest rival to this decision, look for evidence that could favor it and tell me what still holds."

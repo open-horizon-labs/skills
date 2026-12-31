@@ -1,24 +1,24 @@
 ---
 name: experiment
-description: Resolve uncertainty that changes a decision by designing or running a discriminating test, prototype, benchmark or observation.
+description: Design or run a discriminating observation, prototype, test or benchmark when uncertainty could change the next action.
 ---
 
 # /experiment
 
-What would you do differently if you knew the answer? If every plausible result leads to the same action, reconsider the experiment.
+**What could we actually see that would make us take the other route?** Work backward from the choice to the rival predictions. If success and failure would lead to the same action, what uncertainty is really holding us up?
 
-Find where the live explanations make different predictions. What would you have to observe to abandon your favorite? Choose a small intervention, comparison or naturally occurring contrast that can actually produce that observation. A working slice may answer a question that more analysis cannot.
+Make the predictions disagree as cheaply as possible. Where do they coincide under ordinary conditions? Change the condition one explanation depends on while leaving the other intact. A naturally occurring contrast, a single trace or a working slice may be enough. Keep the interaction that matters; a miniature that removes it can't answer the question.
 
-Before looking at results, say what would favor each action, what would be inconclusive and what must not get worse. Could the convenient but wrong solution pass this test? Try it where practical. For noisy or causal comparisons, [design the contrast](references/contrast.md).
+Before looking, say what result would favor each move, what would be ambiguous, what mustn't get worse and when to stop. Could a plausible wrong answer pass? Try that control where practical. For noise, selection or claims about cause, [design the comparison](references/contrast.md).
 
-Run the discriminating check when authorized and feasible. Bound the blast radius and the cost. Don't expose protected data, affect real users or make a commitment just to learn without the required authority. When blocked, distinguish a proposed test from a performed one and identify the missing observation.
+Run the check when authorized and feasible. Bound cost and exposure first. Protect people, data and shared state; obtain required permissions and put safeguards in place before intervening. Stop at the agreed limits. If blocked, give the exact missing observation and how to obtain it safely, not a result.
 
-Compare what happened with the predictions, including results that complicate the story. If the evidence can't separate the explanations, say so. Change the decision only as far as the evidence warrants. Keep the counterexample that would catch a return to the tempting mistake.
+Compare the actual observations with the predictions, including surprises and failures. Did we learn about the choice or just the instrument? Change only what the evidence warrants. Keep the decisive comparison usable by the person making or implementing the choice.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

@@ -1,4 +1,4 @@
 interface:
   display_name: "Execute"
-  short_description: "Carry out the authorized change and verify the result"
-  default_prompt: "Use $execute to deliver this change and obtain evidence that distinguishes it from a superficially working fix."
+  short_description: "Make the whole change and check it in use"
+  default_prompt: "Use $execute to carry out the authorized change through its affected uses and verify the result and what must keep working."

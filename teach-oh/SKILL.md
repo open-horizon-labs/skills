@@ -1,24 +1,24 @@
 ---
 name: teach-oh
-description: Calibrate Open Horizons to a new or changing project when local priorities, trade-offs or decision rights are unclear.
+description: Calibrate Open Horizons to a project by discovering local priorities, boundaries, decision rights and exceptions.
 ---
 
 # /teach-oh
 
-What would a capable newcomer get wrong here, even after reading the docs? Learn how people make decisions in this project. Use `/learn` instead when a particular result changes what you believe.
+**Where would a capable newcomer make a reasonable choice that would be wrong here?** Find a recurring decision in actual work. What would a newcomer predict from the written instructions? What did people here choose when the trade-off became real?
 
-Look for answers before asking. Read the applicable project instructions, decisions and examples of recent work. Compare what the docs say with what the code, tests, CI and reviews actually do. Consult existing `.oh/` records or RNA/OH context when available. Distinguish a stated requirement from a habit you inferred.
+Inspect applicable guidance, decisions and relevant examples first. Compare stated practice with the work itself, reviews, tests and CI where relevant. Consult existing `.oh/` records or RNA/OH context when available. A pattern of behavior is a clue, not authority to overrule an instruction.
 
-Bring the owner a concrete choice the evidence leaves open. Whose outcome matters when priorities collide? When is a familiar shortcut unsafe, who may make an exception, and what would make them reconsider? Ask only what could change how you work here. These [contrasting examples](references/examples.md) show how a local judgment can change the advice.
+Change one circumstance that might flip the local choice. What would we protect at a cost, when would an exception be legitimate and who can grant it? If evidence doesn't settle a consequential judgment, bring the owner that concrete contrast and show how the answer would change your work. Skip questions the project already answers. See [contrasting examples](references/examples.md).
 
-If future sessions would benefit, propose exact, brief edits to the relevant project guidance, such as `AGENTS.md`. Keep the reason, scope and source close to the decision. Link to maintained details rather than copying them. If the guidance already works, leave it alone. Wait for explicit approval of the text and destination before the designated writer makes any change.
+Try the resulting advice on a neighboring task. Would it prevent the mistake without making ordinary work harder? If durable guidance would help, propose exact, brief text and a destination such as the relevant section of `AGENTS.md`. Keep scope, reason and source together; link maintained details. Leave adequate guidance alone. Only the designated writer may edit after explicit approval of text and destination.
 
-If the user also wants optional hooks or agents, consult [installation](references/install.md). Calibrating to a project does not authorize installation.
+For requested hooks or agents, see [installation](references/install.md). Calibration doesn't authorize installation.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->

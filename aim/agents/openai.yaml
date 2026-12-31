@@ -1,4 +1,4 @@
 interface:
   display_name: "Aim"
-  short_description: "Distinguish improvement from delivering the request"
-  default_prompt: "Use $aim to find what would count as a real improvement here and what could fool us."
+  short_description: "Recognize a real gain and who would feel it"
+  default_prompt: "Use $aim to show how we could meet the request yet miss the benefit. What would let us recognize a better result?"

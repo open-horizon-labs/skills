@@ -1,24 +1,26 @@
 ---
 name: compose
-description: Construct or choose a workable arrangement when you need a capability, several designs look plausible, or recurring patches suggest a different structure.
+description: Invent and choose arrangements that cover today's needs with few commitments while keeping worthwhile future choices open.
 ---
 
 # /compose
 
-Sketch how someone could obtain the result, starting with what is already available. For each responsibility, ask what has to be possible, not what component usually provides it. Where would the work actually happen, and who could change it?
+**How could we produce the result if the obvious centerpiece were unavailable?** Start with what already works, including doing nothing. Work back from a real use: just before it succeeds, what must be possible, for whom? Who or what can make that true? Work forward from what's on hand until the two accounts meet.
 
-Try taking something away. Can you still assemble the needed behavior? If not, is the missing ability essential or merely required by the way you arranged the others? Try a materially different arrangement by changing that assumption. Keep the present arrangement in contention when it works.
+Strip the names off the steps. Keep what each needs and what it makes possible. Could the same move, repeated or with different participants, do two apparently different jobs? Invent another route by moving a decision, reversing who comes to whom or feeding one result into another activity.
 
-Use a plausible change in circumstances as a design probe. What becomes possible by recombining what we already need? What would have to be rebuilt? Where would a newly independent part lose a guarantee? Now suppose the change never comes. Which costs, coordination or lost choices would we regret?
+Splice the routes. What did each side of the join silently count on the other to supply? Where can someone with the right information and authority keep that promise across every path? Could a different arrangement remove the need for the promise?
 
-Recommend a concrete form, not just a vocabulary of capabilities. Distinguish what to provide now, what must stay possible and what can wait for evidence. If a small commitment now avoids an irreversible loss later, explain why. Equally, say when rebuilding later is the better bargain.
+Take away a whole ability, not just its usual provider. Can you still produce the required cases, ordinary and demanding, by combining what remains? If not, is the missing ability needed for the result or only for this route? If so, did you simplify the work or just push it onto someone else?
 
-Name the assumption most likely to reverse the choice. What would reveal that the tempting shortcut is inadequate? Carry that discriminator into the work. When choosing from a shared proposal, preserve its dependencies and say which alternatives remain open. A recommendation alone authorizes nothing.
+What **else** could someone accomplish by recombining just what survived? Pick a useful possibility nobody requested. Walk from today's arrangement to that use. Which choice today, if any, would make the transition needlessly hard or impossible? Compare the cost of keeping it open even if never used with the cost of changing later.
+
+Recommend a concrete arrangement and show how it works. What earns a place now? What can we leave possible without building it? When is it cheaper to start over later? Give the observation that would favor the closest rival. Preserve dependencies of any shared choice; a recommendation doesn't select it.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
-## Shared practice
+## Working together
 
-Treat both your account of the situation and your proposed response as revisable. A sketch can teach you what the problem is before you commit to solving it. What fits here? What else could the same capabilities support? What must stay true when they interact? What would we pay for even if nothing changed? Pursue the question that could change the next decision, not a sequence of exercises.
+Use the questions as moves, not a script. Try one on the work yourself. Give the other person something they can correct: a case, a sketch, a choice that turns on a fact they might know. Ask only where their knowledge or judgment matters. When the way is clear, get on with the requested work.
 
-Leave the next person able to act on what changed. If a shared record is in use, its designated writer updates the affected claim, decision or relationship where it lives, with the evidence and any condition that would reopen it. Keep disagreement visible. Otherwise return the useful change directly. No phase report or new file is required.
+Keep observation, inference and imagination distinct. A possibility isn't evidence or permission. Respect scope, safety limits and decision rights. If a shared record is in use, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reasons to reconsider. Otherwise carry the discovery into the result. No extra report or file is needed.
 <!-- End shared practice. -->
