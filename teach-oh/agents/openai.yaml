@@ -1,4 +1,4 @@
 interface:
   display_name: "Teach Open Horizons"
-  short_description: "Discover choices that depend on local judgment"
-  default_prompt: "Use $teach-oh to find what a newcomer could reasonably get wrong here. Resolve what you can from the project and propose any guidance for my approval."
+  short_description: "Teach newcomers to choose a useful move here"
+  default_prompt: "Use $teach-oh to help a newcomer recognize when a different way of thinking would help here. Show it on real work and propose any lasting guidance for approval."

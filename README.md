@@ -51,7 +51,7 @@ If it's hard to see *what* to vary, pick the way into the problem that looks mos
 | `/ship` | A read-only delivery audit, or an explicitly authorized release verified at its destination. |
 | `/salvage` | A fresh starting point that keeps useful evidence and leaves everyone's work intact. |
 | `/distill` | A human decision about which lessons across sessions still belong in project guidance. |
-| `/teach-oh` | Local calibration around priorities, exceptions and who can decide. |
+| `/teach-oh` | Helping a newcomer recognize a consequential local choice and find a useful practice without prescribing a workflow. |
 
 ## What to carry forward
 
