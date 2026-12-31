@@ -25,6 +25,10 @@ afterEach(() => rmSync(cwd, { recursive: true, force: true }));
 test.each([
 	["Who should benefit from this change?", "aim"],
 	["What else could explain the delays?", "frame"],
+	["How did these facts come to be true?", "mechanism"],
+	["Who could have known enough to decide before closing?", "knowledge"],
+	["What different stories might this label hide?", "discrimination"],
+	["Help me reconstruct a hard call made last week.", "practice"],
 	["Which constraints are linked, and what can we vary independently?", "vary"],
 	["What is the smallest set of primitives that covers these cases?", "compose"],
 	["How would this play out if every team adopted it?", "simulate"],
@@ -50,6 +54,18 @@ test("neither old records nor an ambiguous request choose a skill", async () => 
 		expect(await request(prompt)).toBeUndefined();
 	}
 	expect((await request("Who should benefit?"))?.message.content).toContain("/aim");
+});
+
+test("the topic alone or competing ways into a decision don't pick a discovery skill", async () => {
+	for (const prompt of [
+		"Fix the locking mechanism.",
+		"Search the knowledge base for practice materials.",
+		"Review the discrimination policy.",
+		"Reconstruct that hard call. Who knew what when?",
+		"Use /practice to reconstruct the difficult decision.",
+	]) {
+		expect(await request(prompt)).toBeUndefined();
+	}
 });
 
 test("explicit commands, negated requests and code samples do not get hints", async () => {

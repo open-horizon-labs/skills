@@ -20,12 +20,16 @@ From a checkout of this revision, load the folder you want with an Agent Skills 
 
 Give a skill the actual work and the point of uncertainty. For example: “`/simulate` Two classes take this tour ten minutes apart. Use the attached guide. Where could the first class spoil the mystery for the second?” You don't need a project setup, an earlier skill or a special output format.
 
-## Nine operations
+## Thirteen operations
 
 | Try | When you want to know… |
 |---|---|
 | `/aim` | Could we deliver exactly what's requested and still leave someone no better off? |
 | `/frame` | What else might explain this if we followed a different part of the story? |
+| `/mechanism` | How did these facts come to be true? What could change one without touching the other? |
+| `/knowledge` | Who could know enough to decide, and when would it still make a difference? |
+| `/discrimination` | What different stories go by the same name here? Would we act differently? |
+| `/practice` | What did someone notice in a hard call that the usual explanation leaves out? |
 | `/vary` | Which differences change the answer? Which things must stay related even if we rearrange them? |
 | `/compose` | What's the least we need to provide, and what else would that let us do? |
 | `/simulate` | What happens next, once people notice, respond and try again? |
@@ -35,6 +39,8 @@ Give a skill the actual work and the point of uncertainty. For example: “`/sim
 | `/learn` | Knowing what happened, what could we recognize in time to choose differently next time? |
 
 Use one, or let a discovery in one change the work in another. Reversing the walk with `/vary` exposed a relationship. `/compose` moved responsibility for the reveal from the route to the teacher. `/simulate` could send us back to `/aim`: does it matter that children guess correctly, or that they can make a case from what they saw? There's no prescribed order.
+
+If it's hard to see *what* to vary, pick the way into the problem that looks most promising. For instance, `/practice` could recover the moment a teacher decided to open the letter early. `/knowledge` could instead ask what the teacher can see in the room that a guide written last year couldn't anticipate. Try what you learn against another class. Neither move requires the other.
 
 ## Six protocols
 
