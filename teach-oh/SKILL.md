@@ -5,19 +5,15 @@ description: Teach agents the intent of Open Horizons and how to use the skills 
 
 # /teach-oh
 
-**What does a capable agent need to understand about how to use Open Horizons here — without being told what to think?**
+**How should a capable agent use Open Horizons on this project?** Inspect existing project guidance to separate genuine obligations and decision rights from unwritten habit. Write a brief orientation that explains how these skills work here so the agent can choose when to reach for them.
 
-Inspect the project's existing guidance to separate genuine obligations and decision rights from unwritten habit. Then write a brief orientation explaining the **intent** of the installed skills so a capable agent can judge for itself when to use them:
+Open Horizons skills are counterfactual tests to run on your own assumptions, framing and draft commitments. Open or reopen a skill whenever a turn binds someone else, a late constraint changes what a design must carry, or a check surprises you—turning an approved proposal into final instructions, a schema or code still warrants testing assumptions and self-imposed rules. Skip skills on routine work where no decision is at stake. Once a skill is open, pick the question that could overturn your draft, work it through on your own work, and carry the difference straight into the result.
 
-- **What the skills are for:** counterfactual tests to run on your own assumptions, framing and draft commitments — not a catalog to read up front or a checklist of project answers.
-- **When to reach for them — including mid-work:** open or reopen a skill whenever a turn is about to bind someone else, new constraints alter what a design has to carry, or a check surprises you. Moving from an approved proposal to final instructions, a schema or code is still a moment to test assumptions and self-imposed rules, not purely execution. Skip skills on routine work where no decision is at stake.
-- **How to use a skill once opened:** pick the question that could overturn your current draft, actually run its test on your own work before answering, and return the consequential difference rather than the exercise.
+Keep the orientation grounded in real project obligations and decision rights. Cut skill catalogs, prescribed phase orders, and "if X, check Y" scripts built from solved local cases; those checklists anchor agents on yesterday's examples and narrow what they notice on new work.
 
-Never dump the skill list, prescribe a phase order, or hardcode solved project examples into "if X, ask Y" scripts — local checklists anchor agents on yesterday's cases and narrow what they notice on new ones.
+Test your draft addition on three different turns: a routine edit that skips skills, a late constraint change after approval, and an unfamiliar failure mode. Ask the owner only about a consequential obligation or boundary the project itself leaves unsettled.
 
-Test the proposed addition against a different kind of turn, confirming an agent would skip skills on routine work, revisit framing when late constraints appear, and choose its own entry point. Ask the owner only about a consequential obligation or boundary the project itself doesn't settle.
-
-Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing agents needs separate authorization.
+Leave adequate guidance alone. Otherwise propose the exact brief addition to `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing agents needs separate authorization.
 
 ## JIT References
 

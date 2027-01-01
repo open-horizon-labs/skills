@@ -9,9 +9,7 @@ description: Review the actual change against the request, including guarantees 
 
 Trace consequences past where verification stopped to spot upstream success masking downstream failure. If a claim rests on a comparison, audit the comparison itself.
 
-## Test your own rules
-
-Take a rule in what you're about to hand off that would make someone commit early. Hold the promise to the person fixed. Try to fulfill it two different ways, one your rule would forbid. What would that person actually lose? Now keep the work the same and change only what that person was promised. When does the rule become necessary?
+**Question any early commitment—including your own.** Hold the promise to the person fixed and try fulfilling it two ways, one the rule forbids: what would they actually lose? Now hold the work fixed and change only the promise: when does the rule become necessary?
 
 Don't turn a hypothetical hazard into a new requirement without evidence.
 
