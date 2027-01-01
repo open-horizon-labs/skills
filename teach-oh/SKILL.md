@@ -18,7 +18,7 @@ Gathers project context and writes it to AGENTS.md. Run when starting on a proje
 ## JIT References
 
 - Load [references/examples.md](references/examples.md) only when the user asks what AGENTS.md output should look like.
-- Load [references/install.md](references/install.md) only after AGENTS.md context is drafted and the user wants optional OMP or Claude Code hooks/agents.
+- Load [references/install.md](references/install.md) only after AGENTS.md context is drafted and the user wants optional OMP or Claude Code agents.
 - If RNA setup is needed, use `/setup`; do not inline install commands here.
 
 ## The Process
