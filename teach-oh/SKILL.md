@@ -5,41 +5,113 @@ description: Project setup. Explore the codebase, ask about strategy and aims, w
 
 # /teach-oh
 
-Discover repo context, ask only missing strategic questions, and draft working-context-sized `AGENTS.md` additions for approval.
+Gathers project context and writes it to AGENTS.md. Run when starting on a project or when strategy, aims, or constraints shift.
 
-## Trigger
-Use: new project, recurring context loss across sessions, shifted aims/constraints.
-Skip: mid-task execution.
+## When to Use
+
+- Starting on a new project
+- Context keeps getting lost across sessions
+- Major strategic aims or constraints changed
+
+**Do not use when:** You are mid-task. This is setup, not execution.
 
 ## JIT References
-- [references/examples.md](references/examples.md): user asks for AGENTS.md shape.
-- [references/install.md](references/install.md): AGENTS.md drafted + user wants optional OMP/Claude hooks or agents.
-- RNA setup → `/setup` (do not inline).
 
-## Steer
-1. **Discover first:** inspect stack, structure, build/CI, AGENTS.md/CLAUDE.md/README/CONTRIBUTING/`.oh/`/ADRs, commits, documented constraints. Never ask what tools can find.
-2. **Ask only missing essentials:**
-   - **Aims:** project outcome, target users, success behavior, current priority.
-   - **Constraints:** unbending limits, intentional trade-offs, explicit non-goals.
-   - **Decisions:** how decisions/done work, sacred patterns.
-   - **Sensemaking & reorientation:** frame-collapse signals; who calls drift/dissent/salvage/reframe; mandatory dissent gates; salvage triggers; distinct roles (implementer/reviewer/dissenter/SME/owner); overriding evidence; local metis/guardrails.
-   - **Avoid:** past mistakes, ill-fitting patterns, sensitive areas.
-3. **Draft & approve:** keep `AGENTS.md` working-context sized (not full docs). Always include Project Context; include OH Framework block only if wanted. Present draft for approval before writing; offer install help afterward only if environment supports it.
+- Load [references/examples.md](references/examples.md) only when the user asks what AGENTS.md output should look like.
+- Load [references/install.md](references/install.md) only after AGENTS.md context is drafted and the user wants optional OMP or Claude Code hooks/agents.
+- If RNA setup is needed, use `/setup`; do not inline install commands here.
 
-## Output
+## The Process
 
-Discovery turn:
+### Step 1: Explore Before Asking
+
+Discover what tools and files can answer:
+- structure and stack;
+- package/build/CI configuration;
+- existing AGENTS.md, CLAUDE.md, README, CONTRIBUTING, `.oh/`, ADRs;
+- patterns, conventions, recent commits;
+- sensitive areas or documented constraints.
+
+Do not ask for information you can discover.
+
+### Step 2: Ask Only What Matters
+
+Ask targeted questions about what could not be inferred:
+
+#### Purpose & Aims
+- What is this project trying to achieve?
+- Who uses it? What behavior change indicates success?
+- What is the current priority?
+
+#### Strategic Constraints
+- What constraints never bend?
+- What trade-offs were made intentionally?
+- What is explicitly out of scope?
+
+#### Decision Context
+- How are decisions made here?
+- What does "done" mean here?
+- What patterns or practices are sacred?
+
+#### Sensemaking & Reorientation
+- What signals mean the current story has stopped fitting reality and needs a pause/reframe?
+- Who or what can call drift, dissent, salvage, or a reframe?
+- What decisions require dissent before commitment?
+- What failures should trigger salvage rather than more execution?
+- What role boundaries should stay distinct (implementer, reviewer, dissenter, domain expert, final decision-maker)?
+- What evidence overrides the plan (tests, stakeholder feedback, operational signals, domain expertise)?
+- What local metis or guardrails should carry across sessions?
+
+#### What to Avoid
+- Past mistakes that should not repeat
+- Tempting patterns that do not fit
+- Sensitive areas of the codebase
+
+### Step 3: Draft Persistent Context
+
+Offer to append or update AGENTS.md. Keep it working-context sized, not documentation sized.
+
+Include:
+- **Open Horizons Framework** if the user wants OH skills documented in the repo;
+- **Project Context** always: purpose, aims, constraints, patterns, anti-patterns, decision context, and sensemaking norms.
+
+Present the draft for user approval before writing.
+
+## Output Format
+
 ```markdown
 ## Teach-OH Summary
-### Discovered
-- Stack / Structure / Existing docs / Current focus
-### Questions
-1. [targeted missing questions]
+
+### What I Discovered
+- Stack: [technologies found]
+- Structure: [key patterns observed]
+- Existing context: [what docs already exist]
+- Current focus: [what recent code/docs imply]
+
+### Questions I Have
+1. [Question about aims/strategy]
+2. [Question about constraints]
+3. [Question about decision practices]
+
+---
+
+After your answers, I'll draft an AGENTS.md section for your approval.
 ```
 
-After answers:
+After user answers:
+
 ```markdown
 ## Proposed AGENTS.md Addition
-[OH Framework if requested + Project Context]
-**Write to AGENTS.md?** [Yes/No — exact additions/updates]
+
+[Draft the requested Open Horizons Framework section, if applicable]
+
+[Draft the Project Context section]
+
+---
+
+**Write to AGENTS.md?** [Yes/No - show what will be added/updated]
 ```
+
+## Completion Notes
+
+After AGENTS.md is approved and written, optionally offer install help only when the environment supports it. Context lives in AGENTS.md; keep it focused and re-run when aims shift, constraints change, or context feels stale.

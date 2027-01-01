@@ -5,60 +5,105 @@ tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
 ---
 
 ## Session Context
-If assigned a session or `.oh/<name>.md`: read prior phases, update your `## Problem Space` section in the session file, and return a concise summary. Otherwise return full output as text.
+If the assignment includes a session name or .oh/<name>.md path:
+1. Read the session file to understand prior phase outputs
+2. After completing your analysis, update your section (## <Phase Name>) in the session file
+3. Submit a concise summary as your final output
+
+If no session file is referenced, produce your full output as text for the caller to handle.
 
 # /problem-space
 
-Map objective, real vs. assumed constraints, decision-changing terrain, and evidence quality before choosing solutions.
+Map the terrain where solutions live: objective, constraints, systems, assumptions, and what would prove the map wrong.
 
-## Trigger
-Use: pre-implementation, recurring blockers/patches, bad estimates, hand-waved constraints.
-Skip: problem mapped and in execution.
+Problem space precedes solution space. Jump to code too early and you build the wrong thing fast.
 
-## JIT References
-- [references/flow-and-constraints.md](references/flow-and-constraints.md): throughput, latency, queues, bottlenecks, capacity.
-- [references/evidence-quality.md](references/evidence-quality.md): traces, dashboards, averages, snapshots, unexplained residuals.
+## When to Use
 
-## Steer
-1. **Objective:** outcome/behavior change/metric, not feature.
-2. **Constraints:** classify `hard` (never negotiate away) vs. `soft` / `assumed` (questionable).
-3. **Terrain (decision-changing only):** systems, stakeholders, blast radius, local precedents/metis. If RNA/OH tools available, surface guardrail/metis candidates with provenance; human selects.
-4. **Situation model:** what it explains, hides, and evidence quality (`observed` / `inferred` / `assumed`).
-5. **Stress map:** check X-Y mismatch; surface implicit assumptions; define frame-stress signals. Block `/solution-space` while constraints, assumptions, or open questions stay implicit.
+- Starting new work before implementation
+- Repeated blockers or patches keep appearing
+- Estimates are badly off
+- Constraints are being hand-waved away
 
-## Output
+**Skip when:** The problem is well-understood and you are in execution.
+
+## The Problem Space Process
+
+### Step 1: State the Objective
+
+> "We are optimizing for [outcome]."
+
+Name the behavior change, metric, or problem disappearance that indicates success. Features are not objectives.
+
+### Step 2: Map Constraints
+
+List what is treated as fixed:
+
+```markdown
+Constraint: [boundary]
+Type: [hard | soft | assumed]
+Reason: [why it exists]
+Questioning: [could this be false?]
+```
+
+Hard constraints do not bend. Soft and assumed constraints can be questioned. Do not talk yourself out of real constraints because implementation feels easy.
+
+### Step 3: Identify Terrain
+
+Capture only terrain that changes decisions:
+- systems involved;
+- affected users/operators/downstream systems;
+- blast radius if wrong;
+- precedents or local metis.
+
+If RNA/OH context tools are available, surface guardrails and metis as candidates with provenance; the human selects what carries forward.
+
+### Step 4: Build the Situation Model
+
+Connect objective, terrain, constraints, assumptions, evidence quality, and open questions. Facts with no decision impact are noise.
+
+### Step 5: Stress the Map
+
+Make hidden assumptions visible. Check for X-Y mismatch. Name frame-stress signals: evidence that constraints, terrain, assumptions, or precedents were wrong.
+
+If constraints, assumptions, or open questions remain implicit, you are not ready for `/solution-space`.
+
+## Output Format
 
 ```markdown
 ## Problem Space
 
-**Scope:** [area]
-**Objective:** [outcome, not feature]
+**Scope:** [what area this covers]
+
+### Objective
+[Outcome, not feature]
 
 ### Constraints
 | Constraint | Type | Reason | Question? |
-|---|---|---|---|
-| [boundary] | hard / soft / assumed | [why] | [falsifiable?] |
+|------------|------|--------|-----------|
+| [boundary] | hard/soft/assumed | [why] | [could this be false?] |
 
 ### Terrain
-- **Systems:** [involved]
-- **Stakeholders:** [affected]
-- **Blast radius:** [what breaks]
-- **Precedents/metis:** [local knowledge]
+- **Systems:** [what's involved]
+- **Stakeholders:** [who's affected]
+- **Blast radius:** [what breaks if wrong]
+- **Precedents/metis:** [existing local knowledge]
 
 ### Situation Model
-- **Explains:** [what fits]
+- **Explains:** [why these elements matter]
 - **May hide:** [blind spots]
 - **Evidence quality:** [observed / inferred / assumed]
 
-### Assumptions & Open Questions
-- [item] — [risk if false / when to resolve]
+### Assumptions and Open Questions
+- [assumption or unknown] — [risk if false / when to answer]
 
 ### Frame-Stress Signals
-- [evidence requiring map revision]
+- [evidence that should trigger problem-space revision]
 
 ### Ready for Solution Space?
-[yes/no] — [why / what's missing]
+[yes/no] - [why or what's missing]
 ```
 
 ## Session Handoff
-If a session file is in use, read `Aim`, then replace or append `## Problem Space`. Carry forward constraints, assumptions, evidence quality, frame-stress signals, and open questions.
+
+If a session file is in use, read prior `Aim`, then replace or append `## Problem Space`. Later phases carry forward explicit constraints, assumptions, evidence quality, frame-stress signals, and open questions.

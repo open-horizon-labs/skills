@@ -1,24 +1,47 @@
 # Teach-OH Examples
 
-Trigger: user asks what AGENTS.md output looks like.
+Load only when the user asks what AGENTS.md output should look like.
+
+## Minimal AGENTS.md Shape
 
 ```markdown
 # Open Horizons Framework
-Sequence: `aim → problem-space → [problem-weave] → problem-statement → solution-space → execute → ship`
-Entry: unclear why → `/aim`; recurring blockers → `/problem-space`; forced solutions → `/problem-statement`; pre-code → `/solution-space`; drifting/reversing → `/salvage`
-Reflection: `/review`, `/dissent`, `/salvage`, `/distill`
+
+**The shift:** Action is cheap. Knowing what to do is scarce.
+
+**The sequence:** aim → problem-space → optional problem-weave → problem-statement → solution-space → execute → ship
+
+**Where to start:**
+- Can't explain why you're building this → `/aim`
+- Keep hitting the same blockers → `/problem-space`
+- Solutions feel forced → `/problem-statement`
+- About to start coding → `/solution-space`
+- Work is drifting or reversing → `/salvage`
+
+**Reflection skills:** `/review`, `/dissent`, `/salvage`, `/distill`
 
 ---
+
 # Project Context
+
 ## Purpose
-[what + why]
+[What this project does and why it matters]
+
 ## Current Aims
-[active goals + success signals]
+[Active goals and success signals]
+
 ## Key Constraints
-- [constraint]: [why]
-## Patterns / Anti-Patterns
-- Follow: [pattern + when]
-- Avoid: [anti-pattern + harm]
-## Decision Context & Sensemaking Norms
-[how decisions/done work; drift/reframe/dissent/salvage/metis triggers]
+- [Constraint]: [why it exists]
+
+## Patterns to Follow
+- [Pattern]: [when/why to use it]
+
+## Anti-Patterns to Avoid
+- [Anti-pattern]: [why it is harmful here]
+
+## Decision Context
+[How decisions are made and what done means]
+
+## Sensemaking Norms
+[How the project detects drift, reframes, escalates dissent, salvages learning, and preserves metis]
 ```
