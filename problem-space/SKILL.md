@@ -11,7 +11,11 @@ Can't see what to vary? Change how a fact became true. At a handoff, use only wh
 
 Where two factors always move together, vary only one and see if the decision follows. Swap parts between arrangements that each work: if every part passes yet the whole fails, name the broken relation and how long it must hold.
 
-Take a rule in your own proposal that would make someone commit early. Hold the promise to the person fixed. Try to fulfill it two different ways, one your rule would forbid. What would that person actually lose? Now keep the work the same and change only what that person was promised. When does the rule become necessary? Trace any restriction to its source and owner before keeping or dropping it; a cheaper arrangement doesn't cancel a real obligation.
+## Test your own rules
+
+Take a rule in what you're about to hand off that would make someone commit early. Hold the promise to the person fixed. Try to fulfill it two different ways, one your rule would forbid. What would that person actually lose? Now keep the work the same and change only what that person was promised. When does the rule become necessary?
+
+Trace any restriction to its source and owner before keeping or dropping it; a cheaper arrangement doesn't cancel a real obligation.
 
 Keep the distinctions that change the work. If nobody can tell two cases apart in time, can we make one move that works for both?
 

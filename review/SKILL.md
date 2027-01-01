@@ -9,7 +9,11 @@ description: Review the actual change against the request, including guarantees 
 
 Trace consequences past where verification stopped to spot upstream success masking downstream failure. If a claim rests on a comparison, audit the comparison itself.
 
-Take a rule in the work — including your own — that makes someone commit early or refuses a case. Hold the promise to the person fixed. Try to fulfill it two different ways, one the rule would forbid: what would that person actually lose? Now keep the work the same and change only what that person was promised: when does the rule become necessary? Don't turn a hypothetical hazard into a new requirement without evidence.
+## Test your own rules
+
+Take a rule in what you're about to hand off that would make someone commit early. Hold the promise to the person fixed. Try to fulfill it two different ways, one your rule would forbid. What would that person actually lose? Now keep the work the same and change only what that person was promised. When does the rule become necessary?
+
+Don't turn a hypothetical hazard into a new requirement without evidence.
 
 Run a focused check where permitted and test any proposed fix against a case that already works. Lead with the finding that changes the decision, its location and the smallest sufficient correction, separating demonstrated failures, live objections and limits of inspection. Say when nothing warrants changing. Review authorizes no edits, publication or experiments on people.
 
