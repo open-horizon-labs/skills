@@ -1,4 +1,4 @@
 interface:
   display_name: "Teach Open Horizons"
-  short_description: "Teach newcomers to choose a useful move here"
-  default_prompt: "Use $teach-oh to help a newcomer recognize when a different way of thinking would help here. Show it on real work and propose any lasting guidance for approval."
+  short_description: "Explain the intent of Open Horizons for this project"
+  default_prompt: "Use $teach-oh to explain the intent of Open Horizons for this project without prescribing a workflow or local checklists. Propose any lasting guidance for approval."

@@ -1,5 +1,5 @@
-# When the guidance is true but doesn't help the next agent choose
+# When guidance sounds specific but narrows what the agent notices
 
-Take a consequential project decision, hide the answer, and compare what a capable agent would infer on that turn against what the owner paid to protect; isolate the smallest missing cue.
+Read your draft orientation as if the next task looks nothing like the examples already in the repository. Cut any rule, question or "if X, check Y" prompt that replays a solved local case or points at only one skill.
 
-Vary the condition that justified the choice to verify the agent can spot when to choose differently, and check later decisions that narrowed or superseded old precedents. Test the cue, question and skill pointer on a routine case, an alternate route and a revision; cut anything that merely enforces repeating the original route.
+Check three turns against the remaining text: a routine edit that should skip skills, a late handoff or constraint change after a proposal was already approved (where framing or rule-testing still matters), and an unfamiliar failure mode. Keep only what explains the intent of the skills, how to run one on your own draft, and real local boundaries the agent could not infer on its own.
