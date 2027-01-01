@@ -5,11 +5,11 @@ description: Teach agents when Open Horizons can help on this project, grounded 
 
 # /teach-oh
 
-**Where would a capable agent make a reasonable choice that fails here?** Compare current guidance against a consequential local decision in code, reviews, tests or OH records—separating genuine obligations from habit and checking whether the owner later reversed it.
+**Where would a capable agent make a reasonable choice that fails here?** Compare current guidance against a consequential local decision in code, reviews, tests or OH records, separating genuine obligations from habit and checking whether the owner later reversed it.
 
 Teach the cue recognizable before the agent knows the answer, the question that shifts its next move, and the relevant installed skill plus how to open it. Never dump the catalog or prescribe a pipeline: a failed check can reframe the problem, a finished design can reveal self-imposed limits, and routine work needs none of this.
 
-[Test the guidance on a different decision](references/calibration.md)—confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
+[Test the guidance on a different decision](references/calibration.md), confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
 
 Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; [installing hooks or agents](references/install.md) needs separate authorization.
 
@@ -18,5 +18,5 @@ Leave adequate guidance alone. Otherwise propose the exact brief addition to the
 
 Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

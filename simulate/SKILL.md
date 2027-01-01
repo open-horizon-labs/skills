@@ -5,18 +5,20 @@ description: Play out a situation or proposal to discover what becomes possible 
 
 # /simulate
 
-**Can every part play out without a narrator steering them?** Start from a real moment—or a plausible one labeled as such—[giving each actor only what they can know, do and decide then](references/distributed-knowledge.md). Step move by move: what changed in the world, in each actor's belief, and in what becomes possible next?
+**Does this still work if you stop helping it along?** Start at a real decision or label the hypothetical. [Give each participant only what they can know and do then.](references/distributed-knowledge.md) After a move, what changed? Who knows it? What can they do now?
 
-Trace a promise from commitment to reliance, [zooming in until concrete mechanisms enforce it](references/changing-resolution.md). Interrupt mid-flight to see what survives, goes stale or cannot be recalled, and whether another event order produces the same apparent state yet demands a different move. Try letting every part obey its local spec while the whole fails; find the first divergence and who, at the last preventable moment, could both tell and act.
+Follow a promise to the point where someone relies on it. [What enforces it there?](references/changing-resolution.md) Interrupt the work. Change the order. Can every part do its job and the whole still fail? Who could have told in time to prevent it?
 
-Let actors adapt across rounds, crowds or seasons, carrying left-behind state forward to expose [accumulation, depletion or feedback](references/feedback-and-emergence.md); sweep uncertain quantities to locate where the outcome flips, then zoom in on that interaction. Also play **toward** an unrequested good surprise: walk move by move from today's pieces, rearranging who acts or when if a step needs magic, and verify the original case still holds.
+[Let everyone adapt.](references/feedback-and-emergence.md) Carry what they leave behind into the next round. How far would an uncertain quantity have to move to reverse the outcome? Can it get there?
 
-Bring the decisive turn back to the design—what simplifies, what invariant must hold across paths, or which assumption dies—replay both sides of the distinction, and return the testable prediction rather than treating the walkthrough as proof.
+Try getting a second useful result from the same pieces. Where do you have to intervene? Change who acts or when. Does the original case still work?
+
+Replay both sides of the difference that mattered. What can we leave out? What has to hold? Say what we'd expect to observe. The walkthrough isn't proof.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
 
 Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place—preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
 <!-- End shared practice. -->

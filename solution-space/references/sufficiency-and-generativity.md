@@ -1,5 +1,5 @@
 # When a simpler design might close off useful work
 
-Subtract one responsibility until the first required case breaks, determine whether the outcome or only this arrangement needed it, and try recombining survivors without pushing cost onto users.
+Try a use nobody asked for. Find the first step that would require a redesign, a new promise or a special exemption. Which choice made it expensive?
 
-Push the minimal working set toward a useful unrequested purpose; locate the first step demanding a redesign, new promise or exemption, and trace which of our choices built that wall. An adjacent use stress-tests the design—it doesn't earn a backlog slot by default.
+Change just that choice. Can the same pieces now do both jobs without adding work to the original case? Use the second case to judge the design. It isn't a requirement.

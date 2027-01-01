@@ -1,5 +1,5 @@
 # When you can't see what to vary
 
-Hold a key fact true while changing how it became true; where the two histories first diverge in valid next moves is a lost dimension.
+Find two ways to arrive at the same fact. Where would you make a different call? What did the description leave out?
 
-For facts that always co-occur, trace each to its originating event—one cause with two effects, or two causes that merely coincided? Perturb one cause and let effects propagate without manual patching, keeping only distinctions that alter the decision.
+When two facts always agree, trace each to the event that made it true. One cause with two effects, or two causes that happened to coincide? Change one cause. Let the consequences play out without fixing them by hand.

@@ -1,5 +1,5 @@
 # When a box in the design is doing all the work
 
-Replace the trusted verb with actual reads, writes and decisions. Interrupt after the final check and before the effect; mutate target or payload independently of permission to see what concretely binds effect to authorization.
+Replace the verb you're relying on with the reads, writes and decisions that implement it. Between the last check and the effect, change the target or payload. What binds the action taken to the action approved?
 
-Now let the effect land and drop the acknowledgment: on retry, what separates "never happened" from "already happened"? Authority to act doesn't authorize repeating it—locate the evidence or risk owner before recommending retry.
+Let the action succeed and lose the acknowledgment. What could the next attempt observe that distinguishes success from no effect? Approval doesn't settle whether a retry is safe. If you can't tell, who owns that risk?
