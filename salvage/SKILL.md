@@ -7,11 +7,17 @@ description: Rescue useful work and evidence when fixes reverse, the goal drifts
 
 **If we inherited the situation without the approach, what would we keep?** Pause the drifting work and leave everything intact. If live actions may have touched people, shared state or data, surface the exposure, unknowns and who can authorize recovery before doing anything else.
 
-Set the original need beside what recent edits actually chased, then trace back to the last still-justifiable choice: did a new fact, a changed mandate or our own remedy pull us off course? Strip away the approach to find which observations still constrain a fresh attempt. Strip away the explanation to find what in the actual work remains usable or verifiable, separating paths refuted by evidence from paths untried. Use [extraction](references/extraction.md) when useful pieces are tangled.
+Set the original need beside what recent edits actually chased, then trace back to the last still-justifiable choice: did a new fact, a changed mandate or our own remedy pull us off course? Strip away the approach to find which observations still constrain a fresh attempt. Strip away the explanation to find what in the actual work remains usable or verifiable, separating paths refuted by evidence from paths untried. Use extraction when useful pieces are tangled.
 
 Separate your changes from prior, concurrent and unattributed work; a restart grants no permission to reset, stash, overwrite or discard anything.
 
 Identify the safe next move someone with zero sunk cost would choose (resume, pivot or stop), giving the next person a clean starting point and the exact observation or decision needed to reopen blocked work. Mandate changes require owner agreement; if the work is sound and only expectations shifted, update the expectation.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [extraction.md](references/extraction.md) — Restarting could lose evidence or repeat a live action.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

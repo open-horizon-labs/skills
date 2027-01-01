@@ -7,11 +7,17 @@ description: Review the actual change against the request, including guarantees 
 
 **What passes our check yet lets someone down? What keeps the promise yet fails our check?** Recover the promise independently of the author's rationale and test both questions against the actual work, including your own last revision.
 
-Trace consequences past where verification stopped to spot upstream success masking downstream failure. If a claim rests on a comparison, [audit the comparison itself](references/experimental-rigor.md).
+Trace consequences past where verification stopped to spot upstream success masking downstream failure. If a claim rests on a comparison, audit the comparison itself.
 
 Take a refusal, mandatory step or early commitment, hold its beneficiary's interest fixed, and remove just that restriction to find either the nearest legitimate case it blocks or the concrete failure it prevents. Don't turn a hypothetical hazard into a new requirement without evidence.
 
 Run a focused check where permitted and test any proposed fix against a case that already works. Lead with the finding that changes the decision, its location and the smallest sufficient correction, separating demonstrated failures, live objections and limits of inspection. Say when nothing warrants changing. Review authorizes no edits, publication or experiments on people.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [experimental-rigor.md](references/experimental-rigor.md) — You're reviewing a claim that one approach outperformed another.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

@@ -9,9 +9,15 @@ description: Seek independent contrary evidence when a consequential choice feel
 
 Steelman the choice in its advocate's terms, then pull out the single piece of evidence doing the most work. Build the strongest rival account of what remains that favors a different action, and test whether it also explains the piece you pulled.
 
-Look where the accounts predict different traces, especially exits, unfinished attempts or downstream costs. For a persuasive number, [audit the instrument](references/evidence.md); for an analogy, test where the parallel breaks down.
+Look where the accounts predict different traces, especially exits, unfinished attempts or downstream costs. For a persuasive number, audit the instrument; for an analogy, test where the parallel breaks down.
 
 Grant the promised effect in full: how could we still regret it if someone games the new incentives or needs an option we gave up? Judge against waiting and the strongest rival, never a riskless baseline. Rebuild the recommendation from what survived: how much confidence changed, what commitment the evidence supports, and any live objection with its evidence or owner-reserved judgment. Don't manufacture a split verdict.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [evidence.md](references/evidence.md) — Several accounts rely on the same result or measurement.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

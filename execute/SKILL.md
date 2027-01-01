@@ -9,9 +9,16 @@ description: Carry an authorized change through its real uses, from a routine fi
 
 For work with reach, trace that use back to what controls it and forward to every other path sharing that fact. Make the smallest complete change at the source and across affected uses so neither the old result leaks nor a legitimate use breaks, leaving unrelated work untouched.
 
-Honor agreed constraints, dependencies, objections and stop conditions; resolve prerequisites before relying on them. Check [whether a local limit came from the owner or our implementation](references/drift-boundaries.md), and stop at any boundary that alters the deal or mandate. When a check surprises you, locate the first divergence and fix at the level that failed (execution, mechanism or prediction) instead of compensating downstream.
+Honor agreed constraints, dependencies, objections and stop conditions; resolve prerequisites before relying on them. Check whether a local limit came from the owner or our implementation, and stop at any boundary that alters the deal or mandate. When a check surprises you, locate the first divergence and fix at the level that failed (execution, mechanism or prediction) instead of compensating downstream.
 
-Verify each commitment, including what must keep working, with evidence that would expose the tempting incomplete fix; if a check passes both, [find the observation that separates them](references/reality-contact.md) instead of lowering the bar. Release requires explicit authority for the artifact, destination and scope, required gates and target verification (use `/ship` when available). Report what changed, what you observed and what remains unchecked or undecided.
+Verify each commitment, including what must keep working, with evidence that would expose the tempting incomplete fix; if a check passes both, find the observation that separates them instead of lowering the bar. Release requires explicit authority for the artifact, destination and scope, required gates and target verification (use `/ship` when available). Report what changed, what you observed and what remains unchecked or undecided.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [drift-boundaries.md](references/drift-boundaries.md) — A fix may change the agreement or exceed your authority.
+- [reality-contact.md](references/reality-contact.md) — The obvious check could pass an incomplete fix.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

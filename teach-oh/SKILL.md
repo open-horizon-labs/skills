@@ -9,9 +9,16 @@ description: Teach agents when Open Horizons can help on this project, grounded 
 
 Teach the cue recognizable before the agent knows the answer, the question that shifts its next move, and the relevant installed skill plus how to open it. Never dump the catalog or prescribe a pipeline: a failed check can reframe the problem, a finished design can reveal self-imposed limits, and routine work needs none of this.
 
-[Test the guidance on a different decision](references/calibration.md), confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
+Test the guidance on a different decision, confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
 
-Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; [installing hooks or agents](references/install.md) needs separate authorization.
+Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing hooks or agents needs separate authorization.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [calibration.md](references/calibration.md) — You're testing whether guidance helps a newcomer choose for themselves.
+- [install.md](references/install.md) — The user asks for a project integration.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

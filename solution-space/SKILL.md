@@ -7,13 +7,21 @@ description: Explore different arrangements, find the least that meets the need 
 
 **How would we get the result without the part everyone assumes we'll build?** Work back from the moment of use. What has to be possible then? Work forward from what we can already do. We may not need to build anything.
 
-[Set the component names aside.](references/capability-decomposition.md) Can one capability do two jobs? Can someone use a result we already produce? At the join, what does each side count on the other to do? Who knows enough and has the authority to keep that promise? Can we avoid needing it?
+Set the component names aside. Can one capability do two jobs? Can someone use a result we already produce? At the join, what does each side count on the other to do? Who knows enough and has the authority to keep that promise? Can we avoid needing it?
 
 Remove a capability. If a hard case breaks, does the outcome require it or just this design? If nothing breaks, check who picked up the work.
 
-[What else can we do with what's left?](references/sufficiency-and-generativity.md) Which of our choices would prevent it? Compare [what we'd pay if we never used the option](references/commitment-and-reversibility.md) with what we'd have to replace later.
+What else can we do with what's left? Which of our choices would prevent it? Compare what we'd pay if we never used the option with what we'd have to replace later.
 
 Recommend what to build now, leave open or replace later. Which decisions depend on one another? What observation would favor the closest alternative? Leave the choice to its owner.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [capability-decomposition.md](references/capability-decomposition.md) — You're dividing responsibilities or every alternative has the same parts.
+- [sufficiency-and-generativity.md](references/sufficiency-and-generativity.md) — You're deciding how much to keep or what a simpler design would rule out.
+- [commitment-and-reversibility.md](references/commitment-and-reversibility.md) — A choice costs something to keep open or would be expensive to undo.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together

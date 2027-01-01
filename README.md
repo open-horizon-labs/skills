@@ -6,7 +6,7 @@ Use these skills on the work in front of you, including your own last answer. Pi
 
 From a trusted checkout, load the folders you want with an Agent Skills client. For example, `npx skills add . -a claude-code --skill problem-space` installs a project skill. To try one in OMP without changing your global installation, start `omp --no-skills --skill "$PWD/problem-space"` from the checkout. Keep each card with its `references/` directory.
 
-Invoke a skill directly or let the agent choose from the installed descriptions. Use `/teach-oh` to help an agent recognize the local cues that would make a skill useful. Each linked reference offers extra steering for a particular difficulty. Load it only if that difficulty arises.
+Invoke a skill directly or let the agent choose from the installed descriptions. Use `/teach-oh` to help an agent recognize the local cues that would make a skill useful. Where a skill has references, its **JIT References** index tells the agent which ones to read for the decision at hand.
 
 ## Six ways to work on the problem
 

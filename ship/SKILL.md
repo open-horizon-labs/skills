@@ -13,7 +13,13 @@ description: Audit a delivery path without changing it or carry an explicitly au
 
 Use the established path and confirm each consequential result. On failure, a stop signal or uncertain state, halt rollout and alert the owner. Establish what took effect before retrying. Use only authorized recovery and verify it at the target. Never bypass a gate or improvise a rollback.
 
-Check the version, promised behavior and critical protections through the recipient's normal route on the named target, using permitted data. Look for [mixed versions or partial delivery](references/reality-contact.md). Report what reached whom, the evidence and what remains blocked or unverified. If you can't reach the target, give the operator a concrete check and expected result. Delivery, usability and benefit are distinct claims.
+Check the version, promised behavior and critical protections through the recipient's normal route on the named target, using permitted data. Look for mixed versions or partial delivery. Report what reached whom, the evidence and what remains blocked or unverified. If you can't reach the target, give the operator a concrete check and expected result. Delivery, usability and benefit are distinct claims.
+
+## JIT References
+
+Read each matching reference before deciding. Skip the rest.
+
+- [reality-contact.md](references/reality-contact.md) — Delivery looks partial or the recipient sees different behavior.
 
 <!-- Generated from foundation.md; edit the source, not this block. -->
 ## Working together
