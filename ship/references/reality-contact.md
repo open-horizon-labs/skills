@@ -1,13 +1,26 @@
 # Reality Contact Reference
 
-Trigger: target-environment mismatch, unexpected user behavior, ownership failure, or delivery-path tax.
+Load only when shipping reveals a different target environment, user behavior, ownership failure, or delivery-path tax than expected.
 
 ## Delivery-Path Tax
-Audit friction: review queue, merge/branch instability, serial/flaky CI gates, approval bottlenecks, deploy time, rollback readiness, manual steps.
 
-## Post-Ship Reality Check
-Shipped = running + reachable + behaviorally verified in target env.
-Check: did target users hit the solved problem? did `/execute` characteristics hold? hidden constraints or ownership failures?
+Look for friction in:
+- review queue;
+- merge conflicts or branch stability;
+- CI gate time, serial checks, flaky checks;
+- approval bottlenecks;
+- deploy duration;
+- rollback readiness;
+- manual steps.
 
-## Routing
-Do not reopen shipped work unless verification fails. Failed verification / rollback learning → `/salvage`. Broader reality-contact learning → `/aim`, `/problem-space`, guardrail, or metis.
+## Post-Ship Reality Contact
+
+Shipping is complete only when the change is running, reachable, and behaviorally verified in the target environment.
+
+Ask:
+- Did users/operators encounter the problem we thought we solved?
+- Did the promised characteristics from `/execute` hold?
+- Did hidden constraints or ownership failures appear?
+- Should failed verification or rollback learning route to `/salvage`? Should broader learning route to `/aim`, `/problem-space`, guardrail, or metis?
+
+Do not reopen shipped work unless verification fails; route failed verification or rollback learning to `/salvage` when extraction is needed, and route other learning to the next appropriate artifact.

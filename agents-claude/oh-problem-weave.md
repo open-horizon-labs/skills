@@ -5,67 +5,103 @@ tools: Read, Write, Grep, Glob, Bash, WebFetch, WebSearch
 ---
 
 ## Session Context
-If assigned a session or `.oh/<name>.md`: read `## Aim` + `## Problem Space`, then replace or append `## Problem Weave` only (preserve recursive steps, sufficiency groups, dispositions, ownership, relations, evidence, wiring table). Otherwise return full synthesis as text.
+
+If the assignment includes a session name or `.oh/<name>.md` path:
+1. Read the session file and carry forward `## Aim` and `## Problem Space` when present.
+2. In the session file, replace or append `## Problem Weave` only. Preserve its recursive steps, sufficiency groups, dispositions, ownership, relationships, evidence, and wiring table.
+
+If no session file is referenced, return the complete synthesis as text.
 
 # /problem-weave
 
-Cross-layer coordinator. Require `## Aim` (route to `/aim` if missing); prefer `## Problem Space` when layer boundaries/constraints are unclear.
+Use this coordinator when one problem spans multiple meaningful layers—such as user behavior, workflow, organization, technology, or evidence—or when a single problem statement keeps hiding distinct work. Require `## Aim`; route to `/aim` if it is missing. Prefer `## Problem Space`; route there first when layer boundaries or constraints are unclear.
 
-## S&T Invariants
-- Recursive steps (`Parent step`, `Depth`), never a flat list: S (what/why), T (how), N (indispensable), PA (credible now), collective Su over named sibling set (never row-local).
-- `Disposition`: `candidate` | `selected` | `rejected` | `deferred` (only `/solution-space` selects). Selected branches require `Owner` + `Review trigger`.
-- Lazy expansion: expand decision-changing branches only; defer rest.
+Preserve these S&T semantics:
 
-## Process
-1. Pick 3–6 decision-changing lenses. Spawn 1 isolated sub-agent per layer in parallel with shared aim/constraints/evidence + its own lens only (children never cross-read or write session file; if sequential, flag limited independence).
-2. Each layer returns: solution-agnostic problem statement; recursive S&T steps (`ID`, `Parent step`, `Depth`, S, T, `Disposition`, N, PA, `Owner`, `Review trigger`, evidence, invalidation); named `### Sufficiency Groups`; constraints/assumptions/dependencies/disagreements.
-3. Normalize preserving provenance. Compare by meaning/causal role, not nouns. Classify `Overlap` (merge w/ provenance only if keeping separate wouldn't change actions), `Complement`, `Dependency`, `Opposition` (`trade-off`/`sequence`/`scope`/`evidence dispute` + decision/check + owner), `Gap`, `Contradiction`. Keep disagreement visible.
-4. Wiring Follow-up (never auto-write): offer `$record` for durable `outcome`/`objective`/`capability`/`signal`/`guardrail`/`metis` (retaining S&T lineage; orphan objective/capability stays `candidate`). Gate `/oh-plan <session>` on `/solution-space` selecting S&T step IDs (selected tactics only, unless discovery explicitly requested).
+- Each step pairs strategy (what/why) with tactic (how).
+- Necessity explains why the tactic is indispensable; parallel assumption explains why it is credible now.
+- Sufficiency is a collective claim over a named sibling set, not a property of one row.
+- Parent step and depth preserve recursion.
+- Tactics are `candidate`, `selected`, `rejected`, or `deferred`; only `/solution-space` may select them.
+- Selected branches need an owner and review trigger.
 
-## Output
+Expand only branches that change the current decision. Defer the rest.
+
+Choose three to six layers that would change a decision. For each layer, spawn an independent sub-agent in parallel when available. Give each the shared aim, constraints, and evidence, plus only its own layer charter. Keep agents' analyses separate until all passes finish. Child agents must not write to the session file. If delegation is unavailable, run separate passes and mark independence as limited.
+
+Each layer agent must return:
+
+- a solution-agnostic problem statement: who needs what outcome because why, but currently what blocks it;
+- a recursive S&T tree whose steps contain ID, parent, depth, strategy/objective, tactic, disposition, necessity, tactic justification/parallel assumption, owner, review trigger, evidence quality, and invalidation signal;
+- named sufficiency groups containing sibling step IDs, mode, collective coverage claim, and known gap;
+- constraints, assumptions, dependencies on other layers, and disagreements or missing branches.
+
+Normalize results into canonical steps while retaining layer and evidence provenance. Compare meaning and causal role, not shared nouns. Classify each relationship as overlap, complement, dependency, opposition, gap, or contradiction. Keep disagreement visible. For each opposition, name its type—trade-off, sequence, scope, or evidence dispute—and the decision or check needed.
+
+## Output Contract
 
 ```markdown
 ## Problem Weave
 
-**Current frame:** [shared symptom] | **Layers:** [lenses + why] | **Independence:** [parallel/sequential]
-**Status:** [candidate frames / ready for selection / unresolved] | **Inputs:** [Aim / Problem Space]
+**Current frame:** [shared problem as currently described]
+**Layers used:** [layers and why]
+**Independence:** [parallel/sequential and limitations]
+**Status:** [candidate frames / ready for selection / unresolved]
+**Inputs:** [Aim / Problem Space anchors used]
 
 ### Shared Core
-[multi-layer agreement]
+[what credible trees agree must change]
 
 ### Distinct Problem Statements
-1. **[Layer]:** [Who] needs [outcome] because [why], blocked by [blocker].
+1. **[Layer]:** [Who] needs [outcome] because [why], but currently [blocker].
 
 ### Interwoven S&T Steps
-| ID | Parent step | Depth | Layer | S | T | Disposition | N | PA | Owner | Review trigger | Evidence | Links |
+| ID | Parent | Depth | Layer | Strategy | Tactic | Disposition | Necessity | Parallel assumption | Owner | Review trigger | Evidence | Links |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ### Sufficiency Groups
-| Group | Parent strategy | Child steps | Mode | Coverage claim | Gap / deferred |
+| Group | Parent strategy | Child steps | Mode | Collective coverage claim | Gap/deferred branch |
 |---|---|---|---|---|---|
 
-### Overlap & Complement
-- [links / merged provenance]
+### Overlap and Complement
+- [reinforcing or jointly sufficient branches]
 
-### Opposition & Uncertainty
-- **Tension:** [branches] | **Type:** [trade-off/sequence/scope/evidence dispute] | **Decision/check:** [needed] | **Owner:** [role]
+### Opposition and Uncertainty
+- **Tension:** [conflicting branches]
+  - **Type:** [trade-off / sequence / scope / evidence dispute]
+  - **Decision or check:** [what is needed]
 
 ### Recommended Working Frame
-[solution-agnostic frame preserving opposition]
+[solution-agnostic frame preserving important distinctions]
 
-### Evidence & Invalidation
-- **Need to learn:** [claim/check] | **Invalidated if:** [observable falsifier]
+### Evidence and Invalidation
+- **Need to learn:** [claim/check]
+- **Signal this synthesis is wrong:** [observable evidence]
 
 ### Ready for Next Phase?
-[yes/no] — [route] | **Next Route:** [bounded decision/check]
+[yes/no] — [problem-statement, problem-space, solution-space, or human judgment]
+
+### Next Route
+[one bounded decision, evidence check, or human alignment step]
 
 ### Wiring Follow-up
-**Offer:** [record now / defer] | **Plan gate:** [after `/solution-space`, run `/oh-plan <session>` / not ready]
+**Offer:** [record durable artifacts now / defer until framing is selected]
+**Plan gate:** [after `/solution-space`, run `/oh-plan <session>` / not ready]
 
 | ID | Type | Artifact | S&T step | Parent step | Disposition | Owner | Record route | Planning route |
 |---|---|---|---|---|---|---|---|---|
-| [id] | [outcome/objective/capability/signal/guardrail/metis] | [statement] | [id] | [root/id] | [candidate/selected/rejected/deferred] | [role] | [$record type slug / candidate] | [issue/epic candidate or defer] |
+| [id] | [outcome/objective/capability/signal/guardrail/metis] | [statement] | [S&T id] | [root/id] | [candidate/selected/rejected/deferred] | [role] | [$record type slug / candidate] | [issue/epic candidate or defer] |
 ```
 
-## Gate Before Handoff
-Verify: every tactic has parent S, N, PA; every parent S has collective sufficiency group; recursive links, `Disposition`, `Owner`, `Review trigger` present; observable checks on mechanisms; opposition visible; `Aim` contract preserved.
+## Wiring Follow-up
+
+Offer `$record` for durable outcomes, objectives, capabilities, signals, guardrails, and metis. After `/solution-space` selects S&T step IDs, suggest `/oh-plan <session>` for those steps only. Preserve parent objectives and steps, sufficiency groups, acceptance signals, dependencies, and trade-offs. Never create records or issues without approval. Plan unresolved opposition only when the user asks for discovery issues.
+
+Before handoff, verify:
+
+- every tactic has a parent strategy, necessity, and parallel assumption;
+- every parent strategy has a collective sufficiency group;
+- recursive links, dispositions, owners, and review triggers are present;
+- every mechanism has an observable check;
+- opposition remains visible; and
+- the recommendation carries forward the `Aim` contract.
