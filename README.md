@@ -143,47 +143,6 @@ Skills share context via session files. Provide a name explicitly or accept the 
 /solution-space auth-refactor     # Reads aim + problem statement, writes solution
 ```
 
-## Phase-Aware Hook (OMP)
-
-For [oh-my-pi](https://github.com/anthropics/oh-my-pi) users, an optional hook detects where you are in the development cycle and suggests the right skill.
-
-**How it works:**
-1. Reads your `.oh/` session files to detect completed phases (state — primary signal)
-2. Scans your prompt for intent signals (enrichment — used when state is ambiguous)
-3. Injects a `<oh-phase-context>` block recommending the next skill
-4. Deduplicates — only injects when the recommendation changes
-
-**Install manually:**
-
-```bash
-mkdir -p .omp/hooks
-cp hooks-omp/oh-skills-phase.ts .omp/hooks/
-```
-
-**Or via `/teach-oh`:** offered during project setup, including `.oh/skills-config.json` customization.
-
-**Configuration** (`.oh/skills-config.json`, optional):
-
-```json
-{
-  "projectSkills": ["aim", "solution-space", "execute", "review", "dissent"],
-  "disabledSkills": [],
-  "phaseOverrides": {
-    "execute": ["dissent"]
-  }
-}
-```
-
-- `projectSkills` — limit which skills get suggested (default: all)
-- `disabledSkills` — skills to never suggest
-- `phaseOverrides` — extra skills to suggest during specific phases
-
-Config is loaded once at session start. Changes require restarting OMP.
-
-The hook is entirely optional. Skills work the same with or without it.
-
-> **Note:** This hook requires the OMP hook API (`@oh-my-pi/pi-coding-agent`). It is a TypeScript module that OMP loads at runtime — it cannot be compiled or tested independently within this repo. It lives here alongside the skills it serves, but its runtime home is `.omp/hooks/`.
-
 ## Phase Agents (OMP)
 
 Pre-built agent wrappers in `agents-omp/` give each phase its own isolated context and scoped tools. Install via `/teach-oh` or manually copy to `.omp/agents/`:
@@ -193,7 +152,7 @@ mkdir -p .omp/agents
 cp agents-omp/oh-*.md .omp/agents/
 ```
 
-When agents are installed, the phase-aware hook automatically switches from suggesting `/skill` commands to suggesting agent dispatch.
+There is no OMP hook anymore. If you installed it, delete `.omp/hooks/oh-skills-phase.ts` and `.oh/skills-config.json`, then restart OMP.
 
 ## Learn More
 
