@@ -11,7 +11,7 @@ Teach the cue recognizable before the agent knows the answer, the question that 
 
 Test the guidance on a different decision, confirming an agent could enter elsewhere, revisit an earlier call or skip skills altogether. Ask the owner only about a consequential contrast the project itself doesn't settle.
 
-Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing hooks or agents needs separate authorization.
+Leave adequate guidance alone. Otherwise propose the exact brief addition to the relevant section of `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing agents needs separate authorization.
 
 ## JIT References
 

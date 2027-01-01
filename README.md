@@ -35,9 +35,9 @@ Keep a discovery where it changes a decision. A conversation may be enough. If t
 
 ## Integrations and upgrades
 
-The original twelve command names still work. `/simulate` is new. If you tried the experimental split, use `problem-space` for `mechanism`, `knowledge`, `discrimination`, `practice` and `vary`; `problem-statement` for `frame`, `experiment` and `learn`; and `solution-space` for `compose`. Check for local changes before retiring earlier copies. Update explicit callers, `projectSkills` and `disabledSkills` rather than installing both versions. A reasoning card can propose an experiment. Use authorized execution for changes.
+The original twelve command names still work. `/simulate` is new. If you tried the experimental split, use `problem-space` for `mechanism`, `knowledge`, `discrimination`, `practice` and `vary`; `problem-statement` for `frame`, `experiment` and `learn`; and `solution-space` for `compose`. Check for local changes before retiring earlier copies. Update explicit callers rather than installing both versions. A reasoning card can propose an experiment. Use authorized execution for changes.
 
-The optional OMP hook at `hooks-omp/oh-skills-phase.ts` suggests a skill from the current request. It doesn't execute anything or infer progress from previous notes. In `.oh/skills-config.json`, `projectSkills` limits suggestions, `disabledSkills` excludes them and `useAgents: false` prefers skills over installed agents. Remove old `phaseOverrides` and restart OMP after changing settings.
+This version has no hooks. If you installed the earlier OMP hook, delete `.omp/hooks/oh-skills-phase.ts` and `.oh/skills-config.json`, then restart OMP.
 
 Standalone OMP and Claude agents are generated from these cards. Stage a new directory with `python3 -B scripts/build_agents.py omp /tmp/oh-omp` or `python3 -B scripts/build_agents.py claude /tmp/oh-claude`. See [project installation](teach-oh/references/install.md) before installing anything.
 
@@ -48,10 +48,9 @@ Edit the skill in `<name>/SKILL.md`, its UI entry in `<name>/agents/openai.yaml`
 ```sh
 python3 -B scripts/validate_skill_contracts.py
 python3 -B -m unittest discover -s scripts
-bun test ./hooks-omp/tests/oh-skills-phase.test.ts
 ```
 
-Those checks cover packaging and routing. To find out whether the skills help, give people or agents the same work with and without the library. Freeze what they produce before introducing a change. Try a case that ought to require a different answer and one that shouldn't. Check what each person could actually do with the result. Opening a skill tells you nothing about whether the work improved.
+Those checks cover packaging. To find out whether the skills help, give people or agents the same work with and without the library. Freeze what they produce before introducing a change. Try a case that ought to require a different answer and one that shouldn't. Check what each person could actually do with the result. Opening a skill tells you nothing about whether the work improved.
 
 ## License
 
