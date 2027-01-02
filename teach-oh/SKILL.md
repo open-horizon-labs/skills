@@ -1,117 +1,31 @@
 ---
 name: teach-oh
-description: Project setup. Explore the codebase, ask about strategy and aims, write persistent context to AGENTS.md. Run when starting or when aims shift.
+description: Teach agents the intent of Open Horizons and how to use the skills on this project without prescribing a workflow or local scripts.
 ---
 
 # /teach-oh
 
-Gathers project context and writes it to AGENTS.md. Run when starting on a project or when strategy, aims, or constraints shift.
+**How should a capable agent use Open Horizons on this project?** Inspect existing project guidance to separate genuine obligations and decision rights from unwritten habit. Write a brief orientation that explains how these skills work here so the agent can choose when to reach for them.
 
-## When to Use
+Open Horizons skills are counterfactual tests to run on your own assumptions, framing and draft commitments. Open or reopen a skill whenever a turn binds someone else, a late constraint changes what a design must carry, or a check surprises you—turning an approved proposal into final instructions, a schema or code still warrants testing assumptions and self-imposed rules. Skip skills on routine work where no decision is at stake. Once a skill is open, pick the question that could overturn your draft, work it through on your own work, and carry the difference straight into the result.
 
-- Starting on a new project
-- Context keeps getting lost across sessions
-- Major strategic aims or constraints changed
+Keep the orientation grounded in real project obligations and decision rights. Cut skill catalogs, prescribed phase orders, and "if X, check Y" scripts built from solved local cases; those checklists anchor agents on yesterday's examples and narrow what they notice on new work.
 
-**Do not use when:** You are mid-task. This is setup, not execution.
+Test your draft addition on three different turns: a routine edit that skips skills, a late constraint change after approval, and an unfamiliar failure mode. Ask the owner only about a consequential obligation or boundary the project itself leaves unsettled.
+
+Leave adequate guidance alone. Otherwise propose the exact brief addition to `AGENTS.md` or another agreed target with scope, reason and source. Only the designated writer edits after explicit approval of text and destination; installing agents needs separate authorization.
 
 ## JIT References
 
-- Load [references/examples.md](references/examples.md) only when the user asks what AGENTS.md output should look like.
-- Load [references/install.md](references/install.md) only after AGENTS.md context is drafted and the user wants optional OMP or Claude Code agents.
-- If RNA setup is needed, use `/setup`; do not inline install commands here.
+Read each matching reference before deciding. Skip the rest.
 
-## The Process
+- [calibration.md](references/calibration.md) — You're testing whether guidance conveys intent rather than anchoring on past cases.
+- [install.md](references/install.md) — The user asks for a project integration.
 
-### Step 1: Explore Before Asking
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Working together
 
-Discover what tools and files can answer:
-- structure and stack;
-- package/build/CI configuration;
-- existing AGENTS.md, CLAUDE.md, README, CONTRIBUTING, `.oh/`, ADRs;
-- patterns, conventions, recent commits;
-- sensitive areas or documented constraints.
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Do not ask for information you can discover.
-
-### Step 2: Ask Only What Matters
-
-Ask targeted questions about what could not be inferred:
-
-#### Purpose & Aims
-- What is this project trying to achieve?
-- Who uses it? What behavior change indicates success?
-- What is the current priority?
-
-#### Strategic Constraints
-- What constraints never bend?
-- What trade-offs were made intentionally?
-- What is explicitly out of scope?
-
-#### Decision Context
-- How are decisions made here?
-- What does "done" mean here?
-- What patterns or practices are sacred?
-
-#### Sensemaking & Reorientation
-- What signals mean the current story has stopped fitting reality and needs a pause/reframe?
-- Who or what can call drift, dissent, salvage, or a reframe?
-- What decisions require dissent before commitment?
-- What failures should trigger salvage rather than more execution?
-- What role boundaries should stay distinct (implementer, reviewer, dissenter, domain expert, final decision-maker)?
-- What evidence overrides the plan (tests, stakeholder feedback, operational signals, domain expertise)?
-- What local metis or guardrails should carry across sessions?
-
-#### What to Avoid
-- Past mistakes that should not repeat
-- Tempting patterns that do not fit
-- Sensitive areas of the codebase
-
-### Step 3: Draft Persistent Context
-
-Offer to append or update AGENTS.md. Keep it working-context sized, not documentation sized.
-
-Include:
-- **Open Horizons Framework** if the user wants OH skills documented in the repo;
-- **Project Context** always: purpose, aims, constraints, patterns, anti-patterns, decision context, and sensemaking norms.
-
-Present the draft for user approval before writing.
-
-## Output Format
-
-```markdown
-## Teach-OH Summary
-
-### What I Discovered
-- Stack: [technologies found]
-- Structure: [key patterns observed]
-- Existing context: [what docs already exist]
-- Current focus: [what recent code/docs imply]
-
-### Questions I Have
-1. [Question about aims/strategy]
-2. [Question about constraints]
-3. [Question about decision practices]
-
----
-
-After your answers, I'll draft an AGENTS.md section for your approval.
-```
-
-After user answers:
-
-```markdown
-## Proposed AGENTS.md Addition
-
-[Draft the requested Open Horizons Framework section, if applicable]
-
-[Draft the Project Context section]
-
----
-
-**Write to AGENTS.md?** [Yes/No - show what will be added/updated]
-```
-
-## Completion Notes
-
-After AGENTS.md is approved and written, optionally offer install help only when the environment supports it. Context lives in AGENTS.md; keep it focused and re-run when aims shift, constraints change, or context feels stale.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
+<!-- End shared practice. -->

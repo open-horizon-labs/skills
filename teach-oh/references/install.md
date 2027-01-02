@@ -1,42 +1,9 @@
-# Teach-OH Install Reference
+# Optional project integration
 
-Load only after AGENTS.md context is drafted and the user wants optional OMP or Claude Code integration.
+Use only when the user asks for project-level integration; any single installed skill works without phase state, agents or an alignment service.
 
-Set `<ref>` to a release tag or commit SHA for the skills version being installed. Do not fetch from a floating branch such as `master`. If a checksum is published for a downloaded file, verify it after download before installing.
+Work from a trusted checkout of `open-horizon-labs/skills` at the user-selected revision. If only this card is present, obtain that checkout or give instructions rather than guessing a download URL. Review scripts before running them.
 
-## OMP Phase Agents
+For specialized agents, run `python3 -B scripts/build_agents.py omp NEW_DIRECTORY` or `python3 -B scripts/build_agents.py claude NEW_DIRECTORY` from the checkout into a fresh staging directory, **not** an active config directory. Keep each `oh-<name>.md` alongside its `references/` paths; approved destinations are `.omp/agents/` or `.claude/agents/`.
 
-Offer only if OMP is detected (`.omp/` exists or `omp` is on PATH).
-
-Fetch canonical files from:
-`https://raw.githubusercontent.com/open-horizon-labs/skills/<ref>/agents-omp/`
-
-Files:
-- `oh-aim.md`
-- `oh-problem-space.md`
-- `oh-problem-weave.md` (optional multi-layer framing gate)
-- `oh-problem-statement.md`
-- `oh-solution-space.md`
-- `oh-execute.md`
-- `oh-ship.md`
-
-Reference files required by those agents:
-- `references/framing.md`
-- `references/depth.md`
-- `references/drift-boundaries.md`
-- `references/reality-contact.md`
-
-Write agent files to `.omp/agents/`. Also fetch the required `references/` files from `agents-omp/references/` into `.omp/agents/references/`.
-
-## Claude Code Phase Agents
-
-Offer only if Claude Code is detected.
-
-Fetch canonical files from:
-`https://raw.githubusercontent.com/open-horizon-labs/skills/<ref>/agents-claude/`
-
-Write to `.claude/agents/`.
-
-Also fetch the same `references/` files from `agents-claude/references/` into `.claude/agents/references/`.
-
-Pre-packaged Claude Code agents already include MCP preambles. Do not append custom preambles.
+Show exact destinations, conflicts and changes before writing, preserving local edits. On upgrade, review retired phase agents and obsolete config keys with the owner rather than silently deleting them. After approval, install only agreed files, verify discovery in a new session, and report anything unobserved.

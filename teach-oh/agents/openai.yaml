@@ -1,4 +1,4 @@
 interface:
   display_name: "Teach Open Horizons"
-  short_description: "Write durable project context into AGENTS.md"
-  default_prompt: "Use $teach-oh to explore this project and write durable strategy, aims, and constraints into AGENTS.md."
+  short_description: "Explain the intent of Open Horizons for this project"
+  default_prompt: "Use $teach-oh to explain the intent of Open Horizons for this project without prescribing a workflow or local checklists. Propose any lasting guidance for approval."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Problem Space"
-  short_description: "Map objectives, constraints, and assumptions"
-  default_prompt: "Use $problem-space to map the objective, constraints, assumptions, and evidence before choosing a solution."
+  short_description: "Find what can vary and what must stay related"
+  default_prompt: "Use $problem-space to find cases our description misses. What can change independently? Which limits did we add ourselves?"

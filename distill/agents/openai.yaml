@@ -1,4 +1,4 @@
 interface:
   display_name: "Distill"
-  short_description: "Curate accumulated learning and guardrails"
-  default_prompt: "Use $distill to review accumulated learning and propose what to keep, compact, promote, or dismiss."
+  short_description: "Find which lessons still earn a place in guidance"
+  default_prompt: "Use $distill to compare lessons across sessions against original evidence and contrary cases. Propose exact changes for my approval before editing."
