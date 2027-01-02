@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulate"
+  short_description: "Replay a turning point and follow the consequences"
+  default_prompt: "Use $simulate to play this out from the participants' positions. Find a turning point and show what a different move would make possible."

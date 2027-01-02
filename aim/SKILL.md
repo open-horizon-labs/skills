@@ -1,106 +1,29 @@
 ---
 name: aim
-description: Clarify the outcome you want - a change in user behavior, not a feature shipped. Use at the start of any work to ground the session in strategic intent.
+description: Find what would count as improvement when the request names a means, a measure could mislead or people want different things.
 ---
 
 # /aim
 
-Clarify the outcome you want. An aim is a change in user behavior, not a feature shipped. First step in Intent-Execution-Review.
+**How could we deliver exactly what was requested and leave someone no better off?** Locate the first change in their choices, effort or exposure; if all you can name is use of what we built, keep following it.
 
-**The aim IS the abstraction.** Clarifying what behavior to change abstracts the business domain itself. Features are mechanism; the aim is why they matter.
+Assume the benefit happened without the requested solution, then work backward. Which obstacle had to vanish, and what else could remove it? If the requested form itself carries obligations, find who relies on it before proposing a substitute.
 
-## When to Use
+Follow the work or risk that disappeared: did someone else inherit it, or does today's gain reverse later? Where affected people still disagree once the facts are settled, leave that trade-off to its owners.
 
-- **Starting new work** — before problem-statement or problem-space
-- **Scope feels fuzzy** — you can describe what but not why
-- **Multiple solutions seem valid** — aim reveals which moves the needle
-- **Work has drifted** — check alignment
-- **Stakeholders are misaligned** — surfaces hidden assumptions
+State how to recognize a real improvement in their terms, including what must stay true, and check whether the measure could improve while the job worsens. Use an established aim when it fits; finding another route doesn't change the mandate.
 
-**Skip when:** You already have a crisp aim. Move to `/problem-statement` or `/problem-space`.
+## JIT References
 
-## The Aim Process
+Read each matching reference before deciding. Skip the rest.
 
-### Step 1: State the Desired Behavior Change
+- [means-and-ends.md](references/means-and-ends.md) — The request specifies how to deliver the benefit.
+- [misleading-measures.md](references/misleading-measures.md) — A metric stands in for the benefit.
 
-Start with the user, not the system.
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Working together
 
-> "Users will [specific behavior] instead of [current behavior]."
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-Bad: "Add dark mode toggle"
-Good: "Users can work comfortably at night without eye strain"
-
-Bad: "Improve onboarding flow"
-Good: "New users reach their first value moment within 5 minutes"
-
-**Key distinction:** Features are outputs. Behavior changes are outcomes. If users don't become more capable, shipping more output doesn't rescue the work.
-
-### Step 2: Identify the Mechanism
-
-The mechanism is your hypothesis — the causal lever you believe produces the behavior change.
-
-```
-Mechanism: [What you're changing]
-Hypothesis: [Why you believe it will produce the outcome]
-Assumptions: [What must be true for this to work]
-```
-
-If you listed zero assumptions, that is a red flag, not a clean bill of health. Every mechanism rests on premises. Name at least one or explain why none exist.
-
-Watch for abstract qualities (simplicity, speed, clarity) posing as aims — these are mechanisms, not outcomes. Ask what they enable that their absence blocks.
-### Step 3: Define the Feedback Signal
-
-How will you know if the aim is achieved?
-
-> "We'll know it's working when [observable signal]."
-
-Signals must be **observable**, **timely**, and **attributable** to your mechanism.
-
-### Step 4: Check Shared Intent
-
-Before guardrails, protect the aim from premature mechanism:
-- Can each stakeholder restate the same behavior change and why it matters?
-- Is the mechanism still a hypothesis, not the aim itself?
-- What evidence would show the aim was misunderstood?
-
-### Step 5: Set Guardrails
-
-What constraints bound this work? What would cause you to stop?
-
-```
-Guardrail: [boundary]
-Reason: [why this matters]
-Trigger: [when to revisit]
-```
-
-## Output Format
-
-```
-## Aim
-
-**Aim:** [One sentence: the behavior change you want]
-**Why it matters:** [User or business consequence if this behavior does not change]
-
-**Current State:** [What users do now]
-**Desired State:** [What users will do after]
-
-### Mechanism
-**Change:** [What you're building/changing]
-**Hypothesis:** [Why you believe this produces the outcome]
-**Assumptions:** [What must be true]
-**Misunderstanding Signal:** [What you'd see if people understood the feature but missed the aim]
-
-### Feedback
-**Signal:** [How you'll know it's working]
-**Timeframe:** [When you'll have signal]
-
-### Guardrails
-- [Guardrail 1]
-- [Guardrail 2]
-```
-
-Later phases carry forward the aim's explicit fields — outcome, why it matters, mechanism as hypothesis, assumptions, feedback signal, guardrails, and misunderstanding signal — as the contract the rest of the workflow preserves.
-
-## Session Handoff
-
-If a session file is in use, replace or append `## Aim`. Later phases read this section as the canonical aim contract.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
+<!-- End shared practice. -->

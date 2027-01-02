@@ -1,21 +1,5 @@
-# Salvage Extraction Reference
+# When a restart could lose the useful discovery
 
-Load only when a salvage needs deeper learning extraction than the core report.
+Strip the proposed fix from the story and preserve the smallest reproducible contrast, its source and the condition prior checks missed.
 
-Extract what is present; do not pad empty categories.
-
-## Categories
-
-1. **Model shifts:** what assumption changed?
-2. **Frame shifts:** what story stopped explaining reality?
-3. **Guardrails:** what constraint was discovered the hard way?
-4. **Missing context:** what should have been found or asked earlier?
-5. **Ownership / coordination:** what authority, owner, handoff, review, dissent, or verification boundary blurred?
-6. **Local practices:** what situated metis should carry forward?
-7. **Reusable fragments:** what code, pattern, or partial approach is worth keeping?
-
-## Persistence
-
-Persist metis, not noise. Generic advice that adds no local leverage should be omitted. If repeated salvages surface the same lesson, run `/distill`; the corpus has knowledge but it is not being consulted.
-
-If OH/RNA tools are available, check for existing related metis/guardrails before creating new entries to avoid duplicates.
+Anchor on the last justified decision, not merely the last clean revision; separate useful edits from the assumptions they depend on, mark overlaps with concurrent or unattributed work, and never reset, stash or discard it. If a live action may have taken effect, do not replay it to diagnose: preserve its identifier, last confirmed effect and unresolved exposure for the authorized recovery owner.

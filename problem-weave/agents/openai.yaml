@@ -1,4 +1,4 @@
 interface:
   display_name: "Problem Weave"
-  short_description: "Interweave frames and wire next steps"
-  default_prompt: "Use $problem-weave to map the problem across layers, build independent S&T trees, reconcile overlap and opposition, and prepare record/plan follow-ups."
+  short_description: "Connect independent accounts without losing conflicts"
+  default_prompt: "Use $problem-weave to compare independent accounts before remedies. Where do they constrain one another, and which commitments could work together?"

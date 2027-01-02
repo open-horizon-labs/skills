@@ -1,100 +1,35 @@
 ---
 name: problem-space
-description: Map what we're optimizing and what constraints we treat as real. Use before jumping to solutions, when hitting repeated blockers, or when patches keep accumulating.
+description: Discover what a decision turns on, which constraints are real and which we introduced ourselves, especially when cases look alike or changes travel together.
 ---
 
 # /problem-space
 
-Map the terrain where solutions live: objective, constraints, systems, assumptions, and what would prove the map wrong.
+**Could the right decision change while every stated fact stays true?** What did you have to assume to favor this choice? Vary that.
 
-Problem space precedes solution space. Jump to code too early and you build the wrong thing fast.
+Can't see what to vary? Change how a fact became true. At a handoff, use only what the next person knows then. When someone experienced can tell the difference and you can't, recover the cue they used.
 
-## When to Use
+Where two factors always move together, vary only one and see if the decision follows. Swap parts between arrangements that each work: if every part passes yet the whole fails, name the broken relation and how long it must hold.
 
-- Starting new work before implementation
-- Repeated blockers or patches keep appearing
-- Estimates are badly off
-- Constraints are being hand-waved away
+**Question your own rules.** Pick an early commitment in your draft, hold the promise to the person fixed, and try fulfilling it two ways—one your rule forbids. What would they actually lose? Now hold the work fixed and change only the promise: when does the rule become necessary?
 
-**Skip when:** The problem is well-understood and you are in execution.
+Trace any restriction to its source and owner before keeping or dropping it; a cheaper arrangement doesn't cancel a real obligation.
 
-## The Problem Space Process
+Keep the distinctions that change the work. If nobody can tell two cases apart in time, can we make one move that works for both?
 
-### Step 1: State the Objective
+## JIT References
 
-> "We are optimizing for [outcome]."
+Read each matching reference before deciding. Skip the rest.
 
-Name the behavior change, metric, or problem disappearance that indicates success. Features are not objectives.
+- [discovering-dimensions.md](references/discovering-dimensions.md) — You can't see what else could vary.
+- [local-and-temporal-knowledge.md](references/local-and-temporal-knowledge.md) — Information changes hands or becomes available at different times.
+- [situated-expertise.md](references/situated-expertise.md) — The stated rule doesn't explain a practitioner's choice.
+- [coherence-and-coupling.md](references/coherence-and-coupling.md) — Two things always go together, or a restriction seems necessary.
 
-### Step 2: Map Constraints
+<!-- Generated from foundation.md; edit the source, not this block. -->
+## Working together
 
-List what is treated as fixed:
+Use the question that could change this turn's decision, including on your own work; no sequence is required. Work it through yourself and involve the owner only where their evidence, judgment or authority matters. Return the consequential difference, not the exercise.
 
-```markdown
-Constraint: [boundary]
-Type: [hard | soft | assumed]
-Reason: [why it exists]
-Questioning: [could this be false?]
-```
-
-Hard constraints do not bend. Soft and assumed constraints can be questioned. Do not talk yourself out of real constraints because implementation feels easy.
-
-### Step 3: Identify Terrain
-
-Capture only terrain that changes decisions:
-- systems involved;
-- affected users/operators/downstream systems;
-- blast radius if wrong;
-- precedents or local metis.
-
-If RNA/OH context tools are available, surface guardrails and metis as candidates with provenance; the human selects what carries forward.
-
-### Step 4: Build the Situation Model
-
-Connect objective, terrain, constraints, assumptions, evidence quality, and open questions. Facts with no decision impact are noise.
-
-### Step 5: Stress the Map
-
-Make hidden assumptions visible. Check for X-Y mismatch. Name frame-stress signals: evidence that constraints, terrain, assumptions, or precedents were wrong.
-
-If constraints, assumptions, or open questions remain implicit, you are not ready for `/solution-space`.
-
-## Output Format
-
-```markdown
-## Problem Space
-
-**Scope:** [what area this covers]
-
-### Objective
-[Outcome, not feature]
-
-### Constraints
-| Constraint | Type | Reason | Question? |
-|------------|------|--------|-----------|
-| [boundary] | hard/soft/assumed | [why] | [could this be false?] |
-
-### Terrain
-- **Systems:** [what's involved]
-- **Stakeholders:** [who's affected]
-- **Blast radius:** [what breaks if wrong]
-- **Precedents/metis:** [existing local knowledge]
-
-### Situation Model
-- **Explains:** [why these elements matter]
-- **May hide:** [blind spots]
-- **Evidence quality:** [observed / inferred / assumed]
-
-### Assumptions and Open Questions
-- [assumption or unknown] — [risk if false / when to answer]
-
-### Frame-Stress Signals
-- [evidence that should trigger problem-space revision]
-
-### Ready for Solution Space?
-[yes/no] - [why or what's missing]
-```
-
-## Session Handoff
-
-If a session file is in use, read prior `Aim`, then replace or append `## Problem Space`. Later phases carry forward explicit constraints, assumptions, evidence quality, frame-stress signals, and open questions.
+Keep observation, inference and imagination distinct; a possibility isn't evidence or permission. Respect scope, safety limits and decision rights. Where a shared record exists, its designated writer updates the affected decision and its links in place, preserving evidence, dissent and reconsideration triggers. Otherwise carry the discovery directly into the result; no extra file or report is needed.
+<!-- End shared practice. -->
